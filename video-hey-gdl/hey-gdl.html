@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Hey GDL · FIBO</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2')}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:100vh;overflow:hidden;background:#0C0B0A}
+#stage{position:relative;width:1080px;height:100vh;overflow:hidden}
+#c{position:absolute;left:0;width:1080px;height:1350px;top:calc(50vh - 675px)}
+#bg,#bg2{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 25%,rgba(255,255,255,.07),rgba(0,0,0,0) 55%),radial-gradient(130% 100% at 70% 90%,rgba(0,0,0,0),rgba(0,0,0,.28))}
+#shadow{position:absolute;left:310px;top:240px;width:460px;height:900px;border-radius:40px;background:rgba(0,0,0,.35);filter:blur(34px);transform:translate(16px,26px)}
+#bar{position:absolute;left:320px;top:220px;width:440px;height:900px;overflow:hidden}
+#bar .ph{position:absolute;inset:0;overflow:hidden}
+#bar .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bar .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,0) 30%,rgba(0,0,0,.22) 70%,rgba(0,0,0,.35))}
+/* sellos del empaque */
+#bar .seal{position:absolute;left:0;right:0;height:64px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 3px,rgba(0,0,0,.14) 3px 9px);mix-blend-mode:overlay}
+#bar .seal.t{top:0}#bar .seal.b{bottom:0}
+#bar .gloss{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,0) 14%,rgba(255,255,255,.16) 24%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 82%,rgba(0,0,0,.3));pointer-events:none}
+#txt{position:absolute;left:320px;top:220px;width:440px;height:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.line{font-family:Anton,Impact,sans-serif;color:#fff;line-height:.94;text-transform:uppercase;white-space:nowrap;text-shadow:0 4px 24px rgba(0,0,0,.35);will-change:transform}
+#ui{position:absolute;left:0;right:0;bottom:118px;display:flex;justify-content:center;align-items:center;gap:22px;font-family:Archivo,sans-serif;font-weight:800;font-style:italic;font-size:26px;letter-spacing:.04em;color:#fff}
+#ui svg{width:44px;height:20px}
+#logo{position:absolute;top:88px;left:50%;width:132px;transform:translateX(-50%)}
+#end{position:absolute;left:0;right:0;top:1150px;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:30px;letter-spacing:.02em;text-transform:uppercase;opacity:0}
+</style></head><body>
+<div id="stage">
+  <div id="bg"></div><div id="bg2"></div><div id="vig"></div>
+  <div id="c">
+  <img id="logo" src="../assets/fibo-logo.png" alt="FIBO">
+  <div id="shadow"></div>
+  <div id="bar"><div id="phs"></div><div class="tint"></div><div class="seal t"></div><div class="seal b"></div><div class="gloss"></div></div>
+  <div id="txt"></div>
+  <div id="ui"><svg viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M42 10H3M11 2 3 10l8 8"/></svg><span>SWIPE</span></div>
+  <div id="end">22 g de proteína · hecha en GDL</div>
+  </div>
+</div>
+<script>
+// Escenas: foto de GDL dentro de la silueta de la barra FIBO + "HEY ___"
+const S=[
+  {img:'pe-udg.webp',      w:['Hey','GDL'],            bg:'#4F5A13', pos:'50% 50%'},
+  {img:'oc-chapultepec.webp',w:['Hey','Chapul','tepec'],bg:'#3A5CFF', pos:'52% 50%'},
+  {img:'oc-colomos.webp',  w:['Hey','Colomos'],        bg:'#D6161D', pos:'48% 50%'},
+  {img:'oc-andares.webp',  w:['Hey','Andares'],        bg:'#4E2275', pos:'47% 50%'},
+  {img:'oc-metropolitano.webp',w:['Hey','Parque','Metro'],bg:'#1F5E3A', pos:'62% 50%'},
+  {img:'pe-biblioteca.webp',w:['Hey','Biblio','teca'], bg:'#8A3B1E', pos:'50% 50%'},
+  {img:'pe-concierto.webp',w:['Hey','Concierto'],      bg:'#FF89B8', pos:'45% 50%'},
+  {img:'f-frutos.webp',    w:['Hey','FIBO'],           bg:'#C9F23A', pos:'40% 50%', dark:true, end:true},
+];
+const D=2.1, IN=.5, LAST=3.4;            // segundos por escena, transición, escena final
+const dur=D*(S.length-1)+LAST; window.__dur=dur;
+
+// silueta de la barra con bordes dentados (sellos del empaque)
+const BW=440,BH=900,T=12,TW=20,R=10;
+function barPath(){let p=`M0 ${T+R}`;
+  for(let x=0;x<BW;x+=TW){p+=` L${x+TW/2} 0 L${Math.min(x+TW,BW)} ${T}`}
+  p+=` L${BW} ${BH-T}`;
+  for(let x=BW;x>0;x-=TW){p+=` L${x-TW/2} ${BH} L${Math.max(x-TW,0)} ${BH-T}`}
+  return p+' Z'}
+document.getElementById('bar').style.clipPath=`path('${barPath()}')`;
+
+const phs=document.getElementById('phs'),txt=document.getElementById('txt');
+const ph=S.map(s=>{const d=document.createElement('div');d.className='ph';const i=new Image();i.src='../assets/'+s.img;i.style.objectPosition=s.pos;d.appendChild(i);phs.appendChild(d);return d});
+
+// ajustar cada línea al ancho de la barra
+const lines=S.map(s=>{const g=document.createElement('div');g.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center';
+  const ls=s.w.map(w=>{const e=document.createElement('div');e.className='line';e.textContent=w;g.appendChild(e);return e});txt.appendChild(g);return {g,ls}});
+function fit(){lines.forEach(({ls})=>{const sizes=ls.map(e=>{e.style.fontSize='100px';const w=e.getBoundingClientRect().width;return Math.min(170,100*372/w)});
+  const sz=Math.min(...sizes);ls.forEach(e=>e.style.fontSize=sz+'px')})}
+
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const eio=t=>t<0?0:t>1?1:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mix=(a,b,k)=>{const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`};
+const bg=document.getElementById('bg'),logo=document.getElementById('logo'),ui=document.getElementById('ui'),end=document.getElementById('end');
+
+window.__setTime=function(t){
+  const k=Math.min(S.length-1,Math.floor(t/D)), lt=t-k*D;
+  // fondo
+  const tr=eio(lt/IN), prev=S[Math.max(0,k-1)];
+  bg.style.background=k===0?S[0].bg:mix(prev.bg,S[k].bg,tr);
+  const dark=S[k].dark&&tr>.5;
+  logo.style.filter=dark?'brightness(0)':'none';
+  ui.style.color=end.style.color=dark?'#0C0B0A':'#fff';
+  // fotos: la nueva entra deslizándose desde la derecha (como swipe)
+  ph.forEach((d,i)=>{let x=100,z=1.08,vis=false;
+    if(i===k){x=k===0?0:(1-eio(lt/IN))*100;vis=true;z=1.12-.08*Math.min(1,lt/(i===S.length-1?LAST:D))}
+    else if(i===k-1&&lt<IN){x=-eio(lt/IN)*35;vis=true;z=1.04}
+    d.style.visibility=vis?'visible':'hidden';d.style.zIndex=i===k?2:1;
+    d.style.transform=`translateX(${x}%)`;d.firstChild.style.transform=`scale(${z})`});
+  // texto: cada palabra sube con retraso
+  lines.forEach(({g,ls},i)=>{
+    if(i===k){g.style.visibility='visible';ls.forEach((e,j)=>{const p=ease((lt-(k===0?.15:.22)-j*.09)/.42);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px) scale(${.92+.08*p})`})}
+    else if(i===k-1&&lt<.25){g.style.visibility='visible';ls.forEach(e=>{const p=lt/.25;e.style.opacity=1-p;e.style.transform=`translateX(${-p*80}px)`})}
+    else g.style.visibility='hidden'});
+  // flecha "swipe" hace un empujón en cada escena; desaparece al final
+  const nud=Math.sin(Math.min(1,lt/.6)*Math.PI);ui.querySelector('svg').style.transform=`translateX(${-nud*12}px)`;
+  const last=S[k].end, ep=last?ease((lt-.7)/.5):0;
+  ui.style.opacity=1-ep;end.style.opacity=ep;end.style.transform=`translateY(${(1-ep)*16}px)`;
+};
+window.__ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{fit();__setTime(+(new URLSearchParams(location.search).get('t')||0))});
+// vista previa en navegador: reproducir en bucle
+if(!navigator.webdriver){let t0=performance.now();__ready.then(()=>{(function f(){__setTime(((performance.now()-t0)/1000)%dur);requestAnimationFrame(f)})()})}
+</script>
+</body></html>
