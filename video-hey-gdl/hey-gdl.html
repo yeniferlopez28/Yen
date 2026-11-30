@@ -40,14 +40,16 @@ html,body{width:1080px;height:100vh;overflow:hidden;background:#0C0B0A}
 <script>
 // Escenas: foto de GDL dentro de la silueta de la barra FIBO + "HEY ___"
 const S=[
-  {img:'pe-udg.webp',      w:['Hey','GDL'],            bg:'#4F5A13', pos:'50% 50%'},
-  {img:'oc-chapultepec.webp',w:['Hey','Chapul','tepec'],bg:'#3A5CFF', pos:'52% 50%'},
-  {img:'oc-colomos.webp',  w:['Hey','Colomos'],        bg:'#D6161D', pos:'48% 50%'},
-  {img:'oc-andares.webp',  w:['Hey','Andares'],        bg:'#4E2275', pos:'47% 50%'},
+  {img:'gdl-escultura.webp', w:['Hey','GDL'],            bg:'#4F5A13', pos:'60% 50%'},
+  {img:'oc-chapultepec.webp',w:['Hey','Chapul','tepec'], bg:'#3A5CFF', pos:'52% 50%'},
+  {img:'gdl-pajaro.webp',    w:['Hey','Pájaro','Amarillo'],bg:'#13306E', pos:'50% 50%'},
+  {img:'oc-colomos.webp',    w:['Hey','Colomos'],        bg:'#D6161D', pos:'48% 50%'},
+  {img:'oc-andares.webp',    w:['Hey','Andares'],        bg:'#4E2275', pos:'47% 50%'},
+  {img:'gdl-arcos.webp',     w:['Hey','Arcos'],          bg:'#C77A12', pos:'50% 50%'},
   {img:'oc-metropolitano.webp',w:['Hey','Parque','Metro'],bg:'#1F5E3A', pos:'62% 50%'},
-  {img:'pe-biblioteca.webp',w:['Hey','Biblio','teca'], bg:'#8A3B1E', pos:'50% 50%'},
-  {img:'pe-concierto.webp',w:['Hey','Concierto'],      bg:'#FF89B8', pos:'45% 50%'},
-  {img:'f-frutos.webp',    w:['Hey','FIBO'],           bg:'#C9F23A', pos:'40% 50%', dark:true, end:true},
+  {img:'pe-biblioteca.webp', w:['Hey','Biblio','teca'],  bg:'#8A3B1E', pos:'50% 50%'},
+  {img:'pe-concierto.webp',  w:['Hey','Concierto'],      bg:'#FF89B8', pos:'45% 50%'},
+  {img:'f-frutos.webp',      w:['Hey','FIBO'],           bg:'#C9F23A', pos:'40% 50%', dark:true, end:true},
 ];
 const D=2.1, IN=.5, LAST=3.4;            // segundos por escena, transición, escena final
 const dur=D*(S.length-1)+LAST; window.__dur=dur;
