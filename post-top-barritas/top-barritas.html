@@ -30,12 +30,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:
 .cv .mk{position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;z-index:3}
 .cv .mk img{width:22px;filter:invert(1)}
 #c1{background:#3a1c68}
-#c1 .pk{position:absolute;left:-30px;top:84px;width:430px;transform:rotate(-14deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
-#c1 .lb{position:absolute;left:14px;bottom:18px;font-size:32px;font-weight:700;letter-spacing:-.4px;color:#fff}
-#c1 .ring{position:absolute;width:210px;height:210px;border:34px solid #ff2fb4;border-radius:50%;right:-40px;top:-44px;opacity:.95}
-#c2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-#c2 div{position:relative;overflow:hidden}
-#c2 div img{position:absolute;width:300px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.cv .tg{position:absolute;z-index:3;font-size:28px;font-weight:700;letter-spacing:-.3px;padding:4px 12px 5px;white-space:nowrap}
 #c5 .bar{position:absolute;left:0;right:0;bottom:22px;height:46px;background:#cdf564;color:#121212;font-size:32px;font-weight:700;letter-spacing:-.5px;padding:3px 0 0 28px}
 #c5 .bar:before{content:'';position:absolute;left:0;top:0;bottom:0;width:12px;background:#121212}
 /* lista */
@@ -66,15 +61,10 @@ body{font-family:'Inter',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:
   <div id="sub">Toca para explorar</div>
 
   <div id="covers">
-    <div class="cv" id="c1"><div class="mk"><img src="../assets/fibo-logo.png"></div><div class="ring"></div><img class="pk" src="../assets/fibo-brownie.webp"><div class="lb">Brownie</div></div>
-    <div class="cv" id="c2">
-      <div style="background:#5b2a86"><img src="../assets/fibo-brownie.webp"></div>
-      <div style="background:#ffd21f"><img src="../assets/fibo-chocolate.webp"></div>
-      <div style="background:#e3262e"><img src="../assets/fibo-frutos.webp"></div>
-      <div style="background:#efe0bb"><img src="../assets/fibo-cookies.webp"></div>
-    </div>
-    <div class="cv" id="c3"><img class="ph" src="../assets/f-chocolate.webp" style="object-position:50% 72%"></div>
-    <div class="cv" id="c4"><div class="mk"><img src="../assets/fibo-logo.png"></div><img class="ph" src="../assets/f-frutos.webp" style="object-position:50% 28%"></div>
+    <div class="cv" id="c1"><div class="mk"><img src="../assets/fibo-logo.png"></div><img class="ph" src="../assets/f-brownie.webp" style="object-position:50% 45%"><div class="tg" style="left:14px;bottom:18px;background:#5b2a86;color:#fff">Brownie</div></div>
+    <div class="cv" id="c2"><div class="mk"><img src="../assets/fibo-logo.png"></div><img class="ph" src="../assets/f-chocolate.webp" style="object-position:50% 60%"><div class="tg" style="right:14px;top:16px;background:#ffd21f;color:#1a1a1a">Chocolate</div></div>
+    <div class="cv" id="c3"><img class="ph" src="../assets/f-maleta.webp" style="object-position:45% 58%"><div class="tg" style="left:14px;top:16px;background:#f2e3bf;color:#2a1d10">Cookies &amp; Cream</div></div>
+    <div class="cv" id="c4"><div class="mk"><img src="../assets/fibo-logo.png"></div><img class="ph" src="../assets/f-frutos.webp" style="object-position:50% 30%"><div class="tg" style="left:50%;top:16px;transform:translateX(-50%);background:#e3262e;color:#fff">Frutos Rojos</div></div>
     <div class="cv" id="c5"><div class="mk"><img src="../assets/fibo-logo.png"></div><img class="ph" src="../assets/f-carro.webp" style="object-position:55% 66%"><div class="bar">Mix de sabores</div></div>
   </div>
 
