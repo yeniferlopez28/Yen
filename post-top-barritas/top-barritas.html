@@ -1,105 +1,185 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Tus top barritas en FIBO</title>
+<title>Tus top barritas</title>
+<link rel="stylesheet" href="../carrusel-spotify/fonts.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+html,body{width:1080px;height:1920px;background:#1c1f1a;overflow:hidden}
 body{font-family:'Inter',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-#card{position:absolute;inset:0;overflow:hidden;
-  background:
-    radial-gradient(120% 55% at 50% 0%,#0f2a17 0%,rgba(15,42,23,0) 60%),
-    radial-gradient(90% 40% at 50% 74%,#1d6b2c 0%,rgba(29,107,44,.35) 45%,rgba(0,0,0,0) 75%),
-    linear-gradient(#0b0f0c,#101a12 55%,#0a0f0b)}
-#grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;pointer-events:none}
-.head{position:absolute;left:0;right:0;top:118px;text-align:center}
-.head h1{font-weight:800;font-size:64px;letter-spacing:-1.5px;color:#c9f25c}
-.head p{font-weight:500;font-size:30px;color:#e6e6e6;margin-top:14px}
-#rainbow{position:absolute;left:-200px;top:70px;width:1480px;height:1100px}
-#hill{position:absolute;left:-160px;top:960px;width:1400px;height:520px;border-radius:50%;
-  background:radial-gradient(50% 50% at 50% 40%,#3fbf4c 0%,#1f8a32 40%,rgba(18,70,28,0) 75%);filter:blur(18px)}
-.ph{position:absolute;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;font-weight:700;font-size:25px;padding:5px 12px 6px;white-space:nowrap;letter-spacing:-.2px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
-.list{position:absolute;left:0;right:0;top:1262px;text-align:center}
-.list div{font-weight:800;font-size:46px;letter-spacing:-.8px;line-height:78px}
-.list b{display:inline-block;width:54px;text-align:right;margin-right:16px;font-weight:800}
-.foot{position:absolute;left:0;right:0;bottom:92px;display:flex;justify-content:center;align-items:center;gap:22px}
-.foot img{height:54px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
-.foot span{font-weight:600;font-size:26px;color:#cfcfcf;letter-spacing:.3px}
+#card{position:absolute;inset:0;overflow:hidden;background:#1c1f1a}
+#swirl{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:blur(7px) saturate(1.05)}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.16;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(140% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+.wide{font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-1px;transform-origin:center}
+/* barra superior */
+.top{position:absolute;left:0;right:0;top:28px;height:84px;z-index:20}
+.back{position:absolute;left:66px;top:22px;width:26px;height:44px}
+.spk{position:absolute;right:32px;top:6px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+.brand{position:absolute;left:50%;top:6px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.brand img{width:62px;filter:invert(1)}
+.np{position:absolute;left:0;right:0;top:30px;text-align:center;font-size:30px;font-weight:500;color:#fff;opacity:0}
+.np b{font-weight:700}
+.np i{display:inline-flex;gap:5px;align-items:flex-end;height:26px;margin-right:16px;vertical-align:-2px}
+.np i s{display:block;width:6px;background:#fff;border-radius:1px}
+/* textos */
+#title{position:absolute;left:0;right:0;top:182px;text-align:center;font-size:56px;color:#c9ec6c;white-space:nowrap}
+#sub{position:absolute;left:0;right:0;top:268px;text-align:center;font-size:36px;font-weight:400;color:#f2f2f2}
+/* portadas */
+.cv{position:absolute;width:366px;height:366px;overflow:hidden;background:#222}
+.cv img.ph{width:100%;height:100%;object-fit:cover;display:block}
+.cv .mk{position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;z-index:3}
+.cv .mk img{width:22px;filter:invert(1)}
+#c1{background:#3a1c68}
+#c1 .pk{position:absolute;left:-30px;top:84px;width:430px;transform:rotate(-14deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+#c1 .lb{position:absolute;left:14px;bottom:18px;font-size:32px;font-weight:700;letter-spacing:-.4px;color:#fff}
+#c1 .ring{position:absolute;width:210px;height:210px;border:34px solid #ff2fb4;border-radius:50%;right:-40px;top:-44px;opacity:.95}
+#c2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+#c2 div{position:relative;overflow:hidden}
+#c2 div img{position:absolute;width:300px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+#c5 .bar{position:absolute;left:0;right:0;bottom:22px;height:46px;background:#cdf564;color:#121212;font-size:32px;font-weight:700;letter-spacing:-.5px;padding:3px 0 0 28px}
+#c5 .bar:before{content:'';position:absolute;left:0;top:0;bottom:0;width:12px;background:#121212}
+/* lista */
+#list{position:absolute;left:0;right:0;top:1318px;text-align:center}
+#list div{height:86px;line-height:86px;font-size:47px;color:#cdf564;white-space:nowrap}
+#list span.n{font-family:'Montserrat';font-weight:500;margin-right:24px;letter-spacing:0}
+/* abajo */
+#prog{position:absolute;left:66px;top:1880px;height:6px;width:200px;border-radius:3px;background:#fff;transform-origin:left}
+#bot{position:absolute;left:0;right:0;top:1712px;height:200px;opacity:0;z-index:20}
+#bot .sig{position:absolute;left:56px;top:0;font-size:26px;color:#fff}
+#bot .dn{position:absolute;left:56px;top:56px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+#bot .pill{position:absolute;left:256px;top:46px;width:574px;height:118px;border-radius:59px;background:#fff;color:#121212;font-size:35px;font-weight:600;display:flex;align-items:center;justify-content:center;letter-spacing:-.3px}
+#bot .tb{position:absolute;right:36px;top:52px;width:106px;height:106px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Montserrat';font-weight:900;line-height:.92;color:#fff;text-align:center}
+#bot .tb small{font-size:26px;letter-spacing:.5px}#bot .tb big{font-size:38px}
 </style></head><body>
 <div id="card">
-  <svg id="rainbow" viewBox="0 0 1480 1100">
-    <defs><filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-    <g id="arcs" filter="url(#soft)" fill="none" stroke-linecap="butt"></g>
-  </svg>
-  <div id="hill"></div>
-  <div class="head" id="head"><h1>Tus top barritas en FIBO</h1><p>Toca para explorar</p></div>
-  <div id="photos"></div>
-  <div class="list" id="list"></div>
-  <div class="foot" id="foot"><img src="../assets/fibo-logo.png" alt="FIBO"><span>Wrapped 2026</span></div>
+  <canvas id="swirl" width="540" height="960"></canvas>
+  <div id="vig"></div>
+
+  <div class="top">
+    <svg class="back" viewBox="0 0 26 44"><path d="M22 4 4 22l18 18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="brand" id="brand"><img src="../assets/fibo-logo.png" alt=""></div>
+    <div class="np" id="np"><i><s id="b1" style="height:12px"></s><s id="b2" style="height:24px"></s><s id="b3" style="height:16px"></s></i><b>en repetición</b> · FIBO</div>
+    <div class="spk"><svg width="44" height="40" viewBox="0 0 44 40"><path d="M4 14h8l12-10v32L12 26H4z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M31 12c3 2.5 4.5 5 4.5 8s-1.5 5.5-4.5 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+  </div>
+
+  <div id="title" class="wide">Tus top barritas</div>
+  <div id="sub">Toca para explorar</div>
+
+  <div id="covers">
+    <div class="cv" id="c1"><div class="mk"><img src="../assets/fibo-logo.png"></div><div class="ring"></div><img class="pk" src="../assets/fibo-brownie.webp"><div class="lb">Brownie</div></div>
+    <div class="cv" id="c2">
+      <div style="background:#5b2a86"><img src="../assets/fibo-brownie.webp"></div>
+      <div style="background:#ffd21f"><img src="../assets/fibo-chocolate.webp"></div>
+      <div style="background:#e3262e"><img src="../assets/fibo-frutos.webp"></div>
+      <div style="background:#efe0bb"><img src="../assets/fibo-cookies.webp"></div>
+    </div>
+    <div class="cv" id="c3"><img class="ph" src="../assets/f-chocolate.webp" style="object-position:50% 72%"></div>
+    <div class="cv" id="c4"><div class="mk"><img src="../assets/fibo-logo.png"></div><img class="ph" src="../assets/f-frutos.webp" style="object-position:50% 28%"></div>
+    <div class="cv" id="c5"><div class="mk"><img src="../assets/fibo-logo.png"></div><img class="ph" src="../assets/f-carro.webp" style="object-position:55% 66%"><div class="bar">Mix de sabores</div></div>
+  </div>
+
+  <div id="list"></div>
+
+  <div id="prog"></div>
+  <div id="bot">
+    <div class="sig">Siguiente</div>
+    <div class="dn"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M20 4v34M5 24l15 15 15-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="pill">Compartir esta historia</div>
+    <div class="tb" id="tb"><small>TOP</small><big>5</big></div>
+  </div>
   <canvas id="grain" width="540" height="960"></canvas>
 </div>
-<script>
-// ——— datos ———
-const ITEMS=[ // orden del ranking (editable)
-  {n:'Brownie',         img:'f-brownie',  pos:'50% 45%', x:96,  y:452, w:410,h:330, tag:{t:'Brownie',bg:'#5b2a86',c:'#fff',x:18,y:272}},
-  {n:'Chocolate',       img:'f-chocolate',pos:'50% 60%', x:612, y:548, w:372,h:300, tag:{t:'Chocolate',bg:'#ffd21f',c:'#1a1a1a',x:206,y:18}},
-  {n:'Frutos Rojos',    img:'f-frutos',   pos:'50% 30%', x:384, y:748, w:320,h:360, tag:{t:'Frutos Rojos',bg:'#e3262e',c:'#fff',x:58,y:-22}},
-  {n:'Cookies & Cream', img:'f-maleta',   pos:'45% 58%', x:84,  y:840, w:352,h:300, tag:{t:'Cookies & Cream',bg:'#f2e3bf',c:'#2a1d10',x:14,y:250}},
-  {n:'Mix de sabores',  img:'f-carro',    pos:'55% 50%', x:652, y:914, w:350,h:270, tag:{t:'Mix de sabores',bg:'#c9f25c',c:'#0d1a0f',x:96,y:222}},
-];
-const Z=[2,3,5,4,1]; // capas
-const ARCS=[ // de afuera hacia adentro
-  {c:'#38c95a',w:62},{c:'#b98cff',w:46},{c:'#4f8dff',w:52},{c:'#ff5470',w:46},{c:'#ffc43d',w:34},{c:'#7be0ff',w:30}];
-// ——— construir ———
-const cx=740,cy=980;let r=700;const arcs=document.getElementById('arcs');
-ARCS.forEach(a=>{r-=a.w/2;const p=document.createElementNS('http://www.w3.org/2000/svg','path');
-  p.setAttribute('d',`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`);p.setAttribute('stroke',a.c);p.setAttribute('stroke-width',a.w+2);
-  p.setAttribute('opacity','.9');arcs.appendChild(p);a.el=p;a.len=Math.PI*r;r-=a.w/2});
-const ph=document.getElementById('photos');
-ITEMS.forEach((it,i)=>{const d=document.createElement('div');d.className='ph';
-  Object.assign(d.style,{left:it.x+'px',top:it.y+'px',width:it.w+'px',height:it.h+'px',zIndex:Z[i]});
-  d.innerHTML=`<img src="../assets/${it.img}.webp" style="object-position:${it.pos}">`;ph.appendChild(d);it.el=d;
-  const t=document.createElement('div');t.className='tag';t.textContent=it.tag.t;
-  Object.assign(t.style,{left:(it.x+it.tag.x)+'px',top:(it.y+it.tag.y)+'px',background:it.tag.bg,color:it.tag.c,zIndex:10+i});ph.appendChild(t);it.tagEl=t});
-const list=document.getElementById('list');
-ITEMS.forEach((it,i)=>{const d=document.createElement('div');d.innerHTML=`<b>${i+1}</b>${it.n}`;list.appendChild(d);it.li=d});
-// grano
-const g=document.getElementById('grain'),gc=g.getContext('2d'),id=gc.createImageData(540,960);
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-for(let k=0;k<id.data.length;k+=4){const v=rnd()*255;id.data[k]=id.data[k+1]=id.data[k+2]=v;id.data[k+3]=255}gc.putImageData(id,0,0);
-// ——— animación (controlada por tiempo, para grabar cuadro a cuadro) ———
-const cl=v=>Math.max(0,Math.min(1,v));
-const eo=t=>1-Math.pow(1-t,3);
-const back=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
-const DUR=9;window.__dur=DUR;
-function setTime(t){
-  // título
-  const h=eo(cl((t-.15)/.6));const head=document.getElementById('head');
-  head.style.opacity=h;head.style.transform=`translateY(${(1-h)*30}px)`;
-  // arcoíris que se dibuja + respiración
-  ARCS.forEach((a,i)=>{const k=eo(cl((t-.3-i*.09)/1.1));
-    a.el.setAttribute('stroke-dasharray',a.len);a.el.setAttribute('stroke-dashoffset',a.len*(1-k))});
-  const rb=document.getElementById('rainbow');
-  rb.style.transform=`translateY(${Math.sin(t*1.1)*6}px) scale(${1+Math.sin(t*.8)*.012})`;
-  rb.style.filter=`hue-rotate(${Math.sin(t*.7)*10}deg)`;
-  const hill=document.getElementById('hill');hill.style.opacity=eo(cl((t-.6)/1));
-  hill.style.transform=`translateX(${Math.sin(t*.6)*14}px)`;
-  // fotos
-  ITEMS.forEach((it,i)=>{const s=1.2+i*.32;const k=cl((t-s)/.55);const b=k<=0?0:back(k);
-    const fl=Math.sin(t*1.3+i*1.7)*4*cl((t-s-.6)/.5);
-    it.el.style.opacity=cl(k*2.5);it.el.style.transform=`translateY(${fl}px) scale(${.6+.4*b})`;
-    const kt=eo(cl((t-s-.35)/.4));it.tagEl.style.opacity=kt;
-    it.tagEl.style.transform=`translateY(${fl}px) translateX(${(1-kt)*-24}px)`;
-    // lista
-    const kl=eo(cl((t-3.2-i*.28)/.5));it.li.style.opacity=kl;it.li.style.transform=`translateY(${(1-kl)*26}px)`});
-  const f=eo(cl((t-4.8)/.6));const foot=document.getElementById('foot');foot.style.opacity=f;
-  g.style.transform=`translate(${(Math.floor(t*12)%3)-1}px,${(Math.floor(t*12)%2)}px) scale(2)`;g.style.transformOrigin='0 0';
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 res;uniform float t;uniform vec2 c;uniform float R;uniform float sq;uniform float rot;uniform float tw;
+vec3 C(float r,float g,float b){return vec3(r,g,b)/255.;}
+vec3 pal(float p){
+  vec3 g=C(64.,120.,34.),k=C(222.,92.,110.),l=C(140.,140.,255.),y=C(190.,242.,255.),d=C(30.,46.,24.),m=C(44.,86.,28.);
+  if(p<.10)return mix(d,k,p/.10);
+  if(p<.20)return mix(k,l,(p-.10)/.10);
+  if(p<.30)return mix(l,y,(p-.20)/.10);
+  if(p<.40)return mix(y,l,(p-.30)/.10);
+  if(p<.50)return mix(l,k,(p-.40)/.10);
+  if(p<.60)return mix(k,g,(p-.50)/.10);
+  if(p<.80)return mix(g,m,(p-.60)/.20);
+  return mix(m,d,(p-.80)/.20);
 }
-g.style.width='540px';g.style.height='960px';g.style.transform='scale(2)';g.style.transformOrigin='0 0';
+void main(){
+  vec2 f=gl_FragCoord.xy;f.y=res.y-f.y;
+  vec2 d=(f-c)/R;d.y/=sq;
+  float r=length(d);float a=atan(d.y,d.x);
+  float wob=.035*sin(a*3.+t*1.1)+.025*sin(r*8.-t*1.7)+.02*sin(a*5.-t*.8+r*4.);
+  float p=r*(1.55+tw)+a/6.2831853+rot+wob;
+  vec3 col=pal(fract(p));
+  float env=smoothstep(1.12,.80,r+wob*.6)*(.55+.45*smoothstep(.05,.6,r));
+  float glow=smoothstep(1.9,1.0,r)*.22;
+  vec3 bg=C(28.,31.,26.);
+  vec3 o=mix(bg,mix(bg,C(46.,82.,30.),1.),glow);
+  o=mix(o,col,env);
+  gl_FragColor=vec4(o,1.);
+}
+</script>
+<script>
+// ——— espiral (WebGL) ———
+const cv=document.getElementById('swirl'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true});
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,document.getElementById('fs').textContent));gl.linkProgram(pr);gl.useProgram(pr);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);gl.uniform2f(U('res'),540,960);
+function swirl(t,cx,cy,R,sq,rot,tw){gl.uniform1f(U('t'),t);gl.uniform2f(U('c'),cx,cy);gl.uniform1f(U('R'),R);gl.uniform1f(U('sq'),sq);gl.uniform1f(U('rot'),rot);gl.uniform1f(U('tw'),tw);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+
+// ——— grano ———
+const g=document.getElementById('grain'),gc=g.getContext('2d');const grains=[];let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let k=0;k<4;k++){const id=gc.createImageData(540,960);for(let i=0;i<id.data.length;i+=4){const v=rnd()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}grains.push(id)}
+
+// ——— lista ———
+const ITEMS=['Brownie','Chocolate 🍫','Frutos Rojos','Cookies & Cream','Mix de sabores'];
+const list=document.getElementById('list');
+const LI=ITEMS.map((n,i)=>{const d=document.createElement('div');d.innerHTML=`<span class="n">${i+1}</span><span class="wide" style="display:inline-block;letter-spacing:.4px">${n}</span>`;list.appendChild(d);return d});
+
+// ——— portadas (posiciones tomadas de la referencia) ———
+const CV=[['c1',123,418],['c2',534,552],['c3',22,766],['c4',269,890],['c5',690,810]].map(([id,x,y],i)=>{const e=document.getElementById(id);e.style.left=x+'px';e.style.top=y+'px';e.style.zIndex=[2,1,3,4,5][i];return e});
+
+// ——— tiempo ———
+const cl=v=>Math.max(0,Math.min(1,v)),eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,k)=>a+(b-a)*k;
+const DUR=8;window.__dur=DUR;
+function setTime(t){
+  // espiral: empieza enorme y girando rápido, se asienta detrás de las portadas y sigue girando lento
+  const s=eio(cl(t/1.25));
+  const cx=270,cy=lerp(520,392,s),R=lerp(640,390,s),sq=lerp(.5,.5,s);
+  const rot=-(t*.2)-1.6*(1-s)*(1-s);const tw=lerp(.35,0,s);
+  swirl(t,cx,cy,R,sq,rot,tw);
+  // título: aparece abajo tenue y sube a su lugar
+  const kt=eo(cl((t-.05)/.7)),T=document.getElementById('title');
+  T.style.transform=`translateY(${lerp(190,0,eo(cl((t-.1)/.75)))}px) scaleX(1.1)`;T.style.opacity=lerp(0,1,kt);
+  T.style.color=`rgb(${lerp(120,201,kt)|0},${lerp(140,236,kt)|0},${lerp(80,108,kt)|0})`;
+  const ks=eo(cl((t-.85)/.4)),S=document.getElementById('sub');S.style.opacity=ks;S.style.transform=`translateY(${(1-ks)*10}px)`;
+  // portadas: entran translúcidas y desenfocadas
+  CV.forEach((e,i)=>{const k=eo(cl((t-.28-i*.11)/.45));e.style.opacity=k;e.style.filter=`blur(${(1-k)*10}px) brightness(${lerp(1.25,1,k)})`;
+    let rotz=0,sc=lerp(.94,1,k);
+    if(i===0){const w=cl((t-2.15)/.7);rotz=w>0&&w<1?-5*Math.sin(w*Math.PI)*(1-w):0;sc*=1+.04*Math.sin(Math.PI*w)*(1-w)}
+    e.style.transform=`scale(${sc}) rotate(${rotz}deg)`});
+  // lista
+  LI.forEach((d,i)=>{const k=eo(cl((t-.3-i*.13)/.55));d.style.opacity=k;d.style.transform=`translateY(${(1-k)*44}px)`;
+    d.style.color=`rgb(${lerp(90,205,k)|0},${lerp(100,245,k)|0},${lerp(60,100,k)|0})`});
+  // barra de progreso → controles de abajo
+  const pr=document.getElementById('prog');const kp=cl((t-.2)/2.1);pr.style.transform=`scaleX(${lerp(.25,1,kp)})`;pr.style.opacity=t<2.3?1:Math.max(0,1-(t-2.3)/.2);
+  const kb=eo(cl((t-2.35)/.35));const B=document.getElementById('bot');B.style.opacity=kb;B.style.transform=`translateY(${(1-kb)*16}px)`;
+  const tb=document.getElementById('tb');const kc=cl((t-4.2)/.35);tb.style.background=`rgba(255,255,255,${kc})`;tb.style.color=kc>.5?'#121212':'#fff';
+  // arriba: logo → "sonando"
+  const kn=cl((t-2.3)/.3);document.getElementById('brand').style.opacity=1-kn;document.getElementById('np').style.opacity=kn;
+  ['b1','b2','b3'].forEach((id,i)=>document.getElementById(id).style.height=(8+16*Math.abs(Math.sin(t*4.2+i*1.9)))+'px');
+  // grano
+  gc.putImageData(grains[Math.floor(t*15)%4],0,0);
+}
 window.__setTime=setTime;
 const q=new URLSearchParams(location.search);
-if(q.has('still'))setTime(99);
-else if(!q.has('rec')){const t0=performance.now();(function loop(){setTime(((performance.now()-t0)/1000)%(DUR+1));requestAnimationFrame(loop)})()}
+if(q.has('still'))setTime(+q.get('still')||6);
+else if(!q.has('rec')){const t0=performance.now();(function loop(){setTime(((performance.now()-t0)/1000)%(DUR+.5));requestAnimationFrame(loop)})()}
 </script>
 </body></html>

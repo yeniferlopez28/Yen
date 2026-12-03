@@ -1,8 +1,8 @@
 // node render.js [still]  → top-barritas.png ; node render.js → top-barritas.mp4 (9:16, 30 fps)
 const {chromium}=require('playwright');const path=require('path');const {spawn}=require('child_process');
 const FPS=30,dir=__dirname,url='file://'+path.join(dir,'top-barritas.html');
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
-if(process.argv[2]==='still'){await p.goto(url+'?still');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader']});const p=await b.newPage({viewport:{width:1080,height:1920}});
+if(process.argv[2]==='still'){await p.goto(url+'?still=6');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
   await p.screenshot({path:path.join(dir,'top-barritas.png')});await b.close();return}
 await p.goto(url+'?rec');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
 const dur=await p.evaluate(()=>window.__dur),n=Math.round(dur*FPS);
