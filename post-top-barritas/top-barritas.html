@@ -127,7 +127,7 @@ const g=document.getElementById('grain'),gc=g.getContext('2d');const grains=[];l
 for(let k=0;k<4;k++){const id=gc.createImageData(540,960);for(let i=0;i<id.data.length;i+=4){const v=rnd()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}grains.push(id)}
 
 // ——— lista ———
-const ITEMS=['Brownie','Chocolate 🍫','Frutos Rojos','Cookies & Cream','Mix de sabores'];
+const ITEMS=['Brownie','Chocolate','Frutos Rojos','Cookies & Cream','Mix de sabores'];
 const list=document.getElementById('list');
 const LI=ITEMS.map((n,i)=>{const d=document.createElement('div');d.innerHTML=`<span class="n">${i+1}</span><span class="wide" style="display:inline-block;letter-spacing:.4px">${n}</span>`;list.appendChild(d);return d});
 
