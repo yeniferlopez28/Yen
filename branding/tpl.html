@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Postresuki · Branding</title>
+<style>
+/*
+VOICE: dulce, cálida y artesanal, con chispa; repostería de barrio hecha con cariño.
+IDEA: un tablero de marca como los de estudio: mosaico de piezas (caja, bolsa, tarjeta, papel de envoltura).
+PICTURE: el pastel-corazón del logo convertido en ícono, repetido en empaques y patrón.
+COLOUR and TYPE: vino del logo + crema, arena, cacao y rosa betún; Mystery Quest (la letra del logo) + Outfit.
+LAYOUT: mosaico de cuadros sin separación, 2 columnas; 1 columna en teléfono.
+*/
+@font-face{font-family:MQ;src:url(__MQ__) format('woff2')}
+@font-face{font-family:Outfit;font-weight:400;src:url(__O4__) format('woff2')}
+@font-face{font-family:Outfit;font-weight:600;src:url(__O6__) format('woff2')}
+@font-face{font-family:Outfit;font-weight:800;src:url(__O8__) format('woff2')}
+:root{--vino:#7A0A1C;--crema:#F7EEDD;--arena:#E8C9A0;--cacao:#3B1A14;--rosa:#EBB7B0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2a1410;color:var(--cacao);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.board{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.t{position:relative;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.full{grid-column:1/-1;aspect-ratio:2/1}
+.lbl{position:absolute;left:24px;top:20px;font:600 12px/1 Outfit;letter-spacing:.02em;opacity:.75}
+.mq{font-family:MQ,cursive;font-weight:400}
+.crema{background:var(--crema)}.vino{background:var(--vino);color:var(--crema)}.arena{background:var(--arena)}.cacao{background:var(--cacao);color:var(--crema)}.rosa{background:var(--rosa)}
+img{display:block}
+/* hero */
+.hero{flex-direction:column;gap:8px;text-align:center}
+.hero img{width:min(38%,380px)}
+.hero h1{margin:14px 0 0;font:400 clamp(30px,5vw,58px)/1.05 MQ,cursive;color:var(--vino)}
+.hero p{margin:0;font:600 clamp(12px,1.4vw,15px)/1.4 Outfit;color:var(--cacao);opacity:.7}
+.corner{position:absolute;font:600 12px Outfit;color:var(--vino);opacity:.7}
+/* stacked wordmark */
+.stack{flex-direction:column;line-height:.78}
+.stack .w{font:400 clamp(44px,8vw,96px)/1 MQ,cursive;display:block;margin-top:-.42em}.stack .w:first-of-type{margin-top:0}
+/* palette */
+.pal{display:grid;grid-template-rows:repeat(5,1fr);width:100%;height:100%}
+.pal div{display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px 12px;font:600 14px Outfit}
+.pal small{font-weight:400;opacity:.8}
+/* photo */
+.ph{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;right:7%;bottom:7%;width:30%;border-radius:50%;box-shadow:0 10px 24px #0005;transform:rotate(-10deg)}
+/* pattern */
+.pat{background:var(--vino);color:var(--crema)}
+.pat .it{position:absolute;transform:translate(-50%,-50%) rotate(var(--r))}
+.pat .w{font:400 clamp(18px,2.6vw,32px) MQ,cursive;white-space:nowrap}
+.pat .s{font:600 clamp(9px,1vw,12px) Outfit;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;opacity:.85}
+.pat .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--crema);color:var(--vino);padding:14px 36px;font:400 clamp(26px,4vw,48px) MQ,cursive;box-shadow:0 12px 30px #0006}
+/* cards */
+.cards{aspect-ratio:auto;flex-direction:column;gap:clamp(12px,2.4vw,28px);padding:6% 0}
+.card{width:min(62%,560px);aspect-ratio:1.75;flex:none;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 18px 40px #0007}
+.card.front img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(1.1)}
+.card.front .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.card.front .c img{width:24%}
+.card.front .c b{font:400 clamp(16px,2.6vw,30px) MQ,cursive;color:var(--crema)}
+.card.back{background:var(--crema);display:grid;grid-template-columns:1.5fr auto 1fr;align-items:center;padding:6% 7%;gap:5%;color:var(--cacao)}
+.card.back .wm{font:400 clamp(15px,2.4vw,28px)/1 MQ,cursive;color:var(--vino)}
+.card.back p{margin:.4em 0 0;font:400 clamp(8px,1.05vw,12px)/1.6 Outfit}
+.card.back p b{font-weight:600}
+.card.back i{width:1px;height:70%;background:var(--cacao);opacity:.5}
+.card.back img{width:100%}
+/* tote */
+.tote{width:66%}
+/* badge */
+.badge{width:70%}
+/* type */
+.type{flex-direction:column;align-items:flex-start;justify-content:center;padding:0 10%;gap:6px}
+.type .aa{font:400 clamp(70px,12vw,150px)/1 MQ,cursive}
+.type h3{margin:0;font:600 18px Outfit}
+.type p{margin:0;font:400 15px/1.5 Outfit;opacity:.85}
+.type .o{font:800 clamp(40px,6vw,74px)/1 Outfit;letter-spacing:-.02em}
+/* ig post */
+.post{width:72%;aspect-ratio:4/5;background:var(--vino);box-shadow:0 16px 36px #0005;display:flex;flex-direction:column;padding:4%;gap:3%}
+.post img{flex:1;width:100%;object-fit:cover;min-height:0}
+.post div{display:flex;justify-content:space-between;align-items:center;color:var(--crema)}
+.post b{font:400 clamp(16px,2.4vw,28px) MQ,cursive}
+.post span{font:600 clamp(9px,1.1vw,12px) Outfit;background:var(--crema);color:var(--vino);padding:6px 12px;border-radius:99px}
+/* versions */
+.versw{aspect-ratio:4/1}.vers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;height:100%}
+.vers>div{display:flex;align-items:center;justify-content:center;padding:16%}
+.vers img{width:100%}
+.vers .wm2{font:400 clamp(18px,3vw,34px)/1 MQ,cursive;text-align:center}
+foot{display:block}
+.note{max-width:1200px;margin:0 auto;padding:18px 24px 28px;color:#f7eedd99;font:400 13px Outfit}
+@media(max-width:600px){.board{grid-template-columns:1fr}.full{aspect-ratio:1}.versw{aspect-ratio:1}.cards{aspect-ratio:auto}.pat .w{font-size:3.3vw}.pat .s{font-size:1.6vw;letter-spacing:.04em}.cards{padding:52px 0 36px}.pat .tag{white-space:nowrap;font-size:7.5vw;padding:10px 22px}.stack .w{font-size:13vw}.hero img{width:56%}.vers{grid-template-columns:repeat(2,1fr)}.card{width:82%}.lbl{left:16px;top:14px}}
+</style>
+</head>
+<body>
+<main class="board">
+
+<section class="t full crema hero">
+ <span class="corner" style="left:24px;top:20px">Identidad de marca</span>
+ <span class="corner" style="right:24px;top:20px">Propuesta 2026</span>
+ <img src="__LOGO__" alt="Logo de El Postresuki">
+ <h1>Un detallito bien dulce</h1>
+ <p>Repostería creativa · desde 2018</p>
+</section>
+
+<section class="t vino"><span class="lbl">Cajas</span>
+ <svg viewBox="0 0 400 400" width="78%" aria-label="Cajas apiladas con la marca">
+  <defs>
+   <pattern id="st" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><rect width="16" height="16" fill="#F7EEDD"/><rect width="8" height="16" fill="#7A0A1C"/></pattern>
+   <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#E8C9A0"/><circle cx="9" cy="9" r="2.2" fill="#7A0A1C" opacity=".35"/></pattern>
+  </defs>
+  <g transform="translate(0,6)">
+   <!-- bottom box: cacao -->
+   <polygon points="70,290 250,320 250,370 70,340" fill="#3B1A14"/>
+   <polygon points="250,320 340,290 340,340 250,370" fill="#2a1410"/>
+   <polygon points="70,290 160,262 340,290 250,320" fill="#4a241c"/>
+   <image href="__HEARTA__" x="130" y="300" width="50" height="36" transform="skewY(9.5) translate(0,-24)"/>
+   <!-- middle box: arena with wordmark -->
+   <polygon points="80,200 250,228 250,288 80,260" fill="#E8C9A0"/>
+   <polygon points="250,228 330,202 330,262 250,288" fill="#d6b183"/>
+   <polygon points="80,200 165,175 330,202 250,228" fill="url(#dots)"/>
+   <text x="165" y="255" transform="skewY(9.5) translate(0,-27)" text-anchor="middle" font-family="MQ" font-size="30" fill="#7A0A1C">Postresuki</text>
+   <!-- top box: stripes -->
+   <polygon points="95,120 245,145 245,200 95,175" fill="url(#st)"/>
+   <polygon points="245,145 318,122 318,177 245,200" fill="#5e0715"/>
+   <polygon points="95,120 172,98 318,122 245,145" fill="#F7EEDD"/>
+   <ellipse cx="205" cy="121" rx="34" ry="11" fill="#7A0A1C"/>
+   <image href="__HEARTC__" x="192" y="112" width="26" height="18"/>
+  </g>
+ </svg>
+</section>
+
+<section class="t"><span class="lbl" style="color:#fff;z-index:2">Sello en producto</span>
+ <img class="ph" src="__FOTO1__" alt="Minicakes de El Postresuki">
+ <img class="sticker" src="__LOGO__" alt="">
+</section>
+
+<section class="t arena stack" aria-label="Logotipo repetido">
+ <span class="lbl" style="color:var(--vino)">Logotipo</span>
+ <span class="w" style="color:var(--crema)">Postresuki</span>
+ <span class="w" style="color:var(--cacao)">Postresuki</span>
+ <span class="w" style="color:var(--vino)">Postresuki</span>
+</section>
+
+<section class="t" aria-label="Paleta de color">
+ <div class="pal">
+  <div style="background:#7A0A1C;color:#F7EEDD"><span>Vino Postresuki</span><small>#7A0A1C</small></div>
+  <div style="background:#F7EEDD"><span>Crema merengue</span><small>#F7EEDD</small></div>
+  <div style="background:#E8C9A0"><span>Arena galleta</span><small>#E8C9A0</small></div>
+  <div style="background:#EBB7B0"><span>Rosa betún</span><small>#EBB7B0</small></div>
+  <div style="background:#3B1A14;color:#F7EEDD"><span>Cacao</span><small>#3B1A14</small></div>
+ </div>
+</section>
+
+<section class="t full pat" id="pat" aria-label="Papel de envoltura con patrón">
+ <span class="lbl" style="z-index:2;background:var(--vino);padding:6px 10px;margin:-6px -10px;opacity:1">Papel de envoltura</span>
+ <div class="tag">El Postresuki</div>
+</section>
+
+<section class="t full cacao cards" aria-label="Tarjeta de presentación">
+ <span class="lbl">Tarjeta de presentación</span>
+ <div class="card front"><img class="bg" src="__TEX__" alt=""><div class="c"><img src="__HEARTC__" alt=""><b>El Postresuki</b></div></div>
+ <div class="card back">
+  <div><div class="wm">El Postresuki</div>
+   <p>Repostería creativa · un detallito bien dulce</p>
+   <p><b>WhatsApp</b> 33 2384 5782<br><b>Instagram</b> @el_postresuki<br><b>Pedidos</b> con 1 a 5 días de anticipación</p></div>
+  <i></i>
+  <img src="__QR__" alt="Código QR a Instagram">
+ </div>
+</section>
+
+<section class="t rosa"><span class="lbl">Bolsa</span>
+ <svg class="tote" viewBox="0 0 300 330" aria-label="Bolsa de tela">
+  <path d="M95 92 C95 20 205 20 205 92" fill="none" stroke="#F7EEDD" stroke-width="12"/>
+  <path d="M40 90 L260 90 L272 320 L28 320 Z" fill="#F7EEDD"/>
+  <path d="M40 90 L260 90 L262 120 L38 120Z" fill="#000" opacity=".05"/>
+  <g transform="translate(150 215) rotate(-12)">
+   <text text-anchor="middle" font-family="MQ" font-size="58" fill="#7A0A1C" y="0">Postresuki</text>
+   <text text-anchor="middle" font-family="Outfit" font-weight="600" font-size="11" letter-spacing="2" fill="#7A0A1C" y="30">UN DETALLITO BIEN DULCE</text>
+  </g>
+ </svg>
+</section>
+
+<section class="t crema"><span class="lbl" style="color:var(--vino)">Sello / sticker</span>
+ <svg class="badge" viewBox="0 0 300 300" aria-label="Sello circular">
+  <defs><path id="cir" d="M150 150 m-112 0 a112 112 0 1 1 224 0 a112 112 0 1 1 -224 0"/></defs>
+  <circle cx="150" cy="150" r="146" fill="#7A0A1C"/>
+  <circle cx="150" cy="150" r="134" fill="none" stroke="#F7EEDD" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <text font-family="Outfit" font-weight="600" font-size="17" letter-spacing="4.2" fill="#F7EEDD"><textPath href="#cir">HECHO A MANO · REPOSTERÍA CREATIVA · DESDE 2018 ·</textPath></text>
+  <image href="__HEARTC__" x="95" y="110" width="110" height="80"/>
+ </svg>
+</section>
+
+<section class="t vino type"><span class="lbl">Tipografía</span>
+ <div class="aa">Aa</div>
+ <h3>Mystery Quest · títulos</h3>
+ <p>La misma letra juguetona del logo, para nombres y frases cortas.</p>
+ <div class="o" style="margin-top:18px">Aa</div>
+ <h3>Outfit · textos</h3>
+ <p>Limpia y fácil de leer: precios, descripciones y datos.</p>
+</section>
+
+<section class="t arena"><span class="lbl" style="color:var(--vino)">Publicación</span>
+ <div class="post"><img src="__FOTO2__" alt="Cupcakes de El Postresuki"><div><b>Cupcakes</b><span>Pide el tuyo</span></div></div>
+</section>
+
+<section class="t full crema versw" aria-label="Versiones del logo">
+ <span class="lbl" style="color:var(--vino);z-index:2">Versiones del logo</span>
+ <div class="vers">
+  <div class="crema"><img src="__LOGO__" alt="Logo completo"></div>
+  <div class="vino"><img src="__HEARTC__" alt="Ícono crema"></div>
+  <div class="arena"><img src="__HEARTV__" alt="Ícono vino"></div>
+  <div class="cacao"><div class="wm2" style="color:var(--arena)">El<br>Postresuki</div></div>
+ </div>
+</section>
+
+</main>
+<p class="note">Propuesta de identidad para El Postresuki · logo original de la marca · fotos de sus propios productos.</p>
+<script>
+{
+ const pat=document.getElementById('pat');const H='__HEARTC__';
+ const items=[];const words=['Postresuki','hecho a mano','Postresuki','desde 2018','Postresuki','repostería creativa'];
+ let k=0;
+ for(let r=0;r<5;r++)for(let c=0;c<7;c++){
+  const x=(c+0.5+(r%2?0.5:0))/7*100,y=(r+0.5)/5*100,rot=((r*7+c)%2?-8:8)+(r%2?180:0);
+  const t=(r+c)%3;
+  if(t===0)items.push(`<img class="it" src="${H}" style="left:${x}%;top:${y}%;width:7%;--r:${rot}deg" alt="">`);
+  else if(t===1)items.push(`<span class="it w" style="left:${x}%;top:${y}%;--r:${rot}deg">Postresuki</span>`);
+  else items.push(`<span class="it s" style="left:${x}%;top:${y}%;--r:${rot}deg">${words[(k++)%words.length].replace('Postresuki','hecho a mano')}</span>`);
+ }
+ pat.insertAdjacentHTML('afterbegin',items.join(''));
+}
+</script>
+</body>
+</html>
