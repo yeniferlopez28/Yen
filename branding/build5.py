@@ -26,6 +26,7 @@ h=h.replace('<title>El Postresuki · Branding</title>','<title>El Postresuki · 
 h=h.replace('<section class="t full crema versw"',open('pk/ex.html').read()+'\n<section class="t full crema versw"',1)
 h=h.replace('</style>',open('pk/ex.css').read()+'</style>',1)
 h=h.replace('</body>','<script>\n'+open('pk/ex.js').read()+'\n</script>\n</body>',1)
+h=h.replace('<section class="t full ex-stw"','<section class="t full" style="background:#A9786A" aria-label="Pantallas y tarjetas con stickers de pastelito">\n <span class="lbl" style="color:var(--crema);z-index:2">Tarjetas y pantallas</span>\n'+open('cards/wide.svg').read()+'\n</section>\n<section class="t full ex-stw"',1)
 open('tpl5.html','w').write(h)
 R={'__WRAP__':u('a/envoltura_tile.jpg','image/jpeg'),'__GV__':u(F+'gv/package/files/great-vibes-latin-400-normal.woff2','font/woff2'),'__KRAFTD__':s(pat.kraft_day()),'__DAYT__':s(pat.day_tile()),
  '__PMA__':u('a/pm_arena.png','image/png'),
