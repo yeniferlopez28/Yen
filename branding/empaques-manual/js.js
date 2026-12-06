@@ -67,6 +67,10 @@ const S={
   box(fl,k,{x:-26,y:-12,W:16,D:16,H:16,top:'pk-vi',st:'vc',lid:3,wins:[{x:3,y:2.4,w:10,d:10,r:1.6}],fill:{src:FILL.mini,x:0,y:-.6,w:16,h:16},topHtml:k=>`<img src="${IMG.pmc}" alt="" style="position:absolute;left:${px(3.2,k)};top:${px(13.2,k)};width:${px(9.6,k)}">`,front:k=>seal(k,8,.2,4.4)+plq(k,8,9,7)});
   const W=19.5,[a,b,s]=q(W,1.6,.6,2.2);
   box(fl,k,{x:1,y:-9,W,D:W,H:9.5,top:'pk-cr',st:'rc',lid:2.6,ribW:2.2,wins:[[a,a],[b,a],[a,b],[b,b]].map(([x,y])=>({x,y,w:s,d:s,r:'c'})),fill:{src:FILL.cup,x:0,y:0,w:W,h:W},ribs:[{dir:'x',at:W/2},{dir:'y',at:W/2}],seal:5.4})}},
+ duoM:{w:600,h:600,k:9.6,rx:56,rz:-30,dy:20,build(fl,k){
+  box(fl,k,{x:-17,y:-19,W:16,D:16,H:16,top:'pk-vi',st:'vc',lid:3,wins:[{x:3,y:2.4,w:10,d:10,r:1.6}],fill:{src:FILL.mini,x:0,y:-.6,w:16,h:16},topHtml:k=>`<img src="${IMG.pmc}" alt="" style="position:absolute;left:${px(3.2,k)};top:${px(13.2,k)};width:${px(9.6,k)}">`,front:k=>seal(k,8,.2,4.4)+plq(k,8,9,7)});
+  const W=19.5,[a,b,s]=q(W,1.6,.6,2.2);
+  box(fl,k,{x:-6,y:1,W,D:W,H:9.5,top:'pk-cr',st:'rc',lid:2.6,ribW:2.2,wins:[[a,a],[b,a],[a,b],[b,b]].map(([x,y])=>({x,y,w:s,d:s,r:'c'})),fill:{src:FILL.cup,x:0,y:0,w:W,h:W},ribs:[{dir:'x',at:W/2},{dir:'y',at:W/2}],seal:5.4})}},
  galletas:{w:600,h:600,k:12.5,rx:56,rz:-32,dy:70,build(fl,k){
   box(fl,k,{x:-13,y:-11.25,W:26,D:22.5,H:7,top:'pk-cr',st:'vc',lid:2.4,wins:[{x:3,y:3,w:20,d:12,r:1.4}],fill:{src:FILL.ck2,x:3,y:3,w:20,h:12}});
   box(fl,k,{x:-10.5,y:-9.5,z:7,W:21,D:18,H:6,top:'pk-ro',side:'pk-vi',lid:2,wins:[{x:2.6,y:2.4,w:12,d:8.6,r:1.2}],fill:{src:FILL.ck1,x:2.6,y:2.4,w:12,h:8.6},ribs:[{dir:'y',at:17.6}],seal:4.6,sealAt:[17.6,13],topHtml:k=>`<img src="${IMG.pm}" alt="" style="position:absolute;left:${px(2.6,k)};top:${px(12.4,k)};width:${px(11.5,k)}">`});}},

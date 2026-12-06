@@ -16,3 +16,12 @@
 @media(max-width:600px){.ex-stw{aspect-ratio:auto!important;display:block!important}.ex-stw .ex-stories{position:relative;padding:56px 4% 22px;row-gap:12px}}
 .ex-st>b,.ex-st>small,.ex-st>ol{width:100%}
 .ex-st>img:not(.ph){flex:none;align-self:center;height:auto}
+.pk-m,.ex-pm,.pc-m{display:none}
+@media(max-width:600px){
+ .pk-d,.ex-pd,.pc-d{display:none!important}.pk-m,.ex-pm,.pc-m{display:block}
+ .igt.full{aspect-ratio:auto!important}
+ section[data-m="pos"]{aspect-ratio:600/790!important}
+ section[data-m="tar"]{aspect-ratio:4/5!important}
+ .desk .scene{font-size:2.7vw}
+}
+.lbl{z-index:3}
