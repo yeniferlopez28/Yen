@@ -1,31 +1,248 @@
-{"productos":[
- {"id":"minicakenav","n":"Minicake navideño 🍰🎄","d":"Elige sabor a tu elección en cua…","p":null,"photos":["minicakenav"]},
- {"id":"jengibre","n":"Set Familiar de galletas de jengibre","d":"Agenda del 1 al 7 de noviembre…","p":null,"photos":["jengibre"]},
- {"id":"casita","n":"Kit para decorar tu casita de galleta","d":"Las galletas duran hasta 3 mes…","p":250,"photos":["tile1"]},
- {"id":"dospisos","n":"Pastelukis de dos pisos o más","d":"","p":null,"photos":["dospisos"]},
- {"id":"imagenes","n":"Pastelukis con imágenes comestibles 🖼️","d":"","p":null,"photos":["imagenes"]},
- {"id":"flores","n":"Pastelukis con flores","d":"","p":null,"photos":["flores"]},
- {"id":"vintage","n":"Vintage Cake","d":"","p":null,"photos":["vintage"]},
- {"id":"minicake","n":"MiniCake🍰","d":"","p":220,"photos":["tile2","minicake"]},
- {"id":"x5","n":"Pastelukis San Valentín","d":"(nombre pendiente)","p":null,"photos":["tile5"]},
- {"id":"galletasdec","n":"Galletas decoradas 🍪","d":"","p":null,"photos":["galletasdec"]},
- {"id":"setrojo","n":"Set Rojo","d":"Incluye 5 galletukis grandes y 3…","p":350,"photos":["tile4","setrojo"]},
- {"id":"setrosa","n":"Set Rosa 💗🌸🍒","d":"(Foto comestible totalmente pe…","p":350,"photos":["setrosa"]},
- {"id":"amistad","n":"Galletas de la amistad","d":"Cada set tiene su respectivo pr…","p":null,"photos":["tile6","amistad"]},
- {"id":"cupcakes","n":"Cup cakes","d":"(Incluye foto personalizada tipo…","p":300,"photos":["cupcakes"]},
- {"id":"bouquet","n":"Bouquet","d":"Elige tu sabor favorito 🧁😋","p":null,"photos":["bouquet"]},
- {"id":"kitminicake","n":"Kit para decorar minicake","d":"Incluye 4 decoraciones y 2 colo…","p":200,"photos":["tile3","kitminicake"]},
- {"id":"kitcupcakes","n":"Kit para decorar Cupcakesukis","d":"","p":171,"photos":["kitcupcakes"]},
- {"id":"kitgalletukis","n":"Kit para decorar galletukis","d":"","p":140,"photos":["kitgalletukis"]},
- {"id":"flowerbox","n":"Flower Cake Box","d":"El pasteluki es totalmente perso…","p":null,"photos":["flowerbox"]}
-],
-"colecciones":[
- {"n":"NAVIDAD 2026 🎄","items":["minicakenav","jengibre","casita"]},
- {"n":"Pasteles personalizados","items":["dospisos","imagenes","flores","vintage"]},
- {"n":"Mini cakes","items":["minicake","x5","flowerbox"]},
- {"n":"Galletas decoradas","items":["galletasdec","setrojo","setrosa","amistad"]},
- {"n":"Cupcakes y bouquets","items":["cupcakes","bouquet"]},
- {"n":"Kits para decorar","items":["casita","kitminicake","kitcupcakes","kitgalletukis"]},
- {"n":"Regalos y ocasiones especiales","items":["flowerbox","amistad","setrojo"]}
-],
-"grid":["minicakenav","jengibre","casita","dospisos","minicake","galletasdec"]}
+{
+ "productos": [
+  {
+   "id": "minicakenav",
+   "n": "Minicake navideño 🍰🎄",
+   "d": "Elige sabor a tu elección en cua…",
+   "p": null,
+   "photos": [
+    "minicakenav"
+   ]
+  },
+  {
+   "id": "jengibre",
+   "n": "Set Familiar de galletas de jengibre",
+   "d": "Agenda del 1 al 7 de noviembre…",
+   "p": null,
+   "photos": [
+    "jengibre"
+   ]
+  },
+  {
+   "id": "casita",
+   "n": "Kit para decorar tu casita de galleta",
+   "d": "Las galletas duran hasta 3 mes…",
+   "p": 250,
+   "photos": [
+    "tile1"
+   ]
+  },
+  {
+   "id": "dospisos",
+   "n": "Pastelukis de dos pisos o más",
+   "d": "",
+   "p": null,
+   "photos": [
+    "dospisos"
+   ]
+  },
+  {
+   "id": "imagenes",
+   "n": "Pastelukis con imágenes comestibles 🖼️",
+   "d": "",
+   "p": null,
+   "photos": [
+    "imagenes"
+   ]
+  },
+  {
+   "id": "flores",
+   "n": "Pastelukis con flores",
+   "d": "",
+   "p": null,
+   "photos": [
+    "flores"
+   ]
+  },
+  {
+   "id": "vintage",
+   "n": "Vintage Cake",
+   "d": "",
+   "p": null,
+   "photos": [
+    "vintage"
+   ]
+  },
+  {
+   "id": "minicake",
+   "n": "MiniCake🍰",
+   "d": "",
+   "p": 220,
+   "photos": [
+    "mc_1",
+    "mc_2",
+    "mc_3"
+   ]
+  },
+  {
+   "id": "x5",
+   "n": "Pastelukis San Valentín",
+   "d": "(nombre pendiente)",
+   "p": null,
+   "photos": [
+    "tile5"
+   ]
+  },
+  {
+   "id": "galletasdec",
+   "n": "Galletas decoradas 🍪",
+   "d": "",
+   "p": null,
+   "photos": [
+    "galletasdec"
+   ]
+  },
+  {
+   "id": "setrojo",
+   "n": "Set Rojo",
+   "d": "Incluye 5 galletukis grandes y 3…",
+   "p": 350,
+   "photos": [
+    "tile4",
+    "setrojo"
+   ]
+  },
+  {
+   "id": "setrosa",
+   "n": "Set Rosa 💗🌸🍒",
+   "d": "(Foto comestible totalmente pe…",
+   "p": 350,
+   "photos": [
+    "setrosa"
+   ]
+  },
+  {
+   "id": "amistad",
+   "n": "Galletas de la amistad",
+   "d": "Cada set tiene su respectivo pr…",
+   "p": null,
+   "photos": [
+    "tile6",
+    "amistad"
+   ]
+  },
+  {
+   "id": "cupcakes",
+   "n": "Cup cakes",
+   "d": "(Incluye foto personalizada tipo…",
+   "p": 300,
+   "photos": [
+    "cupcakes"
+   ]
+  },
+  {
+   "id": "bouquet",
+   "n": "Bouquet",
+   "d": "Elige tu sabor favorito 🧁😋",
+   "p": null,
+   "photos": [
+    "bouquet"
+   ]
+  },
+  {
+   "id": "kitminicake",
+   "n": "Kit para decorar minicake",
+   "d": "Incluye 4 decoraciones y 2 colo…",
+   "p": 200,
+   "photos": [
+    "tile3",
+    "kitminicake"
+   ]
+  },
+  {
+   "id": "kitcupcakes",
+   "n": "Kit para decorar Cupcakesukis",
+   "d": "",
+   "p": 171,
+   "photos": [
+    "kitcupcakes"
+   ]
+  },
+  {
+   "id": "kitgalletukis",
+   "n": "Kit para decorar galletukis",
+   "d": "",
+   "p": 140,
+   "photos": [
+    "kitgalletukis"
+   ]
+  },
+  {
+   "id": "flowerbox",
+   "n": "Flower Cake Box",
+   "d": "El pasteluki es totalmente perso…",
+   "p": null,
+   "photos": [
+    "flowerbox"
+   ]
+  }
+ ],
+ "colecciones": [
+  {
+   "n": "NAVIDAD 2026 🎄",
+   "items": [
+    "minicakenav",
+    "jengibre",
+    "casita"
+   ]
+  },
+  {
+   "n": "Pasteles personalizados",
+   "items": [
+    "dospisos",
+    "imagenes",
+    "flores",
+    "vintage"
+   ]
+  },
+  {
+   "n": "Mini cakes",
+   "items": [
+    "minicake",
+    "x5",
+    "flowerbox"
+   ]
+  },
+  {
+   "n": "Galletas decoradas",
+   "items": [
+    "galletasdec",
+    "setrojo",
+    "setrosa",
+    "amistad"
+   ]
+  },
+  {
+   "n": "Cupcakes y bouquets",
+   "items": [
+    "cupcakes",
+    "bouquet"
+   ]
+  },
+  {
+   "n": "Kits para decorar",
+   "items": [
+    "casita",
+    "kitminicake",
+    "kitcupcakes",
+    "kitgalletukis"
+   ]
+  },
+  {
+   "n": "Regalos y ocasiones especiales",
+   "items": [
+    "flowerbox",
+    "amistad",
+    "setrojo"
+   ]
+  }
+ ],
+ "grid": [
+  "minicakenav",
+  "jengibre",
+  "casita",
+  "dospisos",
+  "minicake",
+  "galletasdec"
+ ]
+}

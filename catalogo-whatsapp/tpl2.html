@@ -34,14 +34,18 @@ svg{display:block}
 .gap{height:8px;background:#F2F2F2}
 .foot{text-align:center;color:#666;font-size:16px;line-height:1.4;padding:30px 22px 40px;background:#fff}.btn{display:block;width:100%;background:#1DAA61;color:#fff;border:0;border-radius:24px;padding:13px;font-size:17px;font-weight:600;margin-top:16px;cursor:pointer}
 .btn.ol{background:#fff;color:#1DAA61;border:1.5px solid #1DAA61}
-.pwrap{background:#fff;position:relative}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:none;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;display:block}
-.dots{display:flex;justify-content:center;gap:6px;padding:10px 0 4px;background:#fff}.dots span{width:7px;height:7px;border-radius:50%;background:#ccc}.dots span.on{background:#1DAA61}
-.cnt{position:absolute;top:12px;right:12px;background:#0008;color:#fff;font-size:13px;border-radius:12px;padding:3px 10px}
-.thumbs{display:flex;gap:8px;padding:8px 18px 4px;background:#fff;overflow-x:auto}.thumbs img{width:58px;height:58px;border-radius:12px;object-fit:cover;opacity:.55;cursor:pointer;flex:none}.thumbs img.on{opacity:1;outline:2px solid #1DAA61}
+.pwrap{background:#fff;position:relative}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:none;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd;scroll-snap-align:center;cursor:zoom-in;display:block}
+.x1{display:flex;justify-content:center;gap:6px;padding:10px 0 4px;background:#fff}.dots span{width:7px;height:7px;border-radius:50%;background:#ccc}.dots span.on{background:#1DAA61}
+.x3{position:absolute;top:12px;right:12px;background:#0008;color:#fff;font-size:13px;border-radius:12px;padding:3px 10px}
+.x2{display:flex;gap:8px;padding:8px 18px 4px;background:#fff;overflow-x:auto}.thumbs img{width:58px;height:58px;border-radius:12px;object-fit:cover;opacity:.55;cursor:pointer;flex:none}.thumbs img.on{opacity:1;outline:2px solid #1DAA61}
 .seeall{background:#fff;width:100%;text-align:left;border:0;color:#1DAA61;font-weight:600;font-size:15px;padding:8px 18px;cursor:pointer}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer}
 .viewer{position:absolute;inset:0;background:#000;z-index:40;display:none;align-items:center;justify-content:center}.viewer.on{display:flex}.viewer img{max-width:100%;max-height:100%}.viewer button{position:absolute;top:56px;left:14px;background:#fff3;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
-.colnum{color:#1DAA61;font-size:13px;font-weight:600;display:block;margin-bottom:2px}.pbody{background:#fff;padding:6px 18px 22px}.pbody h3{margin:0 0 6px;font-size:21px;font-weight:600}.price{font-size:17px;color:#333}.desc{color:#555;font-size:16px;margin-top:14px;line-height:1.4;padding-top:14px;border-top:1px solid #eee}
+.colnum{color:#1DAA61;font-size:13px;font-weight:600;display:block;margin-bottom:2px}.track{position:absolute;left:18px;right:18px;bottom:22px;height:3px;border-radius:2px;background:#ffffff55}.track span{position:absolute;top:0;height:3px;border-radius:2px;background:#fff;transition:left .15s}
+.pbody{background:#fff;padding:22px 18px 22px}.pbody h3{margin:0 0 8px;font-size:24px;font-weight:500}
+.msgbtn{display:block;width:100%;margin-top:24px;background:#F3F3F3;border:1px solid #e8e8e8;border-radius:28px;padding:15px;font-size:18px;font-weight:600;color:#111;cursor:pointer}
+.band{height:24px;background:#F2F2F2;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3}.infoe{background:#fff;color:#666;font-size:18px;padding:20px 18px 60px;cursor:pointer}
+.orderbar{position:absolute;left:0;right:0;bottom:0;padding:12px 18px 26px;background:linear-gradient(#fff0,#fff 30%);z-index:15}.orderbar .btn{margin:0;padding:17px;font-size:18px;font-weight:500;border-radius:30px;background:#53A86A;box-shadow:0 4px 14px #0002}.price{font-size:18px;color:#222}.desc{color:#555;font-size:16px;margin-top:14px;line-height:1.4;padding-top:14px;border-top:1px solid #eee}
 .qty{display:flex;align-items:center;gap:14px;margin-top:8px;font-weight:600}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:18px;cursor:pointer}
 .empty{text-align:center;color:#777;padding:70px 20px;background:#F2F2F2}.total{display:flex;justify-content:space-between;font-weight:600;font-size:17px;padding:16px 18px;background:#fff;border-top:1px solid #eee}
 .toast{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:30;white-space:nowrap}.toast.on{opacity:.95}
@@ -89,11 +93,15 @@ svg{display:block}
  <div class="sec" id="colitems"></div>
 </section>
 
-<section class="screen" id="s-producto">
+<section class="screen" id="s-producto" style="padding-bottom:110px">
  <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1>Detalles</h1><div class="pill"><button onclick="go('carrito')"><i data-i="cart"></i><span class="badge" hidden></span></button><button onclick="toast('Opciones')" data-i="dots"></button></div></div>
- <div class="pwrap"><div class="gal" id="gal"></div><span class="cnt" id="cnt"></span></div><div class="dots" id="dots"></div><div class="thumbs" id="thumbs"></div><button class="seeall" onclick="go('fotos')" id="seeall">Ver todas las fotos</button><div class="pbody"><h3 id="pname"></h3><div class="price" id="pprice"></div><div class="desc" id="pdesc"></div>
- <button class="btn" id="padd">Añadir al carrito</button><button class="btn ol" onclick="toast('Abriría el chat con este producto')">Enviar mensaje a la empresa</button></div>
+ <div class="pwrap"><div class="gal" id="gal"></div><div class="track" id="track"><span id="bar"></span></div></div>
+ <div class="pbody"><h3 id="pname"></h3><div class="price" id="pprice"></div><div class="desc" id="pdesc"></div>
+ <button class="msgbtn" onclick="toast('Abriría el chat con este producto')">Enviar mensaje a la empresa</button></div>
+ <div class="band"></div>
+ <div class="infoe" onclick="hist=['perfil'];show('perfil')">Info. de la empresa</div>
 </section>
+<div class="orderbar" id="orderbar" hidden><button class="btn" id="padd">Añadir a la solicitud de pedido</button></div>
 
 <section class="screen" id="s-fotos">
  <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1 id="ftitle">Fotos</h1><span></span></div>
@@ -132,7 +140,7 @@ document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);
 function fixnum(){const w=document.querySelector('.coverwrap').offsetWidth;pnum.style.marginTop=(w*68/1133+16)+'px'}
 const money=p=>p==null?'':'$'+p.toFixed(2);
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
-function show(s){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id=='s-'+s));document.getElementById('s-'+s).scrollTop=0;if(s=='perfil')fixnum()}
+function show(s){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id=='s-'+s));document.getElementById('s-'+s).scrollTop=0;orderbar.hidden=s!='producto';if(s=='perfil')fixnum()}
 function go(s,arg){hist.push(s);render(s,arg);show(s)}
 function back(){if(hist.length>1){hist.pop();show(hist[hist.length-1])}}
 function addBtn(id){const n=cart[id]||0;return `<button class="add ${n?'in':''}" onclick="event.stopPropagation();add('${id}')">${n||I.plus}</button>`}
@@ -144,9 +152,8 @@ function render(s,arg){
  if(s=='fotos'){const p=byId[curP];ftitle.textContent='Fotos ('+p.photos.length+')';fgrid.innerHTML=p.photos.map(f=>`<img src="${IMG[f]}" onclick="openV('${f}')">`).join('')}
  if(s=='producto'){const p=byId[arg];curP=arg;const ph=p.photos;
   gal.innerHTML=ph.map(f=>`<img src="${IMG[f]}" onclick="openV('${f}')">`).join('');gal.scrollLeft=0;
-  dots.innerHTML=ph.length>1?ph.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join(''):'';dots.hidden=ph.length<2;
-  thumbs.innerHTML=ph.length>1?ph.map((f,i)=>`<img src="${IMG[f]}" class="${i?'':'on'}" onclick="gal.scrollTo({left:${i}*gal.clientWidth,behavior:'smooth'})">`).join(''):'';thumbs.hidden=ph.length<2;
-  cnt.textContent='1/'+ph.length;cnt.hidden=ph.length<2;seeall.hidden=ph.length<2;pname.textContent=p.n;pprice.textContent=p.p!=null?money(p.p):'';pprice.hidden=p.p==null;pdesc.textContent=p.d||'';pdesc.hidden=!p.d;padd.onclick=()=>add(p.id)}
+  track.hidden=ph.length<2;bar.style.width=(100/ph.length)+'%';bar.style.left='0%';
+  pname.textContent=p.n;pprice.textContent=p.p!=null?money(p.p):'';pprice.hidden=p.p==null;pdesc.textContent=p.d||'';pdesc.hidden=!p.d;padd.onclick=()=>add(p.id)}
  if(s=='carrito'){const ids=Object.keys(cart).filter(k=>cart[k]>0);
   cartitems.innerHTML=ids.length?'<div class="sec">'+ids.map(id=>{const p=byId[id];return `<div class="item"><img src="${IMG[p.photos[0]]}" alt=""><div class="t"><div>${p.n}</div><i>${p.p!=null?money(p.p):'Precio a cotizar'}</i><div class="qty"><button onclick="chg('${id}',-1)">−</button>${cart[id]}<button onclick="chg('${id}',1)">+</button></div></div></div>`}).join('')+'</div>':'<div class="empty">Tu carrito está vacío</div>';
   const tot=ids.reduce((a,id)=>a+(byId[id].p||0)*cart[id],0),cot=ids.some(id=>byId[id].p==null);
@@ -154,8 +161,8 @@ function render(s,arg){
   cartbtn.hidden=!ids.length;sendorder.onclick=()=>toast('Pedido enviado por WhatsApp (simulado)')}
 }
 function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.querySelectorAll('.badge').forEach(b=>{b.hidden=!n;b.textContent=n})}
-function add(id){cart[id]=(cart[id]||0)+1;badge();toast('Añadido al carrito');const s=hist[hist.length-1];if(s=='catalogo'||s=='coleccion')render(s)}
+function add(id){cart[id]=(cart[id]||0)+1;badge();toast('Añadido a la solicitud de pedido');const s=hist[hist.length-1];if(s=='catalogo'||s=='coleccion')render(s)}
 function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);badge();render('carrito')}
 pgrid.innerHTML=GRID.map(id=>`<img src="${IMG[byId[id].photos[0]]}" alt="" onclick="go('producto','${id}')">`).join('');
-gal.addEventListener('scroll',()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);cnt.textContent=(i+1)+'/'+byId[curP].photos.length;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j==i));[...thumbs.children].forEach((d,j)=>d.classList.toggle('on',j==i))});addEventListener('resize',fixnum);addEventListener('load',fixnum);fixnum();
+gal.addEventListener('scroll',()=>{const n=byId[curP].photos.length;bar.style.left=(gal.scrollLeft/gal.scrollWidth*100)+'%'});addEventListener('resize',fixnum);addEventListener('load',fixnum);fixnum();
 </script></body></html>
