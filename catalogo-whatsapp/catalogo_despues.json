@@ -6,8 +6,7 @@
    "d": "Elige sabor a tu elección en cua…",
    "p": null,
    "photos": [
-    "n_minicakenav",
-    "minicakenav"
+    "n_minicakenav"
    ]
   },
   {
@@ -58,8 +57,7 @@
    "p": 250,
    "photos": [
     "n_casita",
-    "n_casita2",
-    "tile1"
+    "n_casita2"
    ]
   },
   {
@@ -100,7 +98,6 @@
    "d": "",
    "p": null,
    "photos": [
-    "flores",
     "n_naranja"
    ]
   },
@@ -112,8 +109,7 @@
    "photos": [
     "n_twentyfine",
     "n_boda",
-    "n_velas",
-    "vintage"
+    "n_velas"
    ]
   },
   {
@@ -123,7 +119,6 @@
    "p": 220,
    "photos": [
     "n_minicakes3",
-    "mc_6cm",
     "n_polaroid",
     "n_21"
    ]
@@ -144,8 +139,7 @@
    "p": null,
    "photos": [
     "n_princesas",
-    "n_fotos",
-    "galletasdec"
+    "n_fotos"
    ]
   },
   {
@@ -201,8 +195,7 @@
    "d": "Para 1–2 personas. Vainilla, chocolate, café o moka $200 · Zanahoria, red velvet o dulce de leche $220.",
    "p": 200,
    "photos": [
-    "n_kitminicake",
-    "kitminicake"
+    "n_kitminicake"
    ]
   },
   {
@@ -231,8 +224,7 @@
    "photos": [
     "n_flower1",
     "n_flower2",
-    "n_flower3",
-    "flowerbox"
+    "n_flower3"
    ]
   }
  ],
