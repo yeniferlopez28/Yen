@@ -12,7 +12,6 @@ PICTURE: el pastel-corazón del logo convertido en ícono, repetido en empaques 
 COLOUR and TYPE: vino del logo + crema, arena, cacao y rosa betún; Mystery Quest (la letra del logo) + Outfit.
 LAYOUT: mosaico de cuadros sin separación, 2 columnas; 1 columna en teléfono.
 */
-@font-face{font-family:MQ;src:url(__MQ__) format('woff2')}
 @font-face{font-family:Outfit;font-weight:400;src:url(__O4__) format('woff2')}
 @font-face{font-family:Outfit;font-weight:600;src:url(__O6__) format('woff2')}
 @font-face{font-family:Outfit;font-weight:800;src:url(__O8__) format('woff2')}
@@ -23,18 +22,17 @@ body{margin:0;background:#2a1410;color:var(--cacao);font:16px/1.5 Outfit,system-
 .t{position:relative;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .full{grid-column:1/-1;aspect-ratio:2/1}
 .lbl{position:absolute;left:24px;top:20px;font:600 12px/1 Outfit;letter-spacing:.02em;opacity:.75}
-.mq{font-family:MQ,cursive;font-weight:400}
 .crema{background:var(--crema)}.vino{background:var(--vino);color:var(--crema)}.arena{background:var(--arena)}.cacao{background:var(--cacao);color:var(--crema)}.rosa{background:var(--rosa)}
 img{display:block}
 /* hero */
 .hero{flex-direction:column;gap:8px;text-align:center}
 .hero img{width:min(38%,380px)}
-.hero h1{margin:14px 0 0;font:400 clamp(30px,5vw,58px)/1.05 MQ,cursive;color:var(--vino)}
+.hero h1{margin:14px 0 0;font:600 clamp(24px,3.6vw,40px)/1.1 Outfit;letter-spacing:-.01em;color:var(--vino)}
 .hero p{margin:0;font:600 clamp(12px,1.4vw,15px)/1.4 Outfit;color:var(--cacao);opacity:.7}
 .corner{position:absolute;font:600 12px Outfit;color:var(--vino);opacity:.7}
 /* stacked wordmark */
 .stack{flex-direction:column;line-height:.78}
-.stack .w{font:400 clamp(44px,8vw,96px)/1 MQ,cursive;display:block;margin-top:-.42em}.stack .w:first-of-type{margin-top:0}
+.stack .w{display:block;width:72%;margin-top:-6%}.stack .w:first-of-type{margin-top:0}
 /* palette */
 .pal{display:grid;grid-template-rows:repeat(5,1fr);width:100%;height:100%}
 .pal div{display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px 12px;font:600 14px Outfit}
@@ -45,18 +43,18 @@ img{display:block}
 /* pattern */
 .pat{background:var(--vino);color:var(--crema)}
 .pat .it{position:absolute;transform:translate(-50%,-50%) rotate(var(--r))}
-.pat .w{font:400 clamp(18px,2.6vw,32px) MQ,cursive;white-space:nowrap}
+.pat .w{width:13%}
 .pat .s{font:600 clamp(9px,1vw,12px) Outfit;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;opacity:.85}
-.pat .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--crema);color:var(--vino);padding:14px 36px;font:400 clamp(26px,4vw,48px) MQ,cursive;box-shadow:0 12px 30px #0006}
+.pat .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--crema);color:var(--vino);padding:clamp(12px,2vw,22px) clamp(20px,3.4vw,40px);box-shadow:0 12px 30px #0006}
 /* cards */
 .cards{aspect-ratio:auto;flex-direction:column;gap:clamp(12px,2.4vw,28px);padding:6% 0}
 .card{width:min(62%,560px);aspect-ratio:1.75;flex:none;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 18px 40px #0007}
 .card.front img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(1.1)}
 .card.front .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .card.front .c img{width:24%}
-.card.front .c b{font:400 clamp(16px,2.6vw,30px) MQ,cursive;color:var(--crema)}
+.card.front .c .w{width:52%}
 .card.back{background:var(--crema);display:grid;grid-template-columns:1.5fr auto 1fr;align-items:center;padding:6% 7%;gap:5%;color:var(--cacao)}
-.card.back .wm{font:400 clamp(15px,2.4vw,28px)/1 MQ,cursive;color:var(--vino)}
+.card.back .wm{width:92%}
 .card.back p{margin:.4em 0 0;font:400 clamp(8px,1.05vw,12px)/1.6 Outfit}
 .card.back p b{font-weight:600}
 .card.back i{width:1px;height:70%;background:var(--cacao);opacity:.5}
@@ -67,7 +65,7 @@ img{display:block}
 .badge{width:70%}
 /* type */
 .type{flex-direction:column;align-items:flex-start;justify-content:center;padding:0 10%;gap:6px}
-.type .aa{font:400 clamp(70px,12vw,150px)/1 MQ,cursive}
+.type .aa{width:78%}
 .type h3{margin:0;font:600 18px Outfit}
 .type p{margin:0;font:400 15px/1.5 Outfit;opacity:.85}
 .type .o{font:800 clamp(40px,6vw,74px)/1 Outfit;letter-spacing:-.02em}
@@ -75,16 +73,16 @@ img{display:block}
 .post{width:72%;aspect-ratio:4/5;background:var(--vino);box-shadow:0 16px 36px #0005;display:flex;flex-direction:column;padding:4%;gap:3%}
 .post img{flex:1;width:100%;object-fit:cover;min-height:0}
 .post div{display:flex;justify-content:space-between;align-items:center;color:var(--crema)}
-.post b{font:400 clamp(16px,2.4vw,28px) MQ,cursive}
+.post b{font:800 clamp(15px,2vw,22px) Outfit}
 .post span{font:600 clamp(9px,1.1vw,12px) Outfit;background:var(--crema);color:var(--vino);padding:6px 12px;border-radius:99px}
 /* versions */
 .versw{aspect-ratio:4/1}.vers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;height:100%}
 .vers>div{display:flex;align-items:center;justify-content:center;padding:16%}
 .vers img{width:100%}
-.vers .wm2{font:400 clamp(18px,3vw,34px)/1 MQ,cursive;text-align:center}
+.vers .wm2{width:100%}
 foot{display:block}
 .note{max-width:1200px;margin:0 auto;padding:18px 24px 28px;color:#f7eedd99;font:400 13px Outfit}
-@media(max-width:600px){.board{grid-template-columns:1fr}.full{aspect-ratio:1}.versw{aspect-ratio:1}.cards{aspect-ratio:auto}.pat .w{font-size:3.3vw}.pat .s{font-size:1.6vw;letter-spacing:.04em}.cards{padding:52px 0 36px}.pat .tag{white-space:nowrap;font-size:7.5vw;padding:10px 22px}.stack .w{font-size:13vw}.hero img{width:56%}.vers{grid-template-columns:repeat(2,1fr)}.card{width:82%}.lbl{left:16px;top:14px}}
+@media(max-width:600px){.board{grid-template-columns:1fr}.full{aspect-ratio:1}.versw{aspect-ratio:1}.cards{aspect-ratio:auto}.pat .w{width:14%}.pat .s{font-size:1.6vw;letter-spacing:.04em}.cards{padding:52px 0 36px}.pat .tag{white-space:nowrap;font-size:7.5vw;padding:10px 22px}.stack .w{font-size:13vw}.hero img{width:56%}.vers{grid-template-columns:repeat(2,1fr)}.card{width:82%}.lbl{left:16px;top:14px}}
 </style>
 </head>
 <body>
@@ -114,7 +112,7 @@ foot{display:block}
    <polygon points="80,200 250,228 250,288 80,260" fill="#E8C9A0"/>
    <polygon points="250,228 330,202 330,262 250,288" fill="#d6b183"/>
    <polygon points="80,200 165,175 330,202 250,228" fill="url(#dots)"/>
-   <text x="165" y="255" transform="skewY(9.5) translate(0,-27)" text-anchor="middle" font-family="MQ" font-size="30" fill="#7A0A1C">Postresuki</text>
+   <image href="__PMV__" x="100" y="212" width="132" height="23" transform="skewY(9.5) translate(0,-27)"/>
    <!-- top box: stripes -->
    <polygon points="95,120 245,145 245,200 95,175" fill="url(#st)"/>
    <polygon points="245,145 318,122 318,177 245,200" fill="#5e0715"/>
@@ -132,9 +130,9 @@ foot{display:block}
 
 <section class="t arena stack" aria-label="Logotipo repetido">
  <span class="lbl" style="color:var(--vino)">Logotipo</span>
- <span class="w" style="color:var(--crema)">Postresuki</span>
- <span class="w" style="color:var(--cacao)">Postresuki</span>
- <span class="w" style="color:var(--vino)">Postresuki</span>
+ <img class="w" src="__PMC__" alt="Postresuki">
+ <img class="w" src="__PMK__" alt="">
+ <img class="w" src="__PMV__" alt="">
 </section>
 
 <section class="t" aria-label="Paleta de color">
@@ -149,14 +147,14 @@ foot{display:block}
 
 <section class="t full pat" id="pat" aria-label="Papel de envoltura con patrón">
  <span class="lbl" style="z-index:2;background:var(--vino);padding:6px 10px;margin:-6px -10px;opacity:1">Papel de envoltura</span>
- <div class="tag">El Postresuki</div>
+ <div class="tag"><img src="__WMV__" alt="El Postresuki" style="width:clamp(180px,30vw,360px)"></div>
 </section>
 
 <section class="t full cacao cards" aria-label="Tarjeta de presentación">
  <span class="lbl">Tarjeta de presentación</span>
- <div class="card front"><img class="bg" src="__TEX__" alt=""><div class="c"><img src="__HEARTC__" alt=""><b>El Postresuki</b></div></div>
+ <div class="card front"><img class="bg" src="__TEX__" alt=""><div class="c"><img src="__HEARTC__" alt=""><img class="w" src="__WMC__" alt="El Postresuki"></div></div>
  <div class="card back">
-  <div><div class="wm">El Postresuki</div>
+  <div><img class="wm" src="__WMV__" alt="El Postresuki">
    <p>Repostería creativa · un detallito bien dulce</p>
    <p><b>WhatsApp</b> 33 2384 5782<br><b>Instagram</b> @el_postresuki<br><b>Pedidos</b> con 1 a 5 días de anticipación</p></div>
   <i></i>
@@ -170,7 +168,7 @@ foot{display:block}
   <path d="M40 90 L260 90 L272 320 L28 320 Z" fill="#F7EEDD"/>
   <path d="M40 90 L260 90 L262 120 L38 120Z" fill="#000" opacity=".05"/>
   <g transform="translate(150 215) rotate(-12)">
-   <text text-anchor="middle" font-family="MQ" font-size="58" fill="#7A0A1C" y="0">Postresuki</text>
+   <image href="__PMV__" x="-100" y="-40" width="200" height="35"/>
    <text text-anchor="middle" font-family="Outfit" font-weight="600" font-size="11" letter-spacing="2" fill="#7A0A1C" y="30">UN DETALLITO BIEN DULCE</text>
   </g>
  </svg>
@@ -187,9 +185,9 @@ foot{display:block}
 </section>
 
 <section class="t vino type"><span class="lbl">Tipografía</span>
- <div class="aa">Aa</div>
- <h3>Mystery Quest · títulos</h3>
- <p>La misma letra juguetona del logo, para nombres y frases cortas.</p>
+ <img class="aa" src="__WMC__" alt="El Postresuki">
+ <h3 style="margin-top:14px">Letra del logo · solo para el nombre</h3>
+ <p>Son las letras exactas del logo, enderezadas. No se cambia ni se reemplaza por otra letra.</p>
  <div class="o" style="margin-top:18px">Aa</div>
  <h3>Outfit · textos</h3>
  <p>Limpia y fácil de leer: precios, descripciones y datos.</p>
@@ -205,7 +203,7 @@ foot{display:block}
   <div class="crema"><img src="__LOGO__" alt="Logo completo"></div>
   <div class="vino"><img src="__HEARTC__" alt="Ícono crema"></div>
   <div class="arena"><img src="__HEARTV__" alt="Ícono vino"></div>
-  <div class="cacao"><div class="wm2" style="color:var(--arena)">El<br>Postresuki</div></div>
+  <div class="cacao"><img class="wm2" src="__WMA__" alt="El Postresuki"></div>
  </div>
 </section>
 
@@ -213,14 +211,14 @@ foot{display:block}
 <p class="note">Propuesta de identidad para El Postresuki · logo original de la marca · fotos de sus propios productos.</p>
 <script>
 {
- const pat=document.getElementById('pat');const H='__HEARTC__';
+ const pat=document.getElementById('pat');const H='__HEARTC__',P='__PMC__';
  const items=[];const words=['Postresuki','hecho a mano','Postresuki','desde 2018','Postresuki','repostería creativa'];
  let k=0;
  for(let r=0;r<5;r++)for(let c=0;c<7;c++){
   const x=(c+0.5+(r%2?0.5:0))/7*100,y=(r+0.5)/5*100,rot=((r*7+c)%2?-8:8)+(r%2?180:0);
   const t=(r+c)%3;
   if(t===0)items.push(`<img class="it" src="${H}" style="left:${x}%;top:${y}%;width:7%;--r:${rot}deg" alt="">`);
-  else if(t===1)items.push(`<span class="it w" style="left:${x}%;top:${y}%;--r:${rot}deg">Postresuki</span>`);
+  else if(t===1)items.push(`<img class="it w" src="${P}" style="left:${x}%;top:${y}%;--r:${rot}deg" alt="">`);
   else items.push(`<span class="it s" style="left:${x}%;top:${y}%;--r:${rot}deg">${words[(k++)%words.length].replace('Postresuki','hecho a mano')}</span>`);
  }
  pat.insertAdjacentHTML('afterbegin',items.join(''));
