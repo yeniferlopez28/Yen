@@ -19,11 +19,44 @@
    ]
   },
   {
+   "id": "galletasnav",
+   "n": "Set de galletas navideñas 🎄🍪",
+   "d": "Galletas de mantequilla decoradas a mano con royal icing: hombrecito de jengibre, muñeco de nieve, bastón, casita, Santa, bota, árbol, estrella y más.",
+   "photos": [
+    "n_xmas"
+   ]
+  },
+  {
+   "id": "grinch",
+   "n": "Set Grinch 🌲",
+   "d": "Set de 4 galletas rectangulares decoradas en caja.",
+   "photos": [
+    "n_grinch"
+   ]
+  },
+  {
+   "id": "tronco",
+   "n": "Tronco navideño 🪵",
+   "d": "Rollo de chocolate relleno, cubierto de betún con textura de tronco y decoración navideña.",
+   "photos": [
+    "n_tronco"
+   ]
+  },
+  {
+   "id": "canela",
+   "n": "Rollos de canela",
+   "d": "",
+   "photos": [
+    "n_canela"
+   ]
+  },
+  {
    "id": "casita",
    "n": "Kit para decorar tu casita de galleta",
    "d": "Las galletas duran hasta 3 mes…",
    "p": 250,
    "photos": [
+    "n_casita",
     "tile1"
    ]
   },
@@ -33,7 +66,9 @@
    "d": "",
    "p": null,
    "photos": [
-    "n_spiderman"
+    "n_spiderman",
+    "n_minecraft",
+    "n_hotwheels"
    ]
   },
   {
@@ -63,7 +98,8 @@
    "d": "",
    "p": null,
    "photos": [
-    "flores"
+    "flores",
+    "n_naranja"
    ]
   },
   {
@@ -72,6 +108,9 @@
    "d": "",
    "p": null,
    "photos": [
+    "n_twentyfine",
+    "n_boda",
+    "n_velas",
     "vintage"
    ]
   },
@@ -102,6 +141,8 @@
    "d": "",
    "p": null,
    "photos": [
+    "n_princesas",
+    "n_fotos",
     "galletasdec"
    ]
   },
@@ -198,8 +239,12 @@
    "n": "NAVIDAD 2026 🎄",
    "items": [
     "minicakenav",
+    "galletasnav",
+    "grinch",
+    "tronco",
+    "casita",
     "jengibre",
-    "casita"
+    "canela"
    ]
   },
   {
@@ -256,10 +301,10 @@
  ],
  "grid": [
   "minicakenav",
+  "galletasnav",
+  "casita",
+  "tronco",
   "minicake",
-  "imagenes",
-  "flowerbox",
-  "kitminicake",
-  "kitcupcakes"
+  "imagenes"
  ]
 }
