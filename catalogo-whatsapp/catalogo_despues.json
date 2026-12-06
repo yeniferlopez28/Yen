@@ -10,15 +10,6 @@
    ]
   },
   {
-   "id": "jengibre",
-   "n": "Set Familiar de galletas de jengibre",
-   "d": "Agenda del 1 al 7 de noviembre…",
-   "p": null,
-   "photos": [
-    "jengibre"
-   ]
-  },
-  {
    "id": "galletasnav",
    "n": "Set de galletas navideñas 🎄🍪",
    "d": "Galletas de mantequilla decoradas a mano con royal icing: hombrecito de jengibre, muñeco de nieve, bastón, casita, Santa, bota, árbol, estrella y más.",
@@ -73,11 +64,13 @@
   },
   {
    "id": "dospisos",
-   "n": "Pastelukis de dos pisos o más",
+   "n": "Pastelukis altos y de dos pisos",
    "d": "",
    "p": null,
    "photos": [
-    "dospisos"
+    "n_babyshower",
+    "n_minecraft",
+    "n_hotwheels"
    ]
   },
   {
@@ -124,15 +117,6 @@
    ]
   },
   {
-   "id": "x5",
-   "n": "Pastelukis San Valentín",
-   "d": "(nombre pendiente)",
-   "p": null,
-   "photos": [
-    "tile5"
-   ]
-  },
-  {
    "id": "galletasdec",
    "n": "Galletas decoradas 🍪",
    "d": "",
@@ -140,53 +124,6 @@
    "photos": [
     "n_princesas",
     "n_fotos"
-   ]
-  },
-  {
-   "id": "setrojo",
-   "n": "Set Rojo",
-   "d": "Incluye 5 galletukis grandes y 3…",
-   "p": 350,
-   "photos": [
-    "tile4",
-    "setrojo"
-   ]
-  },
-  {
-   "id": "setrosa",
-   "n": "Set Rosa 💗🌸🍒",
-   "d": "(Foto comestible totalmente pe…",
-   "p": 350,
-   "photos": [
-    "setrosa"
-   ]
-  },
-  {
-   "id": "amistad",
-   "n": "Galletas de la amistad",
-   "d": "Cada set tiene su respectivo pr…",
-   "p": null,
-   "photos": [
-    "tile6",
-    "amistad"
-   ]
-  },
-  {
-   "id": "cupcakes",
-   "n": "Cup cakes",
-   "d": "(Incluye foto personalizada tipo…",
-   "p": 300,
-   "photos": [
-    "cupcakes"
-   ]
-  },
-  {
-   "id": "bouquet",
-   "n": "Bouquet",
-   "d": "Elige tu sabor favorito 🧁😋",
-   "p": null,
-   "photos": [
-    "bouquet"
    ]
   },
   {
@@ -205,15 +142,6 @@
    "p": 171,
    "photos": [
     "n_kitcupcakes"
-   ]
-  },
-  {
-   "id": "kitgalletukis",
-   "n": "Kit para decorar galletukis",
-   "d": "",
-   "p": 140,
-   "photos": [
-    "kitgalletukis"
    ]
   },
   {
@@ -237,7 +165,6 @@
     "grinch",
     "tronco",
     "casita",
-    "jengibre",
     "canela"
    ]
   },
@@ -255,24 +182,13 @@
    "n": "Mini cakes",
    "items": [
     "minicake",
-    "x5",
     "flowerbox"
    ]
   },
   {
    "n": "Galletas decoradas",
    "items": [
-    "galletasdec",
-    "setrojo",
-    "setrosa",
-    "amistad"
-   ]
-  },
-  {
-   "n": "Cupcakes y bouquets",
-   "items": [
-    "cupcakes",
-    "bouquet"
+    "galletasdec"
    ]
   },
   {
@@ -280,16 +196,13 @@
    "items": [
     "casita",
     "kitminicake",
-    "kitcupcakes",
-    "kitgalletukis"
+    "kitcupcakes"
    ]
   },
   {
    "n": "Regalos y ocasiones especiales",
    "items": [
-    "flowerbox",
-    "amistad",
-    "setrojo"
+    "flowerbox"
    ]
   }
  ],
