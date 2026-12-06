@@ -59,7 +59,8 @@
    "photos": [
     "n_spiderman",
     "n_minecraft",
-    "n_hotwheels"
+    "n_hotwheels",
+    "n_peppa"
    ]
   },
   {
@@ -69,6 +70,7 @@
    "p": null,
    "photos": [
     "n_circo",
+    "n_peppa",
     "n_babyshower",
     "n_minecraft",
     "n_hotwheels"
