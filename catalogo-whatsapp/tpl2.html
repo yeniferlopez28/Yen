@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>El Postresuki · Catálogo de WhatsApp (propuesta nueva)</title>
+<title>__TITLE__</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#E9E4DD;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;color:#000;display:flex;flex-direction:column;align-items:center;padding:24px 12px;-webkit-font-smoothing:antialiased}
@@ -54,7 +54,7 @@ svg{display:block}
 .empty{text-align:center;color:#777;padding:70px 20px;background:#F2F2F2}.total{display:flex;justify-content:space-between;font-weight:600;font-size:17px;padding:16px 18px;background:#fff;border-top:1px solid #eee}
 .toast{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:30;white-space:nowrap}.toast.on{opacity:.95}
 </style></head><body>
-<div class="note">Réplica navegable del perfil y catálogo de WhatsApp Business de <b>El Postresuki</b>, <b>propuesta nueva (después)</b>. Toca un producto para ver su galería de fotos.</div>
+<div class="note">__NOTE__</div>
 <div class="phone">
 <div class="status"><span>10:14</span><div class="island"></div><div class="r" id="sb"></div></div>
 
@@ -89,7 +89,7 @@ svg{display:block}
  <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1>Catálogo</h1><div class="pill"><button onclick="go('carrito')"><i data-i="cart"></i><span class="badge" hidden></span></button><button onclick="toast('Opciones')" data-i="dots"></button></div></div>
  <img class="catcover" data-img="portada_catalogo" alt="">
  <div id="cols"></div>
- <div class="foot">¿Buscas algo más?<br>Envía un mensaje a El Postresuki.<button class="btn" onclick="toast('Abriría el chat')">Enviar mensaje</button></div>
+ <div class="foot">¿Buscas algo más?<br>Envía un mensaje a __FOOTNAME__.<button class="btn" onclick="toast('Abriría el chat')">Enviar mensaje</button></div>
 </section>
 
 <section class="screen" id="s-coleccion">
@@ -138,7 +138,7 @@ const I={
 };
 sb.innerHTML=`<svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 11.5 6 8.7a3.6 3.6 0 0 1 5 0Z"/><path d="M3.6 6.3a7 7 0 0 1 9.8 0l-1.4 1.5a5 5 0 0 0-7 0Z"/><path d="M1.2 3.8a10.5 10.5 0 0 1 14.6 0l-1.4 1.5a8.5 8.5 0 0 0-11.8 0Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><rect x="24.5" y="4.5" width="1.5" height="4" rx=".7" opacity=".4"/></svg>`;
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I[e.dataset.i]);
-const IMG=__IMG__,P=__P__,C=__C__,GRID=__G__,byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const MAXSHOW=__MAX__,IMG=__IMG__,P=__P__,C=__C__,GRID=__G__,byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const cart={};let hist=['perfil'];
 document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);
 function fixnum(){const w=document.querySelector('.coverwrap').offsetWidth;pnum.style.marginTop=(w*68/1133+16)+'px'}
@@ -156,7 +156,7 @@ let curCol=0,curP=null;function openV(f){const p=byId[curP],ph=p.photos,i=ph.ind
 function setV(i){[...vthumbs.children].forEach((d,j)=>d.classList.toggle('on',j==i))}
 function closeV(){viewer.classList.remove('on');orderbar.hidden=false;const i=Math.round(vgal.scrollLeft/vgal.clientWidth);gal.scrollLeft=i*gal.clientWidth}
 function render(s,arg){
- if(s=='catalogo'){cols.innerHTML=C.map((c,i)=>`<div class="sec"><div class="sech"><b>${c.n}</b><button class="ver" onclick="go('coleccion',${i})">Ver todo</button></div>${c.items.slice(0,4).map(id=>itemHTML(byId[id])).join('')}</div><div class="gap"></div>`).join('')}
+ if(s=='catalogo'){cols.innerHTML=C.map((c,i)=>`<div class="sec"><div class="sech"><b>${c.n}</b><button class="ver" onclick="go('coleccion',${i})">Ver todo</button></div>${c.items.slice(0,MAXSHOW).map(id=>itemHTML(byId[id])).join('')}</div><div class="gap"></div>`).join('')}
  if(s=='coleccion'){if(arg!=null)curCol=arg;const c=C[curCol];coltitle.textContent=c.n;colitems.innerHTML=c.items.map(id=>itemHTML(byId[id])).join('')}
  if(s=='fotos'){const p=byId[curP];ftitle.textContent='Fotos ('+p.photos.length+')';fgrid.innerHTML=p.photos.map(f=>`<img src="${IMG[f]}" onclick="openV('${f}')">`).join('')}
  if(s=='producto'){const p=byId[arg];curP=arg;const ph=p.photos;
