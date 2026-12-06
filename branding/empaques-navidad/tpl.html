@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Postresuki · Empaques navideños</title>
+<style>
+/*
+VOICE: navidad dulce y hecha a mano, con el orden de una pastelería fina.
+IDEA: catálogo de empaques: cada cuadro es una caja real con su nombre y medida.
+PICTURE: cajas en 3D a escala real (cm) con el patrón navideño de la marca.
+COLOUR and TYPE: crema, vino, rosa, pino y dorado; letras del logo, Outfit y Great Vibes para "Feliz Navidad".
+LAYOUT: mosaico de cuadros pegados, como el manual; una columna en teléfono.
+*/
+@font-face{font-family:Outfit;font-weight:400;src:url(__O4__) format('woff2')}
+@font-face{font-family:Outfit;font-weight:600;src:url(__O6__) format('woff2')}
+@font-face{font-family:Outfit;font-weight:800;src:url(__O8__) format('woff2')}
+@font-face{font-family:GV;src:url(__GV__) format('woff2')}
+:root{--vino:#7A0A1C;--crema:#F7EEDD;--cacao:#3B1A14;--rosa:#EBB7B0;--pino:#4E6B45;--oro:#C9A063;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:#2a1410;color:var(--cacao);font:16px/1.5 Outfit,system-ui,sans-serif}
+.board{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.t{position:relative;aspect-ratio:1;overflow:hidden;contain:paint}
+.full{grid-column:1/-1;aspect-ratio:2/1}
+.cap{position:absolute;left:0;right:0;top:0;padding:clamp(16px,2.4vw,28px) clamp(18px,2.6vw,30px);z-index:3;pointer-events:none}
+.cap b{display:block;font:800 clamp(20px,2.6vw,32px)/1.05 Outfit;letter-spacing:-.01em}
+.cap span{font:600 clamp(11px,1.15vw,14px)/1.4 Outfit;letter-spacing:.08em;opacity:.8}
+.cap .row{display:flex;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap;margin-top:4px}
+.stage{position:absolute;inset:0}
+.scene{position:absolute;left:50%;top:50%;transform-origin:0 0;perspective:2400px}
+.floor{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.f{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden;overflow:hidden}
+.f::after{content:"";position:absolute;inset:0;background:var(--shade);pointer-events:none}
+.pn{background:url(__NOISE__),url(__NAV__) 0 0/var(--ps) var(--ps),#FBF6EC}
+.pk{background:url(__NOISE__),url(__KRAFT__) 0 0/var(--ps) var(--ps),linear-gradient(#c79e70,#bd935f)}
+.pin{background:url(__NOISE__),#F4EBDA}
+.cast{position:absolute;border-radius:12px;background:#2a100a;transform-origin:0 0}
+.win{position:absolute;border-radius:2px;background:radial-gradient(120% 90% at 50% 40%,#FBF4E6,#EADBC2);box-shadow:inset 0 0 0 2px #e3d3b8,inset 10px 14px 22px #5a2a2033;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#fff8 0,#fff0 26%,#fff0 58%,#fff5 66%,#fff0 76%);pointer-events:none}
+.win .fn{font-family:GV,cursive;color:#B08546;line-height:.86;text-align:center;transform:rotate(-8deg)}
+.win img{opacity:.9}
+.hole{position:absolute;border-radius:50%;background:radial-gradient(circle at 45% 40%,#d9c6a6,#bfa47c 70%);box-shadow:inset 3px 5px 8px #5a2a2066,0 1px 0 #fff8}
+.seam{position:absolute;left:0;right:0;height:1px;background:#7a5a4033}
+.lbl{position:absolute;display:grid;place-items:center;border-radius:50%;background:#FBF6EC;box-shadow:0 0 0 2px #7A0A1C,0 0 0 5px #FBF6EC,0 2px 6px #0003}
+.lbl img{width:78%}
+.rib{position:absolute;background:linear-gradient(90deg,#5E0715,#8d1226 40%,#7A0A1C 60%,#5E0715);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rib i{font:normal 400 1em GV,cursive;color:#D9B97A;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
+.seal{position:absolute;border-radius:50%;box-shadow:0 3px 8px #0004}
+/* bgs */
+.bg1{background:radial-gradient(110% 90% at 50% 10%,#5a1018 0,#3a0a10 60%,#22070a 100%);color:#F7EEDD}
+.bg2{background:radial-gradient(120% 90% at 50% 15%,#fbf6ee 0,#efe4d4 60%,#e2d3be 100%);color:var(--vino)}
+.bg3{background:radial-gradient(120% 90% at 50% 15%,#f6e3df 0,#ecc9c3 60%,#e0b3ac 100%);color:var(--vino)}
+.bg4{background:radial-gradient(120% 90% at 50% 15%,#e6ecdf 0,#cfd9c4 60%,#b9c7ab 100%);color:#2f4a2c}
+/* head */
+.head{display:grid;grid-template-columns:1.1fr .9fr;background:var(--crema)}
+.head .l{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.head h1{margin:0;font:800 clamp(34px,5.4vw,66px)/1 Outfit;letter-spacing:-.02em;color:var(--vino)}
+.head h1 em{font:400 1.12em/1 GV,cursive;color:#B08546;font-style:normal;margin-left:.1em}
+.head p{margin:0;max-width:46ch;font-size:clamp(14px,1.4vw,17px)}
+.head .wm{width:min(70%,340px)}
+.head .r{background:url(__NOISE__),url(__NAV__) 0 0/180px 180px,#FBF6EC;position:relative}
+.head .r img{position:absolute;left:50%;top:50%;width:52%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 12px #FBF6EC,0 20px 40px #3b1a1440}
+/* swatch & list */
+.sw{position:absolute;inset:0}
+.list{padding:clamp(70px,9vw,110px) clamp(18px,3vw,36px) 20px;height:100%;display:flex;flex-direction:column}
+.list table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.3vw,15px)}
+.list td{padding:7px 4px;border-bottom:1px solid #7A0A1C22}
+.list td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.list td:first-child{font-weight:600;color:var(--vino)}
+.note{max-width:1200px;margin:0 auto;padding:18px 24px 28px;color:#f7eedd99;font:400 13px Outfit}
+@media(max-width:600px){.board{grid-template-columns:1fr}.full{aspect-ratio:1}.head{grid-template-columns:1fr}.head .r{min-height:320px}.cap b{font-size:24px}.cap span{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="board">
+
+<section class="full head" style="aspect-ratio:auto">
+ <div class="l">
+  <img class="wm" src="__WMV__" alt="El Postresuki">
+  <h1>Empaques<em>navideños</em> 2026</h1>
+  <p>Las cajas que más se usan en repostería, con sus medidas reales, vestidas con el patrón navideño de El Postresuki: pastelito-corazón, bastones, galletas de jengibre, esferas y moños.</p>
+ </div>
+ <div class="r"><img src="__LOGO__" alt="Logo de El Postresuki"></div>
+</section>
+
+<section class="t full bg1"><div class="cap"><div class="row"><div><b>Pastel</b><span>25 × 25 × 15 cm</span></div><div style="margin-left:auto;text-align:right"><b>Mini cake</b><span>16 × 16 × 16 cm</span></div></div></div><div class="stage" data-scene="pastel"></div></section>
+
+<section class="t bg2"><div class="cap"><b>Cajas para galletas</b><div class="row"><span>PLATA 16 × 16 × 6</span><span>TAURO 21 × 18 × 6</span><span>ACUARIO 26 × 22.5 × 7 cm</span></div></div><div class="stage" data-scene="galletas"></div></section>
+
+<section class="t bg1"><div class="cap"><b>Lonchera</b><span>27 × 12.5 × 12 cm</span></div><div class="stage" data-scene="lonchera"></div></section>
+
+<section class="t bg3"><div class="cap"><b>Cajas para cupcakes</b><div class="row"><span>4 · 19.5 × 19.5</span><span>6 · 28.5 × 19.5</span><span>12 · 38 × 28.5 · alto 9.5 cm</span></div></div><div class="stage" data-scene="cupcakes"></div></section>
+
+<section class="t bg2"><div class="cap"><b>Cajas para pan</b><div class="row"><span>PAN 4 · 19.5 × 19.5</span><span>PAN 6 · 28.5 × 19.5</span><span>PAN 12 · 38 × 28.5 · alto 9.5 cm</span></div></div><div class="stage" data-scene="pan"></div></section>
+
+<section class="t bg2"><div class="cap"><b>Listón</b><span>2.2 cm × 10 m</span></div>
+ <svg class="sw" viewBox="0 0 600 600" role="img" aria-label="Rollo de listón vino con Feliz Navidad y Postresuki">
+  <defs>
+   <linearGradient id="sat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E0715"/><stop offset=".35" stop-color="#9B1830"/><stop offset=".55" stop-color="#7A0A1C"/><stop offset="1" stop-color="#4f0612"/></linearGradient>
+   <linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#4f0612"/><stop offset=".3" stop-color="#8d1226"/><stop offset=".55" stop-color="#a51c34"/><stop offset=".8" stop-color="#7A0A1C"/><stop offset="1" stop-color="#4f0612"/></linearGradient>
+   <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="1" fill="#fff" opacity=".07"/></pattern>
+   <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <path id="rp" d="M150 330 C 260 330 300 230 380 210 S 520 250 640 160" fill="none"/>
+  <path d="M150 352 C 260 352 300 252 380 232 S 520 272 640 182" stroke="#3b1a14" stroke-opacity=".22" stroke-width="44" fill="none" filter="url(#sh)"/>
+  <use href="#rp" stroke="url(#sat)" stroke-width="44"/>
+  <use href="#rp" stroke="url(#weave)" stroke-width="44"/>
+  <use href="#rp" stroke="#fff" stroke-opacity=".18" stroke-width="6" transform="translate(0,-10)"/>
+  <g id="rtext"></g>
+  <ellipse cx="160" cy="430" rx="118" ry="44" fill="#3b1a14" opacity=".25" filter="url(#sh)"/>
+  <path d="M40 330 v84 a118 44 0 0 0 236 0 v-84z" fill="url(#side)"/>
+  <path d="M40 330 v84 a118 44 0 0 0 236 0 v-84z" fill="url(#weave)"/>
+  <path id="ra" d="M52 392 a108 40 0 0 0 216 0" fill="none"/>
+  <text font-family="GV" font-size="30" fill="#D9B97A"><textPath href="#ra" startOffset="22%">Feliz Navidad</textPath></text>
+  <ellipse cx="158" cy="330" rx="118" ry="44" fill="#7A0A1C"/>
+  <g fill="none" stroke="#4f0612" stroke-width="2.2">
+   <ellipse cx="158" cy="330" rx="104" ry="38"/><ellipse cx="158" cy="330" rx="90" ry="33"/><ellipse cx="158" cy="330" rx="76" ry="28"/><ellipse cx="158" cy="330" rx="62" ry="23"/><ellipse cx="158" cy="330" rx="48" ry="18"/>
+  </g>
+  <ellipse cx="158" cy="330" rx="118" ry="44" fill="none" stroke="#a51c34" stroke-width="2"/>
+  <ellipse cx="158" cy="330" rx="34" ry="12.5" fill="#efe4d4" stroke="#4f0612" stroke-width="2"/>
+  <path d="M60 318 a104 38 0 0 1 120 -26" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </svg>
+</section>
+
+<section class="t bg4"><div class="cap"><b>Caja para regalo</b><span>KRAFT · 22 × 16 × 10 cm</span></div><div class="stage" data-scene="regalo"></div></section>
+
+<section class="t"><div class="sw" style="background:url(__NAV__) 0 0/200px 200px,#FBF6EC"></div><div class="cap" style="color:var(--vino)"><b style="background:#FBF6EC;display:inline-block;padding:4px 10px;margin:-4px -10px">Patrón navideño</b></div></section>
+
+<section class="t"><div class="sw" style="background:url(__NOISE__),url(__KRAFT__) 0 0/200px 200px,#c49a6c"></div><div class="cap" style="color:#FFFDF8"><b style="background:#c49a6c;display:inline-block;padding:4px 10px;margin:-4px -10px">Patrón kraft</b></div></section>
+
+<section class="t full" style="background:var(--crema);aspect-ratio:auto"><div class="cap" style="color:var(--vino)"><b>Lista para pedir</b><span>MEDIDAS EXTERIORES · LARGO × ANCHO × ALTO</span></div>
+ <div class="list"><table>
+  <tr><td>Pastel</td><td>Ventana cuadrada en la tapa</td><td>25 × 25 × 15 cm</td></tr>
+  <tr><td>Mini cake</td><td>Cubo con ventana</td><td>16 × 16 × 16 cm</td></tr>
+  <tr><td>Galletas Plata · Tauro · Acuario</td><td>Planas con ventana grande</td><td>16 × 16 × 6 · 21 × 18 × 6 · 26 × 22.5 × 7 cm</td></tr>
+  <tr><td>Lonchera</td><td>Con asa, para regalo</td><td>27 × 12.5 × 12 cm</td></tr>
+  <tr><td>Cupcakes 4 · 6 · 12</td><td>Ventana e inserto con huecos</td><td>19.5 × 19.5 · 28.5 × 19.5 · 38 × 28.5 × 9.5 cm</td></tr>
+  <tr><td>Pan 4 · 6 · 12</td><td>Ventana, sin inserto</td><td>19.5 × 19.5 · 28.5 × 19.5 · 38 × 28.5 × 9.5 cm</td></tr>
+  <tr><td>Listón satinado</td><td>Vino, impreso en dorado</td><td>2.2 cm × 10 m</td></tr>
+  <tr><td>Caja de regalo</td><td>Kraft, tinta blanca</td><td>22 × 16 × 10 cm</td></tr>
+ </table></div>
+</section>
+
+</main>
+<p class="note">Propuesta de empaques para El Postresuki · medidas tomadas de las cajas de repostería más comunes · las cajas son modelos 3D, no fotos.</p>
+<script>
+{
+const NAV='__NAV__';const IMG={wm:'__WMV__',pm:'__PMV__',pmc:'__PMC__',logo:'__LOGO__',heart:'__HEARTV__'};
+const L=[-.45,.55,.85],Ln=Math.hypot(...L),LL=L.map(v=>v/Ln);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(...a);
+function face(fl,k,p,u,v,cls,html=''){
+ const lu=len(u),lv=len(v),a=u.map(x=>x/lu),b=v.map(x=>x/lv),n=cross(a,b);
+ const d=Math.max(0,n[0]*LL[0]+n[1]*LL[1]+n[2]*LL[2]);const br=.6+.4*d;
+ const e=document.createElement('div');e.className='f '+cls;
+ e.style.width=lu*k+'px';e.style.height=lv*k+'px';
+ e.style.transform=`matrix3d(${a[0]},${a[1]},${a[2]},0,${b[0]},${b[1]},${b[2]},0,${n[0]},${n[1]},${n[2]},0,${p[0]*k},${p[1]*k},${p[2]*k},1)`;
+ e.style.setProperty('--shade',`rgba(40,12,6,${((1-br)*.9).toFixed(3)})`);
+ e.innerHTML=html;fl.appendChild(e);return e;
+}
+function cast(fl,k,x,y,w,d,blur,op){const c=document.createElement('div');c.className='cast';Object.assign(c.style,{width:w*k+'px',height:d*k+'px',transform:`translate3d(${x*k}px,${y*k}px,0)`,filter:`blur(${blur*k}px)`,opacity:op});fl.appendChild(c)}
+function feliz(w,k,wm=true){const fs=w*k*.2;return `<div class="fn" style="font-size:${fs}px">Feliz<br>Navidad</div>`+(wm?`<img src="${IMG.wm}" alt="" style="width:${w*k*.48}px;margin-top:${fs*.35}px">`:'')}
+// box: x,y = corner on floor; W along x, D along y, H up
+function box(fl,k,o){
+ const {x,y,W,D,H}=o,pat=o.pat||'pn';
+ cast(fl,k,x+.8,y+1.3,W,D,1.2,.5);
+ // top
+ let top='';
+ if(o.win){const w=o.win;const wx=(W-w.w)/2,wy=w.y??(D-w.d)/2;
+  let inner=w.holes?w.holes.map(([hx,hy,r])=>`<span class="hole" style="left:${(hx-r)*k}px;top:${(hy-r)*k}px;width:${2*r*k}px;height:${2*r*k}px"></span>`).join(''):feliz(w.w,k,w.wm!==false);
+  top+=`<div class="win" style="left:${wx*k}px;top:${wy*k}px;width:${w.w*k}px;height:${w.d*k}px">${inner}</div>`}
+ if(o.lid!==false)top+=`<span class="seam" style="top:${(D-(o.lidY||2.2))*k}px"></span>`;
+ if(o.topSeal)top+=`<img class="seal" src="${IMG.logo}" alt="" style="left:${(W/2-o.topSeal/2)*k}px;top:${(D/2-o.topSeal/2)*k}px;width:${o.topSeal*k}px">`;
+ face(fl,k,[x,y,H],[W,0,0],[0,D,0],pat,top);
+ // front
+ let fr=o.lid!==false?`<span class="seam" style="top:${(o.lidF||2)*k}px"></span>`:'';
+ if(o.label)fr+=`<span class="lbl" style="left:${(W/2-o.label*.8)*k}px;top:${(H/2-o.label*.5+.6)*k}px;width:${o.label*1.6*k}px;height:${o.label*k}px"><img src="${IMG.pm}" alt=""></span>`;
+ if(o.frontSeal)fr+=`<img class="seal" src="${IMG.logo}" alt="" style="left:${(W/2-o.frontSeal/2)*k}px;top:${(-o.frontSeal*.32)*k}px;width:${o.frontSeal*k}px">`;
+ face(fl,k,[x,y+D,H],[W,0,0],[0,0,-H],pat,fr);
+ face(fl,k,[x+W,y+D,H],[0,-D,0],[0,0,-H],pat);
+ face(fl,k,[x,y,H],[0,D,0],[0,0,-H],pat,o.sideSeal?`<img class="seal" src="${IMG.logo}" alt="" style="left:${(D/2-o.sideSeal/2)*k}px;top:${(H/2-o.sideSeal/2)*k}px;width:${o.sideSeal*k}px">`:'');
+}
+function gable(fl,k,o){
+ const {x,y,W,D,H,R,g}=o,a=D/2-g;
+ cast(fl,k,x+.8,y+1.3,W,D,1.2,.5);
+ const ribX=W*.3;const rib=(h)=>`<div class="rib" style="left:${(ribX-1.1)*k}px;top:0;width:${2.2*k}px;height:${h*k}px;font-size:${1.3*k}px"><i>Feliz Navidad</i></div>`;
+ face(fl,k,[x,y+D,H],[W,0,0],[0,0,-H],'pn',rib(H)+`<span class="lbl" style="left:${(W*.66-3.3)*k}px;top:${(H/2-1.5)*k}px;width:${6.6*k}px;height:${4.1*k}px"><img src="${IMG.pm}" alt=""></span>`);
+ const p1=(D/2-g)/D*100,p2=(D/2+g)/D*100,ah=(R-H)/R*100;
+ const ef=face(fl,k,[x+W,y+D,R],[0,-D,0],[0,0,-R],'pn');ef.style.clipPath=`polygon(0% 100%,100% 100%,100% ${ah}%,${p2}% 0%,${p1}% 0%,0% ${ah}%)`;
+ const el=face(fl,k,[x,y,R],[0,D,0],[0,0,-R],'pn');el.style.clipPath=`polygon(0% 100%,100% 100%,100% ${ah}%,${p2}% 0%,${p1}% 0%,0% ${ah}%)`;
+ const fr=face(fl,k,[x,y+D/2+g,R],[W,0,0],[0,a,-(R-H)],'pn',rib(Math.hypot(a,R-H)));
+ face(fl,k,[x+W,y+D/2-g,R],[-W,0,0],[0,-a,-(R-H)],'pn');
+ // handle
+ const hw=W-3,hh=o.hh,hole=`<span style="position:absolute;left:${(hw/2-4.5)*k}px;top:${1.6*k}px;width:${9*k}px;height:${2.4*k}px;border-radius:${1.2*k}px;background:#1a0608;box-shadow:inset 0 3px 6px #000"></span>`;
+ for(const s of [1,-1]){const hf=s>0?face(fl,k,[x+1.5,y+D/2,R+hh],[hw,0,0],[0,0,-(hh+1)],'pn',hole):face(fl,k,[x+1.5+hw,y+D/2,R+hh],[-hw,0,0],[0,0,-(hh+1)],'pn',hole);
+  hf.style.borderRadius=`50% 50% 0 0 / ${hh*2}px ${hh*2}px 0 0`;hf.style.borderRadius=`${hw*k/2}px ${hw*k/2}px 0 0 / ${hh*k}px ${hh*k}px 0 0`}
+}
+const S={
+ pastel:{w:1200,h:600,k:11,rx:58,rz:-30,dy:40,build(fl,k){box(fl,k,{x:-29,y:-14,W:25,D:25,H:15,win:{w:15,d:15},label:4.6});box(fl,k,{x:5,y:-4,W:16,D:16,H:16,win:{w:10,d:9,y:3.5,wm:true},label:3.4})}},
+ galletas:{w:600,h:600,k:13,rx:56,rz:-32,dy:60,build(fl,k){box(fl,k,{x:-13,y:-11.25,W:26,D:22.5,H:7,win:{w:17,d:13.5,y:3.2},lidY:2.4,lidF:2.2})}},
+ lonchera:{w:600,h:600,k:14,rx:60,rz:-30,dy:80,build(fl,k){gable(fl,k,{x:-13.5,y:-6.25,W:27,D:12.5,H:8,R:11.5,g:.6,hh:5.2})}},
+ cupcakes:{w:600,h:600,k:17,rx:56,rz:-32,dy:60,build(fl,k){const W=19.5;box(fl,k,{x:-W/2,y:-W/2,W,D:W,H:9.5,win:{w:12.5,d:11,y:3,holes:[[3.3,3,2.1],[9.2,3,2.1],[3.3,8,2.1],[9.2,8,2.1]]},lidY:2.2})}},
+ pan:{w:600,h:600,k:13,rx:56,rz:-32,dy:60,build(fl,k){box(fl,k,{x:-14.25,y:-9.75,W:28.5,D:19.5,H:9.5,win:{w:19,d:11.5,y:3.5},lidY:2.4})}},
+ regalo:{w:600,h:600,k:17,rx:56,rz:-34,dy:50,build(fl,k){box(fl,k,{x:-11,y:-8,W:22,D:16,H:10,pat:'pk',lidY:1.6,lidF:1.8,frontSeal:4.2})}},
+};
+const stages=[...document.querySelectorAll('.stage')];
+for(const st of stages){const c=S[st.dataset.scene];
+ const sc=document.createElement('div');sc.className='scene';sc.style.width=c.w+'px';sc.style.height=c.h+'px';
+ const fl=document.createElement('div');fl.className='floor';
+ fl.style.transform=`translate(${c.w/2}px,${c.h/2+c.dy}px) rotateX(${c.rx}deg) rotateZ(${c.rz}deg)`;
+ st.style.setProperty('--ps',(9*c.k)+'px');
+ sc.appendChild(fl);st.appendChild(sc);c.build(fl,c.k);c.sc=sc;}
+const fit=()=>{for(const st of stages){const c=S[st.dataset.scene];const s=Math.min(st.clientWidth/c.w,st.clientHeight/c.h);c.sc.style.transform=`scale(${s}) translate(${-c.w/2}px,${-c.h/2}px)`}};
+const ro=new ResizeObserver(fit);stages.forEach(s=>ro.observe(s));fit();
+// ribbon prints
+const rp=document.getElementById('rp'),g=document.getElementById('rtext'),Lr=rp.getTotalLength();
+let out='';const items=[['t',40],['w',215],['t',335],['w',505]];
+for(const [t,at] of items){const p=rp.getPointAtLength(at),q=rp.getPointAtLength(at+1),ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+ if(t==='w')out+=`<image href="__PMA__" x="-46" y="-9" width="92" height="17" transform="translate(${p.x} ${p.y}) rotate(${ang})"/>`;
+ else out+=`<text font-family="GV" font-size="25" fill="#D9B97A" text-anchor="middle" dominant-baseline="central" transform="translate(${p.x} ${p.y}) rotate(${ang})">Feliz Navidad</text>`;
+ out+='';}
+for(const at of [128,425]){const p=rp.getPointAtLength(at);out+=`<image href="__HEARTA__" x="${p.x-10}" y="${p.y-7}" width="20" height="14"/>`}
+g.innerHTML=out;
+}
+</script>
+</body>
+</html>
