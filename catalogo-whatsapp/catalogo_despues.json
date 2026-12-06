@@ -52,6 +52,14 @@
    ]
   },
   {
+   "id": "kitgalletanav",
+   "n": "Kit navideño para decorar galleta 🎄",
+   "d": "Incluye 1 galleta navideña grande, 2 mangas con royal icing de colores y confites para decorar.",
+   "photos": [
+    "n_kitgalletanav"
+   ]
+  },
+  {
    "id": "tematicos",
    "n": "Pastelukis temáticos",
    "d": "",
@@ -180,6 +188,7 @@
     "grinch",
     "tronco",
     "casita",
+    "kitgalletanav",
     "canela"
    ]
   },
@@ -216,6 +225,7 @@
    "n": "Kits para decorar",
    "items": [
     "casita",
+    "kitgalletanav",
     "kitminicake",
     "kitcupcakes"
    ]
