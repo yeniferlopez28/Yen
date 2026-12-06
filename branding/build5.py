@@ -15,11 +15,16 @@ assert t[a0].startswith('<section class="t studio">') and t[b0].startswith('<sec
 H=open('pk/html.html').read().split('@@SPLIT@@')
 t=t[:a0]+[H[0]]+t[a1+1:b0]+[H[1]]+t[b1+1:]
 h='\n'.join(t)
+old_sec=h[h.index('<section class="t full pat" id="pat"'):]
+old_sec=old_sec[:old_sec.index('</section>')+10]
+h=h.replace(old_sec,'<section class="t full pat pkw" id="pat" aria-label="Papel de envoltura vino con pastelito-corazón, Postresuki, Hecho a mano y Desde 2018" style="background:url(__WRAP__) 0 0/var(--wz) auto repeat,#6E0412">\n <span class="lbl" style="z-index:2;background:var(--vino);padding:6px 10px;margin:-6px -10px;opacity:1;color:var(--crema)">Papel de envoltura</span>\n</section>')
+h=h.replace("pat.insertAdjacentHTML('afterbegin',items.join(''));","if(!pat.classList.contains('pkw'))pat.insertAdjacentHTML('afterbegin',items.join(''));")
+h=h.replace('</style>','.pkw{--wz:42%}@media(max-width:600px){.pkw{--wz:72%}}</style>',1)
 h=h.replace('</style>',open('pk/css.css').read()+'</style>',1)
 h=h.replace('</body>','<script>\n'+open('pk/js.js').read()+'\n</script>\n</body>')
 h=h.replace('<title>El Postresuki · Branding</title>','<title>El Postresuki · Manual de marca</title>')
 open('tpl5.html','w').write(h)
-R={'__GV__':u(F+'gv/package/files/great-vibes-latin-400-normal.woff2','font/woff2'),'__KRAFTD__':s(pat.kraft_day()),'__DAYT__':s(pat.day_tile()),
+R={'__WRAP__':u('a/envoltura_tile.jpg','image/jpeg'),'__GV__':u(F+'gv/package/files/great-vibes-latin-400-normal.woff2','font/woff2'),'__KRAFTD__':s(pat.kraft_day()),'__DAYT__':s(pat.day_tile()),
  '__PMA__':u('a/pm_arena.png','image/png'),
  '__FCAKE__':s(fills.cake()),'__FCUP__':s(fills.cupcakes()),'__FCK1__':s(fills.cookies(12,8.6)),'__FCK2__':s(fills.cookies(20,12)),'__FMINI__':s(fills.minicake()),'__FPAN__':s(fills.conchas(15.4,14.3,2,2))}
 h2=open('build4.py').read().replace("open('tpl4.html')","open('tpl5.html')").replace("open('branding4.html','w')","open('branding5.html','w')")
