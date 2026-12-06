@@ -40,7 +40,11 @@ svg{display:block}
 .x2{display:flex;gap:8px;padding:8px 18px 4px;background:#fff;overflow-x:auto}.thumbs img{width:58px;height:58px;border-radius:12px;object-fit:cover;opacity:.55;cursor:pointer;flex:none}.thumbs img.on{opacity:1;outline:2px solid #1DAA61}
 .seeall{background:#fff;width:100%;text-align:left;border:0;color:#1DAA61;font-weight:600;font-size:15px;padding:8px 18px;cursor:pointer}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer}
-.viewer{position:absolute;inset:0;background:#000;z-index:40;display:none;align-items:center;justify-content:center}.viewer.on{display:flex}.viewer img{max-width:100%;max-height:100%}.viewer button{position:absolute;top:56px;left:14px;background:#fff3;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.viewer{position:absolute;inset:0;background:#fff;z-index:40;display:none;flex-direction:column}.viewer.on{display:flex}
+.vtop{position:relative;display:flex;align-items:center;justify-content:space-between;padding:58px 14px 10px;background:#fff}.vtop h1{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:400;margin:0;pointer-events:none;padding-top:48px}
+@media (max-width:520px){.vtop{padding-top:max(10px,env(safe-area-inset-top))}.vtop h1{padding-top:0;top:50%;transform:translateY(-50%)}}
+.vgal{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.vgal::-webkit-scrollbar{display:none}.vgal div{flex:none;width:100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center}.vgal img{max-width:100%;max-height:100%;display:block}
+.vthumbs{display:flex;justify-content:center;align-items:center;gap:2px;padding:16px 10px 40px;overflow-x:auto;scrollbar-width:none}.vthumbs img{width:38px;height:56px;object-fit:cover;cursor:pointer;flex:none}.vthumbs img.on{width:62px;height:62px;margin:0 14px}
 .colnum{color:#1DAA61;font-size:13px;font-weight:600;display:block;margin-bottom:2px}.track{position:absolute;left:18px;right:18px;bottom:22px;height:3px;border-radius:2px;background:#ffffff55}.track span{position:absolute;top:0;height:3px;border-radius:2px;background:#fff;transition:left .15s}
 .pbody{background:#fff;padding:22px 18px 22px}.pbody h3{margin:0 0 8px;font-size:24px;font-weight:500}
 .msgbtn{display:block;width:100%;margin-top:24px;background:#F3F3F3;border:1px solid #e8e8e8;border-radius:28px;padding:15px;font-size:18px;font-weight:600;color:#111;cursor:pointer}
@@ -112,7 +116,7 @@ svg{display:block}
  <div id="cartitems"></div><div id="carttotal"></div>
  <div style="padding:6px 18px 30px" id="cartbtn"><button class="btn" id="sendorder">Enviar al vendedor</button></div>
 </section>
-<div class="toast" id="toast"></div><div class="viewer" id="viewer" onclick="this.classList.remove('on')"><button>✕</button><img id="vimg" alt=""></div>
+<div class="toast" id="toast"></div><div class="viewer" id="viewer"><div class="vtop"><button class="circ" onclick="closeV()" data-i="back"></button><h1 id="vtitle"></h1><span></span></div><div class="vgal" id="vgal"></div><div class="vthumbs" id="vthumbs"></div></div>
 </div>
 <script>
 const S=(w,h,b,sw=1.8)=>`<svg width="${w}" height="${h}" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
@@ -145,7 +149,12 @@ function go(s,arg){hist.push(s);render(s,arg);show(s)}
 function back(){if(hist.length>1){hist.pop();show(hist[hist.length-1])}}
 function addBtn(id){const n=cart[id]||0;return `<button class="add ${n?'in':''}" onclick="event.stopPropagation();add('${id}')">${n||I.plus}</button>`}
 function itemHTML(p){return `<div class="item" onclick="go('producto','${p.id}')"><img src="${IMG[p.photos[0]]}" alt=""><div class="t"><div>${p.n}</div>${p.d?`<p>${p.d}</p>`:''}${p.p!=null?`<i>${money(p.p)}</i>`:''}</div>${addBtn(p.id)}</div>`}
-let curCol=0,curP=null;function openV(f){vimg.src=IMG[f];viewer.classList.add('on')}
+let curCol=0,curP=null;function openV(f){const p=byId[curP],ph=p.photos,i=ph.indexOf(f);vtitle.textContent=p.n;
+ vgal.innerHTML=ph.map(x=>`<div><img src="${IMG[x]}"></div>`).join('');
+ vthumbs.innerHTML=ph.map((x,j)=>`<img src="${IMG[x]}" onclick="vgal.scrollTo({left:${j}*vgal.clientWidth,behavior:'smooth'})">`).join('');
+ viewer.classList.add('on');orderbar.hidden=true;vgal.scrollLeft=i*vgal.clientWidth;setV(i)}
+function setV(i){[...vthumbs.children].forEach((d,j)=>d.classList.toggle('on',j==i))}
+function closeV(){viewer.classList.remove('on');orderbar.hidden=false;const i=Math.round(vgal.scrollLeft/vgal.clientWidth);gal.scrollLeft=i*gal.clientWidth}
 function render(s,arg){
  if(s=='catalogo'){cols.innerHTML=C.map((c,i)=>`<div class="sec"><div class="sech"><b>${c.n}</b><button class="ver" onclick="go('coleccion',${i})">Ver todo</button></div>${c.items.slice(0,4).map(id=>itemHTML(byId[id])).join('')}</div><div class="gap"></div>`).join('')}
  if(s=='coleccion'){if(arg!=null)curCol=arg;const c=C[curCol];coltitle.textContent=c.n;colitems.innerHTML=c.items.map(id=>itemHTML(byId[id])).join('')}
@@ -164,5 +173,5 @@ function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.query
 function add(id){cart[id]=(cart[id]||0)+1;badge();toast('Añadido a la solicitud de pedido');const s=hist[hist.length-1];if(s=='catalogo'||s=='coleccion')render(s)}
 function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);badge();render('carrito')}
 pgrid.innerHTML=GRID.map(id=>`<img src="${IMG[byId[id].photos[0]]}" alt="" onclick="go('producto','${id}')">`).join('');
-gal.addEventListener('scroll',()=>{const n=byId[curP].photos.length;bar.style.left=(gal.scrollLeft/gal.scrollWidth*100)+'%'});addEventListener('resize',fixnum);addEventListener('load',fixnum);fixnum();
+vgal.addEventListener('scroll',()=>setV(Math.round(vgal.scrollLeft/vgal.clientWidth)));gal.addEventListener('scroll',()=>{const n=byId[curP].photos.length;bar.style.left=(gal.scrollLeft/gal.scrollWidth*100)+'%'});addEventListener('resize',fixnum);addEventListener('load',fixnum);fixnum();
 </script></body></html>
