@@ -130,6 +130,15 @@
    ]
   },
   {
+   "id": "cupcakes",
+   "n": "Cup cakes",
+   "d": "(Incluye foto personalizada tipo…",
+   "p": 300,
+   "photos": [
+    "n_cupcakes"
+   ]
+  },
+  {
    "id": "kitminicake",
    "n": "Kit para decorar minicake",
    "d": "Para 1–2 personas. Vainilla, chocolate, café o moka $200 · Zanahoria, red velvet o dulce de leche $220.",
@@ -192,6 +201,12 @@
    "n": "Galletas decoradas",
    "items": [
     "galletasdec"
+   ]
+  },
+  {
+   "n": "Cupcakes",
+   "items": [
+    "cupcakes"
    ]
   },
   {
