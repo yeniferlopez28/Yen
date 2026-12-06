@@ -26,6 +26,7 @@ svg{display:block}
 .hrs{display:flex;justify-content:space-between;align-items:center}
 .map{width:100%;border-radius:12px;display:block}
 .li{display:flex;align-items:center;gap:16px;cursor:pointer}.li .tx{flex:1}.li small{display:block;color:#777;font-size:13px;margin-top:2px}.muted{color:#777}
+.cathead{position:relative;aspect-ratio:638/359;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 26px;font-size:16px;line-height:1.4}.cathead:before{content:"";position:absolute;inset:0;background:#0000002e}.cathead>*{position:relative}.cathead svg{margin-bottom:6px}
 .catcover{width:100%;display:block;aspect-ratio:638/359;object-fit:cover}
 .sec{background:#fff;padding:4px 18px 6px}.sech{display:flex;justify-content:space-between;align-items:center;padding:18px 0 8px}.sech b{font-size:19px;font-weight:600}.ver{background:#F0F0F0;border:0;border-radius:18px;padding:8px 15px;font-size:15px;font-weight:500;cursor:pointer;color:#000}
 .item{display:flex;align-items:center;gap:16px;padding:9px 0;cursor:pointer}.item>img{width:72px;height:72px;border-radius:22%;object-fit:cover;flex:none}
@@ -60,7 +61,7 @@ svg{display:block}
 
 <section class="screen on" id="s-perfil">
  <div class="top"><button class="circ" onclick="toast('Volverías al chat')" data-i="back"></button><h1>Info. de la empresa</h1><span></span></div>
- <div class="coverwrap"><img class="cover" data-img="portada" alt=""><div class="avatar"><img data-img="avatar" alt=""></div></div>
+ <div class="coverwrap"><img class="cover" data-img="__COVER__" alt=""><div class="avatar"><img data-img="__AVATAR__" alt=""></div></div>
  <div class="phonenum" id="pnum">+52 33 2384 5782</div>
  <div class="actions">
   <div class="act" onclick="toast('Llamar')"><span data-i="phone"></span>Llamar</div>
@@ -87,7 +88,7 @@ svg{display:block}
 
 <section class="screen" id="s-catalogo">
  <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1>Catálogo</h1><div class="pill"><button onclick="go('carrito')"><i data-i="cart"></i><span class="badge" hidden></span></button><button onclick="toast('Opciones')" data-i="dots"></button></div></div>
- <img class="catcover" data-img="portada_catalogo" alt="">
+ __CATHEADER__
  <div id="cols"></div>
  <div class="foot">¿Buscas algo más?<br>Envía un mensaje a __FOOTNAME__.<button class="btn" onclick="toast('Abriría el chat')">Enviar mensaje</button></div>
 </section>
@@ -140,7 +141,7 @@ sb.innerHTML=`<svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I[e.dataset.i]);
 const MAXSHOW=__MAX__,IMG=__IMG__,P=__P__,C=__C__,GRID=__G__,byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const cart={};let hist=['perfil'];
-document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);
+document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);if(window.cathead)cathead.style.backgroundImage='url('+IMG[document.querySelector('.cover').dataset.img]+')';
 function fixnum(){const w=document.querySelector('.coverwrap').offsetWidth;pnum.style.marginTop=(w*68/1133+16)+'px'}
 const money=p=>p==null?'':'$'+p.toFixed(2);
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
