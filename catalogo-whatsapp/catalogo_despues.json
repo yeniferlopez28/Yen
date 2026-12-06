@@ -28,6 +28,15 @@
    ]
   },
   {
+   "id": "tematicos",
+   "n": "Pastelukis temáticos",
+   "d": "",
+   "p": null,
+   "photos": [
+    "n_spiderman"
+   ]
+  },
+  {
    "id": "dospisos",
    "n": "Pastelukis de dos pisos o más",
    "d": "",
@@ -42,7 +51,10 @@
    "d": "",
    "p": null,
    "photos": [
-    "imagenes"
+    "n_graduacion",
+    "n_1m",
+    "n_retrato",
+    "n_cars"
    ]
   },
   {
@@ -69,10 +81,10 @@
    "d": "",
    "p": 220,
    "photos": [
-    "mc_1",
-    "mc_2",
+    "n_minicakes3",
     "mc_6cm",
-    "mc_3"
+    "n_polaroid",
+    "n_21"
    ]
   },
   {
@@ -143,20 +155,20 @@
   {
    "id": "kitminicake",
    "n": "Kit para decorar minicake",
-   "d": "Incluye 4 decoraciones y 2 colo…",
+   "d": "Para 1–2 personas. Vainilla, chocolate, café o moka $200 · Zanahoria, red velvet o dulce de leche $220.",
    "p": 200,
    "photos": [
-    "tile3",
+    "n_kitminicake",
     "kitminicake"
    ]
   },
   {
    "id": "kitcupcakes",
    "n": "Kit para decorar Cupcakesukis",
-   "d": "",
+   "d": "Incluye 3 cupcakes de chocolate, 3 de vainilla, 3 colores de betún, 3 decoraciones, 2 palillos, 2 vasitos y 1 manga.",
    "p": 171,
    "photos": [
-    "kitcupcakes"
+    "n_kitcupcakes"
    ]
   },
   {
@@ -174,6 +186,9 @@
    "d": "El pasteluki es totalmente perso…",
    "p": null,
    "photos": [
+    "n_flower1",
+    "n_flower2",
+    "n_flower3",
     "flowerbox"
    ]
   }
@@ -190,8 +205,9 @@
   {
    "n": "Pasteles personalizados",
    "items": [
-    "dospisos",
     "imagenes",
+    "tematicos",
+    "dospisos",
     "flores",
     "vintage"
    ]
@@ -240,10 +256,10 @@
  ],
  "grid": [
   "minicakenav",
-  "jengibre",
-  "casita",
-  "dospisos",
   "minicake",
-  "galletasdec"
+  "imagenes",
+  "flowerbox",
+  "kitminicake",
+  "kitcupcakes"
  ]
 }
