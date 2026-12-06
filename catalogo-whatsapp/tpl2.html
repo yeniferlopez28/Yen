@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Postresuki · Catálogo de WhatsApp (propuesta nueva)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#E9E4DD;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;color:#000;display:flex;flex-direction:column;align-items:center;padding:24px 12px;-webkit-font-smoothing:antialiased}
+.note{max-width:420px;font-size:13px;color:#6b5b55;text-align:center;margin-bottom:14px;line-height:1.4}
+.phone{width:390px;height:844px;background:#F2F2F2;border-radius:52px;border:11px solid #111;overflow:hidden;position:relative;box-shadow:0 20px 50px #0004}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:600;font-size:16px;z-index:20;background:#F2F2F2}
+.status .r{display:flex;gap:6px;align-items:center}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px}
+.screen{position:absolute;top:50px;left:0;right:0;bottom:0;overflow-y:auto;background:#F2F2F2;display:none;scrollbar-width:none}.screen::-webkit-scrollbar{display:none}.screen.on{display:block}
+@media (max-width:520px){body{padding:0;background:#F2F2F2}.note{display:none}.phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}.status{display:none}.screen{top:0}.top{padding-top:max(8px,env(safe-area-inset-top))}}
+svg{display:block}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:8px 14px 10px;background:#F2F2F2}
+.top h1{font-size:17px;margin:0;font-weight:600;position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.circ{width:44px;height:44px;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px #0000001a;cursor:pointer;position:relative;z-index:1}
+.pill{display:flex;align-items:center;background:#fff;border-radius:22px;height:44px;padding:0 6px;box-shadow:0 1px 4px #0000001a;position:relative;z-index:1}.pill button{border:0;background:none;cursor:pointer;position:relative;padding:8px 10px}
+.badge{position:absolute;top:2px;right:2px;background:#25D366;color:#fff;font-size:10px;font-weight:600;border-radius:9px;min-width:17px;height:17px;line-height:17px;text-align:center}
+.coverwrap{position:relative;margin:0 6px}.cover{width:100%;display:block;aspect-ratio:1133/514;object-fit:cover}
+.avatar{position:absolute;left:33.05%;top:38.52%;width:33.9%;aspect-ratio:1;border-radius:50%;background:#F2F2F2;padding:2.9%}.avatar img{width:100%;height:100%;border-radius:50%;display:block}
+.phonenum{text-align:center;color:#555;font-size:19px;margin:0 0 22px;padding-top:calc((100vw - 12px)*0)}
+.actions{display:flex;justify-content:space-around;padding:0 12px}.act{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;cursor:pointer}.act span{width:74px;height:58px;border-radius:29px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0000000f}
+.card{background:#fff;border-radius:24px;margin:16px 16px;padding:16px}.card h2{font-size:18px;margin:0;display:flex;justify-content:space-between;align-items:center;font-weight:600}.card h2 a{color:#777;font-weight:400;font-size:17px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22%;cursor:pointer;display:block}
+.row{padding:14px 0;border-bottom:1px solid #e5e5e5;font-size:16px;line-height:1.35}.row:first-child{padding-top:2px}.row:last-child{border:0;padding-bottom:0}.green{color:#1DAA61}
+.hrs{display:flex;justify-content:space-between;align-items:center}
+.map{width:100%;border-radius:12px;display:block}
+.li{display:flex;align-items:center;gap:16px;cursor:pointer}.li .tx{flex:1}.li small{display:block;color:#777;font-size:13px;margin-top:2px}.muted{color:#777}
+.catcover{width:100%;display:block;aspect-ratio:638/359;object-fit:cover}
+.sec{background:#fff;padding:4px 18px 6px}.sech{display:flex;justify-content:space-between;align-items:center;padding:18px 0 8px}.sech b{font-size:19px;font-weight:600}.ver{background:#F0F0F0;border:0;border-radius:18px;padding:8px 15px;font-size:15px;font-weight:500;cursor:pointer;color:#000}
+.item{display:flex;align-items:center;gap:16px;padding:9px 0;cursor:pointer}.item>img{width:72px;height:72px;border-radius:22%;object-fit:cover;flex:none}
+.item .t{flex:1;min-width:0}.item .t div{font-weight:600;font-size:16px;line-height:1.3}.item .t p{margin:3px 0 0;color:#666;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .t i{font-style:normal;color:#444;font-size:15px;display:block;margin-top:3px}
+.add{width:40px;height:40px;border-radius:10px;border:0;background:#F0F0F0;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}.add.in{background:#1DAA61;color:#fff}
+.gap{height:8px;background:#F2F2F2}
+.foot{text-align:center;color:#666;font-size:16px;line-height:1.4;padding:30px 22px 40px;background:#fff}.btn{display:block;width:100%;background:#1DAA61;color:#fff;border:0;border-radius:24px;padding:13px;font-size:17px;font-weight:600;margin-top:16px;cursor:pointer}
+.btn.ol{background:#fff;color:#1DAA61;border:1.5px solid #1DAA61}
+.pwrap{background:#fff;position:relative}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:none;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;display:block}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0 4px;background:#fff}.dots span{width:7px;height:7px;border-radius:50%;background:#ccc}.dots span.on{background:#1DAA61}
+.cnt{position:absolute;top:12px;right:12px;background:#0008;color:#fff;font-size:13px;border-radius:12px;padding:3px 10px}
+.thumbs{display:flex;gap:8px;padding:8px 18px 4px;background:#fff;overflow-x:auto}.thumbs img{width:58px;height:58px;border-radius:12px;object-fit:cover;opacity:.55;cursor:pointer;flex:none}.thumbs img.on{opacity:1;outline:2px solid #1DAA61}
+.seeall{background:#fff;width:100%;text-align:left;border:0;color:#1DAA61;font-weight:600;font-size:15px;padding:8px 18px;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer}
+.viewer{position:absolute;inset:0;background:#000;z-index:40;display:none;align-items:center;justify-content:center}.viewer.on{display:flex}.viewer img{max-width:100%;max-height:100%}.viewer button{position:absolute;top:56px;left:14px;background:#fff3;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.colnum{color:#1DAA61;font-size:13px;font-weight:600;display:block;margin-bottom:2px}.pbody{background:#fff;padding:6px 18px 22px}.pbody h3{margin:0 0 6px;font-size:21px;font-weight:600}.price{font-size:17px;color:#333}.desc{color:#555;font-size:16px;margin-top:14px;line-height:1.4;padding-top:14px;border-top:1px solid #eee}
+.qty{display:flex;align-items:center;gap:14px;margin-top:8px;font-weight:600}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:18px;cursor:pointer}
+.empty{text-align:center;color:#777;padding:70px 20px;background:#F2F2F2}.total{display:flex;justify-content:space-between;font-weight:600;font-size:17px;padding:16px 18px;background:#fff;border-top:1px solid #eee}
+.toast{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:30;white-space:nowrap}.toast.on{opacity:.95}
+</style></head><body>
+<div class="note">Réplica navegable del perfil y catálogo de WhatsApp Business de <b>El Postresuki</b>, <b>propuesta nueva (después)</b>. Toca un producto para ver su galería de fotos.</div>
+<div class="phone">
+<div class="status"><span>10:14</span><div class="island"></div><div class="r" id="sb"></div></div>
+
+<section class="screen on" id="s-perfil">
+ <div class="top"><button class="circ" onclick="toast('Volverías al chat')" data-i="back"></button><h1>Info. de la empresa</h1><span></span></div>
+ <div class="coverwrap"><img class="cover" data-img="portada" alt=""><div class="avatar"><img data-img="avatar" alt=""></div></div>
+ <div class="phonenum" id="pnum">+52 33 2384 5782</div>
+ <div class="actions">
+  <div class="act" onclick="toast('Llamar')"><span data-i="phone"></span>Llamar</div>
+  <div class="act" onclick="go('catalogo')"><span data-i="store"></span>Catálogo</div>
+  <div class="act" onclick="toast('Compartir')"><span data-i="share"></span>Compartir</div>
+  <div class="act" onclick="toast('Buscar')"><span data-i="search"></span>Buscar</div>
+ </div>
+ <div class="card"><h2>Catálogo <a onclick="go('catalogo')">Ver todos <i data-i="chev"></i></a></h2><div class="grid" id="pgrid"></div></div>
+ <div class="card">
+  <div class="row hrs"><span class="green">Abierto ahora</span><span style="display:flex;gap:10px;align-items:center">9:00 a. m. - 6:00 p. m. <i data-i="down"></i></span></div>
+  <div class="row">Tienda de comestibles</div>
+  <div class="row">Postres personalizados 🍰🧁🤍<br>Cotizaciones realizadas con un tiempo aproximado de 1 a 5 días</div>
+  <div class="row"><img class="map" data-img="mapa" alt=""></div>
+ </div>
+ <div class="card li"><span data-i="ig"></span><div class="tx">@el_postresuki<small>Instagram • 3,211 seguidores</small></div><i data-i="chev"></i></div>
+ <div class="card green" style="font-size:16px">Nuevo contacto</div>
+ <div class="card li"><span data-i="info"></span><div class="tx">Cuenta de empresa<small>Esta cuenta usa WhatsApp Business. Se unió en julio de 2023</small></div><i data-i="chev"></i></div>
+ <div class="card" style="padding:4px 16px">
+  <div class="row li"><span data-i="photo"></span><div class="tx">Archivos, enlaces y docs</div><span class="muted">Ninguno</span><i data-i="chev"></i></div>
+  <div class="row li"><span data-i="star"></span><div class="tx">Destacados</div><span class="muted">Ninguno</span><i data-i="chev"></i></div>
+ </div>
+ <div style="height:40px"></div>
+</section>
+
+<section class="screen" id="s-catalogo">
+ <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1>Catálogo</h1><div class="pill"><button onclick="go('carrito')"><i data-i="cart"></i><span class="badge" hidden></span></button><button onclick="toast('Opciones')" data-i="dots"></button></div></div>
+ <img class="catcover" data-img="portada_catalogo" alt="">
+ <div id="cols"></div>
+ <div class="foot">¿Buscas algo más?<br>Envía un mensaje a El Postresuki.<button class="btn" onclick="toast('Abriría el chat')">Enviar mensaje</button></div>
+</section>
+
+<section class="screen" id="s-coleccion">
+ <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1 id="coltitle"></h1><div class="pill"><button onclick="go('carrito')"><i data-i="cart"></i><span class="badge" hidden></span></button></div></div>
+ <div class="sec" id="colitems"></div>
+</section>
+
+<section class="screen" id="s-producto">
+ <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1>Detalles</h1><div class="pill"><button onclick="go('carrito')"><i data-i="cart"></i><span class="badge" hidden></span></button><button onclick="toast('Opciones')" data-i="dots"></button></div></div>
+ <div class="pwrap"><div class="gal" id="gal"></div><span class="cnt" id="cnt"></span></div><div class="dots" id="dots"></div><div class="thumbs" id="thumbs"></div><button class="seeall" onclick="go('fotos')" id="seeall">Ver todas las fotos</button><div class="pbody"><h3 id="pname"></h3><div class="price" id="pprice"></div><div class="desc" id="pdesc"></div>
+ <button class="btn" id="padd">Añadir al carrito</button><button class="btn ol" onclick="toast('Abriría el chat con este producto')">Enviar mensaje a la empresa</button></div>
+</section>
+
+<section class="screen" id="s-fotos">
+ <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1 id="ftitle">Fotos</h1><span></span></div>
+ <div class="pgrid" id="fgrid"></div>
+</section>
+<section class="screen" id="s-carrito">
+ <div class="top"><button class="circ" onclick="back()" data-i="back"></button><h1>Tu carrito</h1><span></span></div>
+ <div id="cartitems"></div><div id="carttotal"></div>
+ <div style="padding:6px 18px 30px" id="cartbtn"><button class="btn" id="sendorder">Enviar al vendedor</button></div>
+</section>
+<div class="toast" id="toast"></div><div class="viewer" id="viewer" onclick="this.classList.remove('on')"><button>✕</button><img id="vimg" alt=""></div>
+</div>
+<script>
+const S=(w,h,b,sw=1.8)=>`<svg width="${w}" height="${h}" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const I={
+ back:S(22,22,'<path d="M15 4 7 12l8 8"/>',2.4),
+ chev:S(18,18,'<path d="m9 5 7 7-7 7"/>',2).replace('#000','#8e8e93'),
+ down:S(18,18,'<path d="m5 9 7 7 7-7"/>',2).replace('#000','#8e8e93'),
+ phone:S(26,26,'<path d="M5 3.5h3l1.6 4.6-2.1 1.5a12 12 0 0 0 6.9 6.9l1.5-2.1 4.6 1.6v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.7a2 2 0 0 1 2-2.2Z"/>'),
+ store:S(28,28,'<path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M3.5 9.5h17"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/><path d="M3.5 9.5c0 1.5 1.2 2.3 2.6 2.3s2.6-.8 2.6-2.3c0 1.5 1.2 2.3 2.6 2.3h1.4c1.4 0 2.6-.8 2.6-2.3 0 1.5 1.2 2.3 2.6 2.3s2.6-.8 2.6-2.3" stroke-width="1.6"/>'),
+ share:S(28,28,'<path d="M14 5l7 6.5-7 6.5v-3.6c-5 0-8.5 1.5-11 5 .7-5.4 3.6-10 11-10.6Z"/>'),
+ search:S(26,26,'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',2.1),
+ cart:S(26,26,'<path d="M2.5 3.5h2.8l2.3 11.2h11.2l2.2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/>'),
+ dots:S(26,26,'<circle cx="5" cy="12" r="1.3" fill="#000"/><circle cx="12" cy="12" r="1.3" fill="#000"/><circle cx="19" cy="12" r="1.3" fill="#000"/>'),
+ ig:S(28,28,'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="#000"/>'),
+ info:S(26,26,'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="#000"/>'),
+ photo:S(26,26,'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.4"/>'),
+ star:S(26,26,'<path d="m12 3.5 2.6 5.5 5.9.7-4.4 4 1.2 5.9L12 16.6l-5.3 3 1.2-5.9-4.4-4 5.9-.7Z"/>'),
+ plus:S(20,20,'<path d="M12 5v14M5 12h14"/>',2)
+};
+sb.innerHTML=`<svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 11.5 6 8.7a3.6 3.6 0 0 1 5 0Z"/><path d="M3.6 6.3a7 7 0 0 1 9.8 0l-1.4 1.5a5 5 0 0 0-7 0Z"/><path d="M1.2 3.8a10.5 10.5 0 0 1 14.6 0l-1.4 1.5a8.5 8.5 0 0 0-11.8 0Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><rect x="24.5" y="4.5" width="1.5" height="4" rx=".7" opacity=".4"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I[e.dataset.i]);
+const IMG=__IMG__,P=__P__,C=__C__,GRID=__G__,byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const cart={};let hist=['perfil'];
+document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);
+function fixnum(){const w=document.querySelector('.coverwrap').offsetWidth;pnum.style.marginTop=(w*68/1133+16)+'px'}
+const money=p=>p==null?'':'$'+p.toFixed(2);
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+function show(s){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id=='s-'+s));document.getElementById('s-'+s).scrollTop=0;if(s=='perfil')fixnum()}
+function go(s,arg){hist.push(s);render(s,arg);show(s)}
+function back(){if(hist.length>1){hist.pop();show(hist[hist.length-1])}}
+function addBtn(id){const n=cart[id]||0;return `<button class="add ${n?'in':''}" onclick="event.stopPropagation();add('${id}')">${n||I.plus}</button>`}
+function itemHTML(p){return `<div class="item" onclick="go('producto','${p.id}')"><img src="${IMG[p.photos[0]]}" alt=""><div class="t"><div>${p.n}</div>${p.d?`<p>${p.d}</p>`:''}${p.p!=null?`<i>${money(p.p)}</i>`:''}</div>${addBtn(p.id)}</div>`}
+let curCol=0,curP=null;function openV(f){vimg.src=IMG[f];viewer.classList.add('on')}
+function render(s,arg){
+ if(s=='catalogo'){cols.innerHTML=C.map((c,i)=>`<div class="sec"><div class="sech"><b>${c.n}</b><button class="ver" onclick="go('coleccion',${i})">Ver todo</button></div>${c.items.slice(0,4).map(id=>itemHTML(byId[id])).join('')}</div><div class="gap"></div>`).join('')}
+ if(s=='coleccion'){if(arg!=null)curCol=arg;const c=C[curCol];coltitle.textContent=c.n;colitems.innerHTML=c.items.map(id=>itemHTML(byId[id])).join('')}
+ if(s=='fotos'){const p=byId[curP];ftitle.textContent='Fotos ('+p.photos.length+')';fgrid.innerHTML=p.photos.map(f=>`<img src="${IMG[f]}" onclick="openV('${f}')">`).join('')}
+ if(s=='producto'){const p=byId[arg];curP=arg;const ph=p.photos;
+  gal.innerHTML=ph.map(f=>`<img src="${IMG[f]}" onclick="openV('${f}')">`).join('');gal.scrollLeft=0;
+  dots.innerHTML=ph.length>1?ph.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join(''):'';dots.hidden=ph.length<2;
+  thumbs.innerHTML=ph.length>1?ph.map((f,i)=>`<img src="${IMG[f]}" class="${i?'':'on'}" onclick="gal.scrollTo({left:${i}*gal.clientWidth,behavior:'smooth'})">`).join(''):'';thumbs.hidden=ph.length<2;
+  cnt.textContent='1/'+ph.length;cnt.hidden=ph.length<2;seeall.hidden=ph.length<2;pname.textContent=p.n;pprice.textContent=p.p!=null?money(p.p):'';pprice.hidden=p.p==null;pdesc.textContent=p.d||'';pdesc.hidden=!p.d;padd.onclick=()=>add(p.id)}
+ if(s=='carrito'){const ids=Object.keys(cart).filter(k=>cart[k]>0);
+  cartitems.innerHTML=ids.length?'<div class="sec">'+ids.map(id=>{const p=byId[id];return `<div class="item"><img src="${IMG[p.photos[0]]}" alt=""><div class="t"><div>${p.n}</div><i>${p.p!=null?money(p.p):'Precio a cotizar'}</i><div class="qty"><button onclick="chg('${id}',-1)">−</button>${cart[id]}<button onclick="chg('${id}',1)">+</button></div></div></div>`}).join('')+'</div>':'<div class="empty">Tu carrito está vacío</div>';
+  const tot=ids.reduce((a,id)=>a+(byId[id].p||0)*cart[id],0),cot=ids.some(id=>byId[id].p==null);
+  carttotal.innerHTML=ids.length?`<div class="total"><span>Subtotal estimado</span><span>${money(tot)}${cot?' + cotización':''}</span></div>`:'';
+  cartbtn.hidden=!ids.length;sendorder.onclick=()=>toast('Pedido enviado por WhatsApp (simulado)')}
+}
+function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.querySelectorAll('.badge').forEach(b=>{b.hidden=!n;b.textContent=n})}
+function add(id){cart[id]=(cart[id]||0)+1;badge();toast('Añadido al carrito');const s=hist[hist.length-1];if(s=='catalogo'||s=='coleccion')render(s)}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);badge();render('carrito')}
+pgrid.innerHTML=GRID.map(id=>`<img src="${IMG[byId[id].photos[0]]}" alt="" onclick="go('producto','${id}')">`).join('');
+gal.addEventListener('scroll',()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);cnt.textContent=(i+1)+'/'+byId[curP].photos.length;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j==i));[...thumbs.children].forEach((d,j)=>d.classList.toggle('on',j==i))});addEventListener('resize',fixnum);addEventListener('load',fixnum);fixnum();
+</script></body></html>
