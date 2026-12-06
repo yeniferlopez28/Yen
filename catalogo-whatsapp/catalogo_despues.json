@@ -6,6 +6,7 @@
    "d": "Elige sabor a tu elección en cua…",
    "p": null,
    "photos": [
+    "n_minicakenav",
     "minicakenav"
    ]
   },
@@ -57,6 +58,7 @@
    "p": 250,
    "photos": [
     "n_casita",
+    "n_casita2",
     "tile1"
    ]
   },
