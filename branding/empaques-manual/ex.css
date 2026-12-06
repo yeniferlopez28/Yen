@@ -1,0 +1,18 @@
+.ex-stories{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.4%;padding:5% 2% 3%}
+.ex-st{position:relative;flex:0 0 15.2%;aspect-ratio:9/16;border-radius:clamp(6px,1vw,12px);overflow:hidden;box-shadow:0 14px 30px #0006;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(4px,.8vw,10px);padding:3.6% 1.2% 2%}
+.ex-st .bar{position:absolute;left:6%;right:6%;top:3%;height:2px;background:#ffffff55;border-radius:2px}
+.ex-st .bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:#fff;border-radius:2px}
+.ex-st .who{position:absolute;left:6%;top:6%;display:flex;align-items:center;gap:5px;font:600 clamp(6px,.75vw,9px) Outfit;color:#fff;text-shadow:0 1px 3px #0006}
+.ex-st .who img{width:clamp(12px,1.6vw,20px);border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.ex-st .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex-st .shade{position:absolute;inset:0;background:linear-gradient(#0000 40%,#2a070bcc)}
+.ex-st b{position:relative;font:800 clamp(10px,1.65vw,20px)/1 Outfit;text-transform:uppercase}
+.ex-st small{position:relative;font:600 clamp(5.5px,.8vw,10px)/1.35 Outfit;letter-spacing:.06em;text-transform:uppercase}
+.ex-st .pill{position:relative;background:#FBF6EC;color:#7A0A1C;border-radius:999px;padding:4% 9%;font:800 clamp(6px,.85vw,10px) Outfit}
+.ex-st ol{position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:clamp(3px,.6vw,7px);width:100%}
+.ex-st li{font:600 clamp(6px,.8vw,9.5px)/1.2 Outfit;background:#7A0A1C12;border-radius:6px;padding:6% 4%;white-space:nowrap}
+.ex-st.bot{justify-content:flex-end}
+@media(max-width:600px){.ex-stories{flex-wrap:wrap;padding:12% 4% 4%;gap:3%;align-content:center}.ex-st{flex:0 0 30%;padding:10% 2% 5%}}
+@media(max-width:600px){.ex-stw{aspect-ratio:auto!important;display:block!important}.ex-stw .ex-stories{position:relative;padding:56px 4% 22px;row-gap:12px}}
+.ex-st>b,.ex-st>small,.ex-st>ol{width:100%}
+.ex-st>img:not(.ph){flex:none;align-self:center;height:auto}

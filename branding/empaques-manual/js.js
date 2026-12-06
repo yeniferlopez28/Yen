@@ -1,5 +1,5 @@
 {
-const IMG={pm:'__PMV__',pmc:'__PMC__',logo:'__LOGO__',wm:'__WMV__'};
+const IMG={heartc:'__HEARTC__',heartv:'__HEARTV__',pm:'__PMV__',pmc:'__PMC__',logo:'__LOGO__',wm:'__WMV__'};
 const FILL={cake:'__FCAKE__',cup:'__FCUP__',ck1:'__FCK1__',ck2:'__FCK2__',mini:'__FMINI__',pan:'__FPAN__'};
 const L=[-.45,.55,.85],Ln=Math.hypot(...L),LL=L.map(v=>v/Ln);
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -75,6 +75,21 @@ const S={
   box(fl,k,{x:-14.25,y:-9.75,W,D,H:9.5,top:'pk-cr',st:'rc',lid:2.6,ribW:5.4,wins:[{x:10.5,y:2.6,w:15.4,d:14.3,r:1.4}],fill:{src:FILL.pan,x:10.5,y:2.6,w:15.4,h:14.3},ribs:[{dir:'y',at:5.6}],
    topHtml:k=>`<img src="${IMG.pmc}" alt="" style="position:absolute;left:${px(5.6,k)};top:${px(D/2,k)};width:${px(13,k)};transform:translate(-50%,-50%) rotate(90deg)">`,front:k=>seal(k,5.6,4.6,4.2)})}},
  regalo:{w:600,h:600,k:16,rx:56,rz:-34,dy:50,build(fl,k){box(fl,k,{x:-11,y:-8,W:22,D:16,H:10,top:'pk-kr',side:'pk-kr',lid:2,ribs:[{dir:'x',at:8},{dir:'y',at:11}],seal:6})}},
+ abierta:{w:600,h:600,k:10,rx:58,rz:-34,dy:95,build(fl,k){
+  const x=-19,y=-6,W=25,D=25,H=9,a=105*Math.PI/180,c=Math.cos(a),s2=Math.sin(a);
+  cast(fl,k,x+.8,y+1.3,W,D,1.2,.5);
+  face(fl,k,[x,y,.05],[W,0,0],[0,D,0],'pk-vi');
+  face(fl,k,[x,y,H],[W,0,0],[0,0,-H],'pk-vi');
+  face(fl,k,[x+W,y,H],[0,D,0],[0,0,-H],'pk-vi');
+  face(fl,k,[x,y+D,H],[0,-D,0],[0,0,-H],'pk-vi');
+  face(fl,k,[x,y+D,H],[W,0,0],[0,0,-H],'pk-cr',`<img src="${IMG.wm}" alt="" style="position:absolute;left:${px(W*.24,k)};top:${px(H*.2,k)};width:${px(W*.52,k)}">`);
+  face(fl,k,[x+W,y+D,H],[0,-D,0],[0,0,-H],'pk-cr');
+  face(fl,k,[x,y,H],[0,D,0],[0,0,-H],'pk-cr');
+  face(fl,k,[x,y+D*c,H+D*s2],[W,0,0],[0,-D*c,-D*s2],'pk-vi',`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${px(.8,k)};color:#F7EEDD;text-align:center"><img src="${IMG.heartc}" alt="" style="width:${px(5,k)}"><div style="font:800 ${px(1.5,k)}/1.15 Outfit;letter-spacing:.04em">HECHO CON CARIÑO,<br>PARA COMPARTIR</div><img src="${IMG.pmc}" alt="" style="width:${px(9,k)};margin-top:${px(.6,k)}"></div>`);
+  face(fl,k,[x+W,y+D*c,H+D*s2],[-W,0,0],[0,-D*c,-D*s2],'pk-cr');
+  // closed box beside
+  box(fl,k,{x:x+W+3,y:y+D-15,W:15,D:15,H:8,top:'pk-cr',side:'pk-cr',lid:2,topHtml:k=>`<img src="${IMG.heartv}" alt="" style="position:absolute;left:${px(3.5,k)};top:${px(2.6,k)};width:${px(8,k)}"><img src="${IMG.pm}" alt="" style="position:absolute;left:${px(2.5,k)};top:${px(9.5,k)};width:${px(10,k)}">`});
+ }},
 };
 const stages=[...document.querySelectorAll('.pk-stage')];
 for(const st of stages){const c=S[st.dataset.pk];

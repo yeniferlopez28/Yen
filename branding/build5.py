@@ -23,6 +23,9 @@ h=h.replace('</style>','.pkw{--wz:42%}@media(max-width:600px){.pkw{--wz:72%}}</s
 h=h.replace('</style>',open('pk/css.css').read()+'</style>',1)
 h=h.replace('</body>','<script>\n'+open('pk/js.js').read()+'\n</script>\n</body>')
 h=h.replace('<title>El Postresuki · Branding</title>','<title>El Postresuki · Manual de marca</title>')
+h=h.replace('<section class="t full crema versw"',open('pk/ex.html').read()+'\n<section class="t full crema versw"',1)
+h=h.replace('</style>',open('pk/ex.css').read()+'</style>',1)
+h=h.replace('</body>','<script>\n'+open('pk/ex.js').read()+'\n</script>\n</body>',1)
 open('tpl5.html','w').write(h)
 R={'__WRAP__':u('a/envoltura_tile.jpg','image/jpeg'),'__GV__':u(F+'gv/package/files/great-vibes-latin-400-normal.woff2','font/woff2'),'__KRAFTD__':s(pat.kraft_day()),'__DAYT__':s(pat.day_tile()),
  '__PMA__':u('a/pm_arena.png','image/png'),
