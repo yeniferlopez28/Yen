@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Postresuki · Manual de marca</title>
+<style>
+/*
+VOICE: dulce, cálida, cercana; repostería de casa con detalle de pastelería fina.
+IDEA: un manual impreso con pestañas de papel rayado, como caja de pastelería abierta.
+PICTURE: el pastel-corazón del logo en empaques, tarjetas, mandil y feed.
+COLOUR and TYPE: crema como base, vino como firma, rosa betún de apoyo, pistache de chispa; letras del logo + Outfit.
+LAYOUT: bandas a todo lo ancho, cada sección con su lámina grande; una columna en teléfono.
+*/
+@font-face{font-family:Outfit;font-weight:400;src:url({{O4}}) format('woff2')}
+@font-face{font-family:Outfit;font-weight:600;src:url({{O6}}) format('woff2')}
+@font-face{font-family:Outfit;font-weight:800;src:url({{O8}}) format('woff2')}
+:root{--vino:#7A0A1C;--vino2:#5E0715;--crema:#F7EEDD;--papel:#FBF6EC;--rosa:#F2C9C4;--arena:#E8C9A0;--cacao:#3B1A14;--pist:#A9B77E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;overflow-x:clip}.studio,.desk{contain:paint}
+body{margin:0;background:var(--papel);color:var(--cacao);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h2{font:800 clamp(30px,4.4vw,48px)/1.05 Outfit;letter-spacing:-.02em;color:var(--vino);margin:0 0 10px;text-wrap:balance}
+h3{font:600 18px/1.3 Outfit;margin:0 0 6px;color:var(--vino)}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:18px;opacity:.85}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
+.panel{border-radius:18px;overflow:hidden;position:relative}
+.cap{font:600 13px Outfit;opacity:.7;margin-top:8px}
+.vino{background:var(--vino);color:var(--crema)}.vino h2,.vino h3{color:var(--crema)}
+.rosa{background:var(--rosa)}.crema{background:var(--crema)}.cacao{background:var(--cacao);color:var(--crema)}.cacao h2,.cacao h3{color:var(--crema)}
+.stripes{background:repeating-linear-gradient(90deg,var(--vino) 0 22px,var(--crema) 22px 44px)}
+.pstripes{background:repeating-linear-gradient(90deg,#f6d9d5 0 18px,var(--papel) 18px 36px)}
+.nz{position:relative}.nz::after{content:"";position:absolute;inset:0;background:url({{NOISE}});pointer-events:none;border-radius:inherit}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#FBF6ECee;backdrop-filter:blur(8px);border-bottom:1px solid #7A0A1C22}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;max-width:1180px;margin:0 auto;padding:10px max(5vw,18px);scrollbar-width:none}
+nav a{flex:none;font:600 14px Outfit;color:var(--vino);text-decoration:none;padding:8px 14px;border-radius:99px;background:#7A0A1C10}
+nav a:hover,nav a:focus-visible{background:var(--vino);color:var(--crema);outline:none}
+/* cover */
+.cover{min-height:min(92vh,860px);display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;padding:0}
+.cover .l{padding:clamp(40px,7vw,96px) max(5vw,18px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cover .l .wm{width:min(100%,520px)}
+.cover .l .tag{font:600 15px Outfit;letter-spacing:.06em;color:var(--vino);opacity:.8}
+.cover .r{position:relative;background:var(--vino);display:grid;place-items:center;overflow:hidden}
+.cover .r::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#F7EEDD22 2px,transparent 2.6px) 0 0/26px 26px}
+.cover .r img{width:68%;filter:drop-shadow(0 30px 40px #0006);position:relative}
+.cover .r .strip{position:absolute;left:0;right:0;bottom:0;height:28px}
+/* essence */
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.vals div{background:var(--crema);border-radius:16px;padding:20px}
+.vals b{display:block;font:800 22px Outfit;color:var(--vino);margin-bottom:4px}
+.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.voice div{border-radius:16px;padding:18px 20px;font-size:15px}
+.voice .si{background:#A9B77E33}.voice .no{background:#7A0A1C12}
+.voice b{display:block;font:600 13px Outfit;margin-bottom:6px;color:var(--vino)}
+/* logo */
+.logos .panel{aspect-ratio:1;display:grid;place-items:center;padding:16%}
+.clear{aspect-ratio:1;background:var(--crema);display:grid;place-items:center;border-radius:18px;position:relative}
+.clear .box{position:relative;width:62%;outline:2px dashed #7A0A1C66;outline-offset:clamp(14px,3vw,34px)}
+.clear .x{position:absolute;font:800 14px Outfit;color:var(--vino)}
+.dont .panel{aspect-ratio:1;display:grid;place-items:center;background:var(--crema);padding:18%}
+.dont .bad{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--vino);color:var(--crema);display:grid;place-items:center;font:800 16px Outfit}
+/* color */
+.sw{border-radius:18px;padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.sw b{font:800 20px Outfit}.sw small{font:400 14px Outfit;opacity:.85}
+.ratio{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-top:22px}
+.ratio div{display:flex;align-items:center;padding-left:12px;font:600 13px Outfit}
+.pairs{margin-top:18px}
+.pairs div{border-radius:14px;padding:18px;font:600 15px Outfit;display:flex;align-items:center;gap:10px;min-height:86px}
+.pairs img{width:44px}
+/* type */
+.tspec{border-radius:18px;padding:clamp(20px,3vw,34px)}
+.tspec .big{font:800 clamp(56px,8vw,96px)/1 Outfit;letter-spacing:-.02em}
+.tspec .scale p{margin:6px 0}
+/* elements */
+.stk{aspect-ratio:1;display:grid;place-items:center;border-radius:18px}
+.stk svg{width:74%}
+.pat{aspect-ratio:1;border-radius:18px}
+.pat.dots{background:radial-gradient(circle,var(--vino) 5px,transparent 5.6px) 0 0/30px 30px,var(--rosa)}
+.pat.hearts{background:url({{HEARTV}}) 0 0/60px auto,var(--crema);background-blend-mode:normal}
+.pat.hearts{background:none;position:relative;overflow:hidden}
+/* 3D */
+.studio{border-radius:22px;background:radial-gradient(120% 90% at 50% 15%,#fbeee0 0,#f0d6c2 60%,#e2bca4 100%);min-height:clamp(380px,48vw,600px);overflow:hidden;position:relative}
+.scene{font-size:clamp(6.5px,1.05vw,12.5px);perspective:150em;position:absolute;inset:0;display:grid;place-items:center}
+.floor{position:relative;width:52em;height:36em;transform-style:preserve-3d;transform:translate(2em,2em) rotateX(57deg) rotateZ(-34deg)}
+.box{position:absolute;transform-style:preserve-3d}
+.box>i{position:absolute;left:0;top:0;display:block}
+.box>i::after{content:"";position:absolute;inset:0;background:var(--sh,transparent);pointer-events:none}
+.box .bt{width:var(--w);height:var(--d);transform:translateZ(var(--h))}
+.box .fr{width:var(--w);height:var(--h);top:calc(var(--d) - var(--h));transform-origin:bottom;transform:rotateX(-90deg);--sh:linear-gradient(#0000,#00000014)}
+.box .bk{width:var(--w);height:var(--h);transform-origin:top;transform:rotateX(90deg)}
+.box .rt{width:var(--h);height:var(--d);left:var(--w);transform-origin:left;transform:rotateY(-90deg);--sh:linear-gradient(90deg,#0000003d,#00000024)}
+.box .lf{width:var(--h);height:var(--d);left:calc(-1 * var(--h));transform-origin:right;transform:rotateY(90deg);--sh:#0003}
+.cast{position:absolute;border-radius:1.2em;background:#5a2a20;opacity:.42;filter:blur(1.8em)}
+.cake{--w:17em;--d:17em;--h:15em;left:1em;top:2em}
+.cake>i{background:url({{NOISE}}),var(--papel)}
+.cake .fr{display:grid;place-items:center}.cake .fr .lg{width:52%}
+.cake .fr .band,.cake .rt .band{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,var(--vino) 0 1em,var(--papel) 1em 2em)}
+.cake .rt .band{left:auto;top:0;bottom:0;right:0;width:16%;height:auto;background:repeating-linear-gradient(0deg,var(--vino) 0 1em,var(--papel) 1em 2em)}
+.cake .bt{display:grid;place-items:center}
+.cake .bt .win{width:56%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff9,#f2c9c4 55%,#d9a19a);box-shadow:inset 0 0 0 .5em var(--vino)}
+.ck{--w:22em;--d:12em;--h:5em;left:21em;top:20em;transform:rotateZ(10deg)}
+.ck>i{background:url({{NOISE}}),var(--vino)}
+.ck .bt{display:grid;place-items:center;background:url({{NOISE}}),var(--vino)}
+.ck .bt img{width:62%}
+.ck .fr,.ck .bk{background:url({{NOISE}}),repeating-linear-gradient(90deg,var(--vino) 0 .9em,var(--crema) .9em 1.8em)}
+.ck .rt,.ck .lf{background:url({{NOISE}}),repeating-linear-gradient(0deg,var(--vino) 0 .9em,var(--crema) .9em 1.8em)}
+.ck .seal{position:absolute;width:5.5em;right:1.4em;top:50%;transform:translateY(-50%) rotate(-90deg);border-radius:50%;box-shadow:0 .2em .6em #0005}
+.mini{--w:9em;--d:9em;--h:9em;left:32em;top:1em}
+.mini>i{background:url({{NOISE}}),var(--rosa)}
+.mini .fr{display:grid;place-items:center}.mini .fr img{width:54%}
+.mini .bt{display:grid;place-items:center}.mini .bt img{width:70%}
+/* flat mockups */
+.mock{border-radius:22px;display:grid;place-items:center;padding:6%;position:relative;overflow:hidden}
+.mock svg{width:100%;height:auto}
+/* cards */
+.desk{border-radius:22px;background:radial-gradient(110% 90% at 30% 10%,#5a2a20 0,#3B1A14 55%,#2a1410 100%);min-height:clamp(380px,46vw,560px);position:relative;overflow:hidden}
+.desk .scene{font-size:clamp(7px,1.5vw,18px)}
+.floor2{position:relative;width:40em;height:28em;transform-style:preserve-3d;transform:rotateX(50deg) rotateZ(-22deg)}
+.bc{position:absolute;width:21em;height:12em;border-radius:.5em;box-shadow:.8em 1.4em 2.4em #0009,.1em .2em .3em #0006;overflow:hidden}
+.bc::after{content:"";position:absolute;inset:0;background:url({{NOISE}});pointer-events:none}
+.bc.f{left:15em;top:1em;transform:translateZ(.3em) rotateZ(8deg);background:var(--vino);display:grid;place-items:center}
+.bc.f .circ{width:9.6em;aspect-ratio:1;border-radius:50%;border:.18em dotted #F1D9B5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45em}
+.bc.f .circ .ic{width:3.6em}.bc.f .circ .w{width:7.6em}
+.bc.f .corner{position:absolute;font:600 .55em Outfit;letter-spacing:.2em;color:#F7EEDDaa}
+.bc.b{left:1em;top:10em;transform:rotateZ(-6deg);background:var(--papel);display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:1.2em;padding:1.3em 1.5em 1.9em}
+.bc.b .wm{width:100%;margin-bottom:.4em}
+.bc.b .row{display:flex;gap:.5em;align-items:center;font:400 .74em/1.3 Outfit;margin:.32em 0;color:var(--cacao)}
+.bc.b .row svg{width:1.15em;flex:none}
+.bc.b .qr{width:100%;mix-blend-mode:multiply}
+.bc.b .q small{display:block;text-align:center;font:600 .55em Outfit;color:var(--vino);margin-top:.3em}
+.bc.b .strip{position:absolute;left:0;right:0;bottom:0;height:.85em;background:repeating-linear-gradient(90deg,var(--vino) 0 .85em,var(--papel) .85em 1.7em)}
+/* loyalty */
+.loy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lc{aspect-ratio:1.75;border-radius:14px;box-shadow:0 18px 40px #3b1a1433;position:relative;overflow:hidden;padding:5% 6%}
+.lc.front{background:var(--vino);display:grid;place-items:center;color:var(--crema)}
+.lc.front .in{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.lc.front .in img.w{width:62%}
+.lc.front .in span{font:600 clamp(11px,1.2vw,14px) Outfit;letter-spacing:.14em}
+.lc.back{background:var(--papel);display:flex;flex-direction:column;justify-content:space-between}
+.lc.back .t{font:800 clamp(14px,1.6vw,19px)/1.2 Outfit;color:var(--vino)}
+.lc.back .t small{display:block;font:400 clamp(10px,1vw,12px) Outfit;color:var(--cacao);margin-top:3px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:4%}
+.stamps span{aspect-ratio:1;border-radius:50%;border:2px dashed #7A0A1C66;display:grid;place-items:center}
+.stamps span.on{border:0;background:var(--vino)}
+.stamps span.on img{width:62%}
+.stamps span.gift{border:2px solid var(--vino);background:var(--rosa);font:800 clamp(8px,.9vw,11px)/1.1 Outfit;color:var(--vino);text-align:center}
+.lc .strip{position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--vino) 0 8px,var(--papel) 8px 16px)}
+/* instagram */
+.ig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.phone{background:#fff;border-radius:34px;padding:14px;box-shadow:0 24px 60px #3b1a1433,0 0 0 10px var(--cacao);max-width:420px;width:calc(100% - 20px);margin:10px auto}
+.phone .hd{display:flex;align-items:center;gap:14px;padding:8px 6px}
+.phone .av{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(var(--vino),var(--rosa),var(--vino));flex:none}
+.phone .av img{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover}
+.phone .st{display:flex;gap:12px;font:400 12px/1.2 Outfit;text-align:center;color:#222}.phone .st b{display:block;font:800 16px Outfit}
+.phone .bio{font:400 13px/1.45 Outfit;color:#222;padding:4px 6px 10px}.phone .bio b{font-weight:600}
+.phone .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px 12px}.phone .btns span{background:#efefef;border-radius:8px;text-align:center;font:600 13px/32px Outfit;color:#222}
+.hl{display:flex;gap:12px;overflow-x:auto;padding:4px 6px 14px;scrollbar-width:none}
+.hl div{flex:none;width:62px;text-align:center;font:400 11px Outfit;color:#222}
+.hl div i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;margin-bottom:4px;box-shadow:0 0 0 2px #fff,0 0 0 3px #ddd}
+.hl svg{width:58%}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.feed>*{aspect-ratio:4/5;overflow:hidden;position:relative}
+.feed img.ph{width:100%;height:100%;object-fit:cover}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10%;gap:6px}
+.tile .q{font:800 clamp(12px,1.6vw,17px)/1.15 Outfit}
+.tile small{font:600 clamp(8px,.85vw,10px) Outfit;letter-spacing:.1em;opacity:.8}
+.tips li{margin-bottom:10px}
+.tips b{color:var(--vino)}
+/* apron */
+.apron svg{width:84%}
+/* misc */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:var(--crema);border-radius:99px;padding:6px 14px;font:600 14px Outfit;color:var(--vino)}
+.note{font:400 13px Outfit;opacity:.7;margin-top:14px}
+footer{padding:36px max(5vw,18px);background:var(--cacao);color:#F7EEDDaa;font:400 13px Outfit}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{width:180px}
+@media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.ig{grid-template-columns:1fr}}
+@media(max-width:600px){.cover{grid-template-columns:1fr}.cover .r{min-height:360px}.g2,.g3,.vals,.voice,.loy{grid-template-columns:1fr}.g3.keep{grid-template-columns:repeat(3,minmax(0,1fr))}.scene{font-size:1.9vw}.desk .scene{font-size:2.6vw}.studio,.desk{min-height:320px}}
+@media(prefers-reduced-motion:no-preference){.cover .r img{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+ <div class="l">
+  <span class="tag">MANUAL DE MARCA · 2026</span>
+  <img class="wm" src="{{WMV}}" alt="El Postresuki">
+  <p class="lead">Cómo se ve, cómo habla y cómo se empaca El Postresuki. Todo sale de su logo: el pastel-corazón, el vino y la letra con espirales.</p>
+  <div class="chips"><span>Logo</span><span>Color</span><span>Letra</span><span>Empaques</span><span>Tarjetas</span><span>Instagram</span><span>Mandil</span></div>
+ </div>
+ <div class="r"><img src="{{LOGO}}" alt="Logo de El Postresuki"><div class="strip stripes"></div></div>
+</header>
+
+<nav><div class="scroll">
+ <a href="#esencia">Esencia</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#letra">Letra</a><a href="#elementos">Elementos</a><a href="#empaques">Empaques</a><a href="#tarjetas">Tarjetas</a><a href="#instagram">Instagram</a><a href="#mandil">Mandil</a>
+</div></nav>
+
+<section class="band" id="esencia"><div class="wrap">
+ <h2>Un detallito bien dulce</h2>
+ <p class="lead">El Postresuki hace postres personalizados para regalar y celebrar: pasteles, minicakes, galletas decoradas, cupcakes y crookies. La marca se siente como recibir un regalo hecho a mano por alguien que te conoce.</p>
+ <div class="vals">
+  <div><b>Hecho a mano</b>Cada postre se diseña para una persona y una ocasión.</div>
+  <div><b>Cariñoso</b>Habla de tú, con diminutivos y emojis dulces, sin exagerar.</div>
+  <div><b>Cuidado</b>Empaque bonito, colores de la marca y el sello en cada entrega.</div>
+ </div>
+ <h3 style="margin-top:30px">Así habla la marca</h3>
+ <div class="voice">
+  <div class="si"><b>Sí</b>“¡Tu minicake ya está listo! 🍰 Lo puedes recoger mañana después de las 9.”<br><br>“Crookies de pistache disponibles todo el finde 💚”</div>
+  <div class="no"><b>Mejor no</b>“SE INFORMA QUE LOS PEDIDOS SE ENTREGAN EN TIEMPO Y FORMA.”<br><br>Textos llenos de mayúsculas, muchos emojis seguidos o frases frías.</div>
+ </div>
+</div></section>
+
+<section class="band crema" id="logo"><div class="wrap">
+ <h2>El logo</h2>
+ <p class="lead">El sello redondo es el logo principal. Cuando hay poco espacio se usa solo el pastel-corazón o solo el nombre. Las letras son siempre las del logo: no se cambian por otra letra.</p>
+ <div class="g4 logos" style="margin-top:22px">
+  <div><div class="panel" style="background:var(--papel)"><img src="{{LOGO}}" alt="Logo principal"></div><div class="cap">Principal · sello redondo</div></div>
+  <div><div class="panel vino"><img src="{{HEARTC}}" alt="Ícono crema"></div><div class="cap">Ícono · stickers y redes</div></div>
+  <div><div class="panel" style="background:var(--rosa)"><img src="{{WMV}}" alt="Nombre en vino"></div><div class="cap">Nombre · cajas y etiquetas</div></div>
+  <div><div class="panel cacao"><img src="{{WMA}}" alt="Nombre en arena"></div><div class="cap">Nombre sobre fondo oscuro</div></div>
+ </div>
+ <div class="g2" style="margin-top:28px;align-items:center">
+  <div class="clear"><div class="box"><img src="{{LOGO}}" alt="Área de protección"></div><span class="x" style="top:6%;left:50%;transform:translateX(-50%)">espacio libre = alto de la “E”</span></div>
+  <div>
+   <h3>Espacio y tamaño</h3>
+   <p>Deja siempre aire alrededor del logo, al menos el alto de la “E” de “El”. Nada de textos ni fotos encimados.</p>
+   <p>Tamaño mínimo: <b>2.5 cm</b> impreso o <b>120 px</b> en pantalla para el sello. Más chico, usa solo el ícono.</p>
+   <p>En fotos, ponlo en una zona lisa o como sticker con su borde crema.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:30px">Lo que no se hace</h3>
+ <div class="g4 dont" style="margin-top:10px">
+  <div><div class="panel"><img src="{{LOGO}}" alt="" style="transform:scaleX(1.35)"><span class="bad">✕</span></div><div class="cap">Estirarlo o aplastarlo</div></div>
+  <div><div class="panel"><img src="{{LOGO}}" alt="" style="filter:hue-rotate(150deg) saturate(1.6)"><span class="bad">✕</span></div><div class="cap">Cambiarle los colores</div></div>
+  <div><div class="panel" style="padding:12%"><span style="font:italic 700 clamp(16px,2.2vw,26px) Georgia,serif;color:var(--vino);text-align:center">El Postresuki</span><span class="bad">✕</span></div><div class="cap">Escribirlo con otra letra</div></div>
+  <div><div class="panel" style="background:url({{F_xmas}}) center/cover;padding:22%"><img src="{{HEARTV}}" alt="" style="opacity:.75"><span class="bad">✕</span></div><div class="cap">Ponerlo sobre fondos revueltos</div></div>
+ </div>
+</div></section>
+
+<section class="band" id="color"><div class="wrap">
+ <h2>Color</h2>
+ <p class="lead">Crema de fondo, vino como firma y rosa para suavizar. El pistache es una chispa para productos verdes, como el crookie de pistache: poquito.</p>
+ <div class="g3" style="margin-top:22px;grid-template-columns:repeat(6,minmax(0,1fr))" id="sws"></div>
+ <div class="ratio" aria-label="Proporción de uso">
+  <div style="flex:45;background:#F7EEDD">Crema 45%</div><div style="flex:25;background:#7A0A1C;color:#F7EEDD">Vino 25%</div><div style="flex:15;background:#F2C9C4">Rosa 15%</div><div style="flex:8;background:#E8C9A0">Arena</div><div style="flex:4;background:#3B1A14"></div><div style="flex:3;background:#A9B77E"></div>
+ </div>
+ <div class="g3 pairs">
+  <div style="background:var(--vino);color:var(--crema)"><img src="{{HEARTC}}" alt="">Crema sobre vino · la combinación principal</div>
+  <div style="background:var(--rosa);color:var(--vino)"><img src="{{HEARTV}}" alt="">Vino sobre rosa · cajas chicas y stickers</div>
+  <div style="background:var(--crema);color:var(--cacao)"><img src="{{HEARTV}}" alt="">Cacao o vino sobre crema · textos y precios</div>
+ </div>
+</div></section>
+
+<section class="band crema" id="letra"><div class="wrap">
+ <h2>Letra</h2>
+ <div class="g2" style="margin-top:18px">
+  <div class="tspec vino"><img src="{{WMC}}" alt="El Postresuki" style="width:88%"><h3 style="margin-top:22px">Letras del logo</h3><p>Solo para el nombre de la marca. Se usan como imagen, en los archivos de <i>letras-del-logo</i>, nunca reescritas con otra letra.</p></div>
+  <div class="tspec" style="background:var(--papel)"><div class="big" style="color:var(--vino)">Aa</div><h3>Outfit</h3><p>Para todo lo demás: títulos, precios, descripciones y redes. Es gratis en Google Fonts y en Canva.</p>
+   <div class="scale"><p style="font:800 26px/1.1 Outfit;color:var(--vino)">Kit para decorar minicake</p><p style="font:600 17px Outfit">Vainilla, chocolate, café o moka · $200</p><p style="font:400 15px Outfit;opacity:.8">Para 1 a 2 personas</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="elementos"><div class="wrap">
+ <h2>Elementos gráficos</h2>
+ <p class="lead">Stickers dibujados a línea con los productos de la casa, rayas de caja de pastelería y lunares. Sirven para empaques, historias y portadas de destacadas.</p>
+ <div class="g4" style="margin-top:22px" id="stickers"></div>
+ <div class="g4" style="margin-top:20px">
+  <div><div class="pat stripes nz"></div><div class="cap">Rayas vino · cajas y fajas</div></div>
+  <div><div class="pat dots"></div><div class="cap">Lunares · cajas chicas</div></div>
+  <div><div class="pat pstripes" style="display:grid;place-items:center"><img src="{{WMV}}" alt="" style="width:70%"></div><div class="cap">Rayas rosa · papel y redes</div></div>
+  <div><div class="pat hearts" id="hpat" style="background:var(--vino)"></div><div class="cap">Corazones · papel de envoltura</div></div>
+ </div>
+</div></section>
+
+<section class="band crema" id="empaques"><div class="wrap">
+ <h2>Empaques</h2>
+ <p class="lead">Caja crema con franja a rayas para pasteles, caja vino para galletas y caja rosa para minicakes. Todas se cierran con el sello redondo.</p>
+ <div class="studio" style="margin-top:22px" role="img" aria-label="Caja de pastel crema, caja de galletas vino y caja rosa de minicake">
+  <div class="scene"><div class="floor">
+   <div class="cast" style="left:1.5em;top:2.5em;width:18em;height:18em;transform:translate(1.6em,1.8em)"></div>
+   <div class="cast" style="left:21em;top:20em;width:22em;height:12em;transform:translate(1em,1.4em) rotate(10deg)"></div>
+   <div class="cast" style="left:32em;top:1em;width:9.5em;height:9.5em;transform:translate(1em,1.2em)"></div>
+   <div class="box cake"><i class="bk"></i><i class="lf"></i><i class="fr"><img class="lg" src="{{LOGO}}" alt=""><span class="band"></span></i><i class="rt"><span class="band"></span></i><i class="bt"><span class="win"></span></i></div>
+   <div class="box ck"><i class="bk"></i><i class="lf"></i><i class="fr"></i><i class="rt"></i><i class="bt"><img src="{{PMC}}" alt=""></i></div>
+   <div class="box mini"><i class="bk"></i><i class="lf"></i><i class="fr"><img src="{{HEARTV}}" alt=""></i><i class="rt"></i><i class="bt"><img src="{{WMV}}" alt=""></i></div>
+  </div></div>
+ </div>
+ <div class="g3" style="margin-top:12px;font-size:15px">
+  <div><h3>Caja de pastel</h3>Blanca o crema con ventana redonda en la tapa para ver el pastel, franja de rayas abajo y el logo al frente.</div>
+  <div><h3>Caja de galletas</h3>Vino con “Postresuki” en crema y costados a rayas. Se cierra con el sello redondo.</div>
+  <div><h3>Caja de minicake</h3>Rosa, cuadrada, con el nombre en la tapa y el corazón al frente.</div>
+ </div>
+ <div class="g3" style="margin-top:28px">
+  <div><div class="mock rosa" style="aspect-ratio:1">{{CROOKIE_SVG}}</div><div class="cap">Crookies · faja de papel sobre la caja transparente que ya usa</div></div>
+  <div><div class="mock" style="aspect-ratio:1;background:#efe3d3">{{TAG_SVG}}</div><div class="cap">Etiqueta de regalo “Hecho con cariño para…”</div></div>
+  <div><div class="mock vino" style="aspect-ratio:1">{{STICK_SVG}}</div><div class="cap">Stickers de cierre · redondo y corazón</div></div>
+ </div>
+ <p class="note">La faja es la opción más barata: se imprime en papel, se envuelve en la caja transparente y se pega con el sticker. No hace falta cambiar de caja.</p>
+</div></section>
+
+<section class="band" id="tarjetas"><div class="wrap">
+ <h2>Tarjetas</h2>
+ <p class="lead">Tarjeta de presentación sin foto: vino sólido al frente con el sello de puntitos, datos en crema atrás. Y una tarjeta de fidelidad para que los clientes regresen.</p>
+ <div class="desk" style="margin-top:22px" role="img" aria-label="Tarjeta de presentación, frente y reverso">
+  <div class="scene"><div class="floor2">
+   <div class="bc b">
+    <div><img class="wm" src="{{WMV}}" alt="El Postresuki">
+     <div class="row"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="#7A0A1C" stroke-width="2"/></svg>33 2384 5782</div>
+     <div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#7A0A1C" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#7A0A1C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#7A0A1C"/></svg>@el_postresuki</div>
+     <div class="row"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="#7A0A1C"/></svg>Pedidos con 1 a 5 días</div>
+    </div>
+    <div class="q"><img class="qr" src="{{QR}}" alt="QR a Instagram"><small>Escanéame</small></div>
+    <span class="strip"></span>
+   </div>
+   <div class="bc f"><span class="corner" style="left:1.4em;top:1.2em">EST.</span><span class="corner" style="right:1.4em;top:1.2em">2018</span><div class="circ"><img class="ic" src="{{HEARTC}}" alt=""><img class="w" src="{{WMC}}" alt="El Postresuki"></div></div>
+  </div></div>
+ </div>
+ <h3 style="margin-top:34px">Tarjeta de fidelidad</h3>
+ <div class="loy" style="margin-top:10px">
+  <div class="lc front"><div class="in"><img src="{{HEARTC}}" alt="" style="width:22%"><img class="w" src="{{WMC}}" alt="El Postresuki"><span>CLUB DE DULCES</span></div></div>
+  <div class="lc back"><div class="t">Junta 8 corazones y el siguiente postre va por nuestra cuenta<small>Un sello por cada pedido · Nombre: ____________________</small></div>
+   <div class="stamps" id="stamps"></div><span class="strip"></span></div>
+ </div>
+ <p class="note">Propuesta: el premio (por ejemplo, un minicake o 4 galletas) lo decide la dueña. Los sellos pueden ser un sello de goma con el pastel-corazón o un sticker chiquito.</p>
+</div></section>
+
+<section class="band crema" id="instagram"><div class="wrap">
+ <h2>Instagram</h2>
+ <p class="lead">Un feed que alterna foto de producto y una pieza de diseño con los colores de la marca, para que todo se vea ordenado sin perder lo dulce.</p>
+ <div class="ig" style="margin-top:22px">
+  <div class="phone">
+   <div class="hd"><div class="av"><img src="{{LOGO}}" alt=""></div><div class="st"><div><b>—</b>publicaciones</div><div><b>3,211</b>seguidores</div><div><b>—</b>seguidos</div></div></div>
+   <div class="bio"><b>El Postresuki</b><br>Repostería creativa desde 2018 🎂<br>Pasteles, minicakes, galletas y crookies personalizados<br>📲 Pedidos por WhatsApp 33 2384 5782</div>
+   <div class="btns"><span>Mensaje</span><span>Catálogo</span></div>
+   <div class="hl" id="hl"></div>
+   <div class="feed">
+    <img class="ph" src="{{F_minicakes3}}" alt="Minicakes">
+    <div class="tile vino"><img src="{{WMC}}" alt="" style="width:86%"><small>UN DETALLITO BIEN DULCE</small></div>
+    <img class="ph" src="{{CROOKIE}}" alt="Crookie de pistache">
+    <div class="tile pstripes"><div class="q" style="color:var(--vino)">¿Cómo pedir?</div><small style="color:var(--cacao)">MENSAJE · COTIZA · ANTICIPO · ¡LISTO!</small></div>
+    <img class="ph" src="{{F_circo}}" alt="Pastel de circo">
+    <div class="tile" style="background:var(--rosa)"><img src="{{HEARTV}}" alt="" style="width:46%"><div class="q" style="color:var(--vino)">Crookies<br>todo el finde</div></div>
+    <img class="ph" src="{{F_cupcakes}}" alt="Cupcakes">
+    <div class="tile crema"><div class="q" style="color:var(--vino)">Pide con<br>1 a 5 días</div><small style="color:var(--cacao)">AGENDA TU FECHA</small></div>
+    <img class="ph" src="{{F_xmas}}" alt="Galletas navideñas">
+   </div>
+  </div>
+  <div>
+   <h3>Cómo acomodar el feed</h3>
+   <ul class="tips">
+    <li><b>Ajedrez:</b> foto, diseño, foto. Así el perfil se ve parejo aunque las fotos sean distintas.</li>
+    <li><b>Fondos claros:</b> tomar las fotos con luz de ventana sobre fondo crema, blanco o rosa.</li>
+    <li><b>Destacadas con íconos de la marca:</b> Pasteles, Galletas, Crookies, Navidad, Pedidos y Clientes.</li>
+    <li><b>Historias:</b> compartir los mensajes y fotos de clientes (como ya lo hace) con un marco crema y su sticker.</li>
+    <li><b>Reels cortos:</b> decorando, cortando el crookie o abriendo la caja. Es lo que más alcance da.</li>
+    <li><b>Texto en historias:</b> en Outfit, vino sobre crema, en lugar de letras negras con fondo negro.</li>
+   </ul>
+   <h3 style="margin-top:20px">Ideas para publicar</h3>
+   <div class="chips"><span>Antes y después de decorar</span><span>Menú de sabores</span><span>“Así se empaca tu pedido”</span><span>Fechas: San Valentín, Día de las Madres, Navidad</span><span>Cupo de la semana</span><span>Tarjeta de fidelidad</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="mandil"><div class="wrap">
+ <div class="g2" style="align-items:center">
+  <div class="mock rosa apron" style="aspect-ratio:1">{{APRON_SVG}}</div>
+  <div>
+   <h2>Mandil y detalles</h2>
+   <p class="lead">Mandil vino con el nombre en crema, una bolsa rosa con el pastel-corazón y una orilla de corazones. Sale muy bien en fotos y reels.</p>
+   <p>Otros detalles que suman sin costar mucho:</p>
+   <ul class="tips">
+    <li><b>Listón vino</b> para cerrar cajas de pastel.</li>
+    <li><b>Sticker de “¡Etiquétanos! @el_postresuki”</b> dentro de la caja, para que los clientes compartan.</li>
+    <li><b>Menú de sabores</b> impreso del mismo tamaño que la tarjeta.</li>
+    <li><b>Bolsa de papel crema</b> con el sello redondo, para entregas.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><img src="{{WMA}}" alt="El Postresuki"><span>Manual de marca · propuesta 2026 · logo y fotos de El Postresuki</span></div></footer>
+
+<script>
+{
+const C=[['Vino Postresuki','#7A0A1C','122 10 28','#F7EEDD'],['Crema merengue','#F7EEDD','247 238 221','#3B1A14'],['Rosa betún','#F2C9C4','242 201 196','#7A0A1C'],['Arena galleta','#E8C9A0','232 201 160','#3B1A14'],['Cacao','#3B1A14','59 26 20','#F7EEDD'],['Pistache','#A9B77E','169 183 126','#3B1A14']];
+document.getElementById('sws').innerHTML=C.map(c=>`<div class="sw" style="background:${c[1]};color:${c[3]};${c[1]=='#F7EEDD'?'box-shadow:inset 0 0 0 1px #3B1A1422':''}"><b>${c[0]}</b><small>${c[1]}</small><small>RGB ${c[2]}</small></div>`).join('');
+const S={{STICKERS}};
+const bgs=['var(--rosa)','var(--vino)','var(--crema)','#A9B77E55','var(--crema)','var(--rosa)','var(--vino)','var(--crema)'];
+document.getElementById('stickers').innerHTML=S.map((s,i)=>`<div><div class="stk" style="background:${bgs[i]}">${s[1]}</div><div class="cap">${s[0]}</div></div>`).join('');
+const H='{{HEARTC}}';const hp=document.getElementById('hpat');let o='';
+for(let r=0;r<5;r++)for(let c=0;c<5;c++)o+=`<img src="${H}" alt="" style="position:absolute;width:15%;left:${(c+(r%2?.5:0))*22-4}%;top:${r*22-2}%;transform:rotate(${(r+c)%2?-12:12}deg)">`;
+hp.innerHTML=o;
+const st=document.getElementById('stamps');let sh='';
+for(let i=0;i<9;i++)sh+=i<3?`<span class="on"><img src="${H}" alt=""></span>`:i==8?'':`<span></span>`;
+st.innerHTML=sh+`<span class="gift">¡GRATIS!</span>`;
+const hl=[['Pasteles',0,'var(--rosa)'],['Galletas',1,'var(--crema)'],['Crookies',2,'#A9B77E66'],['Cupcakes',3,'var(--rosa)'],['Pedidos',4,'var(--crema)'],['Clientes',5,'var(--rosa)']];
+const HI={{HLICONS}};
+document.getElementById('hl').innerHTML=hl.map(h=>`<div><i style="background:${h[2]}">${HI[h[1]]}</i>${h[0]}</div>`).join('');
+}
+</script>
+</body>
+</html>
