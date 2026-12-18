@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué es la proteína de soya? · El Molino</title>
+<style>
+  @font-face{font-family:"Open Sauce One";font-weight:400;src:url(fonts/OpenSauceOne-400.ttf) format("truetype")}
+  @font-face{font-family:"Open Sauce One";font-weight:700;src:url(fonts/OpenSauceOne-700.ttf) format("truetype")}
+  :root{
+    /* Paleta secundaria El Molino */
+    --olivo:#505F48; --bosque:#132A1D; --cielo:#95C7E9; --acero:#355B72; --pizarra:#758696; --carbon:#262F35;
+    --blanco:#F1F2F2;
+    --helv:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1b1f22;display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:"Open Sauce One",sans-serif;color:#fff;background:var(--carbon)}
+  .abs{position:absolute}
+  .ph{position:absolute;background-size:cover;background-position:center}
+  b,strong{font-weight:700}
+
+  /* grano y retícula de puntos */
+  .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .dots{position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.42) 1.6px,transparent 1.9px);background-size:63px 63px;background-position:10px 22px}
+  .dots.dark{background-image:radial-gradient(rgba(38,47,53,.28) 1.6px,transparent 1.9px)}
+
+  /* línea horizontal con marcador */
+  .rule{position:absolute;left:0;right:0;top:675px;height:1.5px;background:rgba(255,255,255,.55);z-index:6}
+  .rule.dark{background:rgba(38,47,53,.35)}
+  .mark{position:absolute;top:657px;left:522px;width:36px;height:36px;background:#fff;z-index:7;display:grid;place-items:center}
+  .mark::after{content:"";width:20px;height:20px;border-radius:50%;background:var(--carbon)}
+
+  /* sello vertical (tipografía secundaria: Helvetica, mayúsculas bold) */
+  .side{position:absolute;right:66px;top:68px;width:78px;display:flex;flex-direction:column;align-items:center;gap:30px;z-index:8}
+  .side img{width:74px}
+  .side span{writing-mode:vertical-rl;font:400 13px var(--helv);letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
+  .side span b{font-weight:700}
+  .side.dk span{color:var(--carbon)}
+
+  .url{position:absolute;bottom:88px;font:400 19px var(--helv);letter-spacing:-.02em;text-transform:uppercase;z-index:8}
+
+  /* desenfoque en orillas del titular, como la referencia */
+  .bl{filter:blur(5px);opacity:.92}
+  .bl2{filter:blur(3px)}
+
+  .pill{display:inline-block;padding:13px 26px;border-radius:12px;background:rgba(241,242,242,.82);color:var(--carbon);font-size:25px;letter-spacing:-.01em}
+  .sq{display:inline-block;width:22px;height:22px;background:#fff;flex:none;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- 01 · PORTADA -->
+<section class="slide" id="s1">
+  <div class="ph" style="left:0;top:0;width:540px;height:1350px;background-image:url(img/embutidos-075.jpg);background-size:auto 1350px;background-position:38% center;filter:saturate(.8)"></div>
+  <div class="ph" style="left:540px;top:0;width:540px;height:1350px;background-image:url(img/ingredientes-069.jpg);background-size:auto 1350px;background-position:47% center"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(19,42,29,.25) 0%,rgba(19,42,29,0) 30%,rgba(19,42,29,0) 50%,rgba(19,42,29,.5) 70%,rgba(19,42,29,.78) 100%)"></div>
+  <div class="abs" style="left:0;top:0;width:540px;height:1350px;background:rgba(53,91,114,.28);mix-blend-mode:multiply"></div>
+  <div class="grain abs" style="inset:0"></div>
+  <div class="abs" style="left:84px;top:92px;display:flex;align-items:center;gap:22px;z-index:8"><img src="logo-sym-blanco.svg" style="width:78px" alt=""><img src="logo-h-blanco.svg" style="width:230px" alt="El Molino"></div>
+  <div class="rule" style="left:540px"></div><div class="mark"></div>
+  <h1 class="abs" style="left:96px;top:842px;font-weight:400;font-size:112px;line-height:.98;letter-spacing:-.045em;z-index:5">
+    <span class="bl">¿</span>Qué es la<br><b style="letter-spacing:-.05em">proteína de soya<span class="bl">?</span></b>
+  </h1>
+  <p class="abs" style="left:100px;top:1092px;font-size:33px;line-height:1.32;letter-spacing:-.03em;z-index:5">(Y por qué importa si formulas<br>productos cárnicos)</p>
+  <div class="url" style="left:84px">elmolinoaditivos.com</div>
+  <div class="abs" style="right:66px;bottom:72px;width:172px;height:74px;border:2px solid #fff;border-radius:40px;display:grid;place-items:center;z-index:8">
+    <svg width="92" height="30" viewBox="0 0 92 30"><path d="M0 15h88M74 2l14 13-14 13" fill="none" stroke="#fff" stroke-width="2.2"/></svg>
+  </div>
+</section>
+
+<!-- 02 · QUÉ ES -->
+<section class="slide grain" id="s2" style="background:radial-gradient(130% 95% at 95% 92%,#6f8063 0%,var(--olivo) 30%,#2b3d2b 62%,var(--bosque) 100%)">
+  <div class="ph" style="left:0;top:0;width:106px;height:1350px;background-image:url(img/ingredientes-133.jpg);background-size:auto 1350px;background-position:42% center"></div>
+  <div class="side"><img src="logo-sym-blanco.svg" alt=""><span>¿Qué es la <b>proteína de soya?</b></span></div>
+  <!-- estructura: fragmento de cadena peptídica -->
+  <svg class="abs" style="left:190px;top:170px" width="760" height="420" viewBox="0 0 760 420" fill="none" stroke="#fff" stroke-width="1.6" font-family="Open Sauce One" font-size="17">
+    <g>
+      <!-- cadena principal en zigzag -->
+      <path d="M70 230 L140 190 L210 230 L280 190 L350 230 L420 190 L490 230 L560 190 L630 230"/>
+      <!-- carbonilos (doble enlace) -->
+      <path d="M206 232 V318 M214 232 V318"/>
+      <path d="M486 232 V318 M494 232 V318"/>
+      <!-- N-H -->
+      <path d="M280 190 V118"/>
+      <path d="M560 190 V118"/>
+      <!-- cadenas laterales R -->
+      <path d="M140 190 V120 L80 84"/>
+      <path d="M420 190 L420 120 L480 84 L540 120" />
+      <path d="M480 84 V30" stroke-dasharray="5 6"/>
+      <!-- anillo aromático en cadena lateral -->
+      <path d="M140 120 L200 84"/>
+      <path d="M200 84 L260 50 L320 84 L320 152"/>
+      <path d="M232 70 L262 56 M308 92 L308 140" stroke-width="1.1"/>
+      <!-- cuña -->
+      <path d="M350 230 L392 280 L378 288 Z" fill="#fff" stroke="none"/>
+    </g>
+    <g fill="#fff" stroke="none">
+      <text x="14" y="236">H₂N</text>
+      <text x="202" y="342">O</text>
+      <text x="482" y="342">O</text>
+      <text x="272" y="108">H</text><text x="292" y="212">N</text>
+      <text x="552" y="108">H</text><text x="572" y="212">N</text>
+      <text x="640" y="238">OH</text>
+      <text x="66" y="76">R</text>
+      <text x="394" y="304">H</text>
+      <text x="470" y="22">CH₃</text>
+    </g>
+  </svg>
+  <div class="rule"></div>
+  <div class="abs" style="left:165px;right:56px;top:651px;display:flex;justify-content:space-between;align-items:center;z-index:8">
+    <span class="pill">Aislado</span><span class="pill">Concentrado</span>
+    <span style="width:36px;height:36px;background:#fff;display:grid;place-items:center"><span style="width:20px;height:20px;border-radius:50%;background:var(--carbon)"></span></span>
+    <span class="pill">Texturizada</span><span class="pill">Harina</span>
+  </div>
+  <p class="abs" style="left:165px;top:858px;width:830px;font-size:58px;line-height:1.1;letter-spacing:-.04em">
+    La <b>proteína de soya</b> se obtiene de la hojuela de soya desgrasada y llega a tu planta en varias formas.
+  </p>
+  <div class="url" style="left:165px">elmolinoaditivos.com</div>
+</section>
+
+<!-- 03 · NO SOLO PROTEÍNA -->
+<section class="slide" id="s3">
+  <div class="abs grain" style="left:0;top:0;width:274px;height:1350px;background:linear-gradient(180deg,var(--pizarra) 0%,#5f7182 45%,var(--acero) 75%,var(--carbon) 100%)"></div>
+  <div class="ph" style="left:274px;top:0;right:0;height:1350px;background-image:url(img/embutidos-022.jpg);background-size:auto 1350px;background-position:68% center"></div>
+  <div class="abs" style="left:274px;top:0;right:0;height:1350px;background:linear-gradient(180deg,rgba(38,47,53,.55) 0%,rgba(38,47,53,.25) 50%,rgba(38,47,53,.15) 100%)"></div>
+  <div class="dots" style="left:274px"></div>
+  <div class="side"><img src="logo-sym-blanco.svg" alt=""><span>¿Qué es la <b>proteína de soya?</b></span></div>
+  <h2 class="abs" style="left:368px;top:362px;font-weight:400;font-size:66px;line-height:1.04;letter-spacing:-.045em">Pero no solo<br><b>aporta proteína.</b></h2>
+  <p class="abs" style="left:600px;top:528px;width:390px;font-size:25px;line-height:1.45;letter-spacing:-.02em">Retiene agua, ayuda a emulsionar la grasa y le da textura y rendimiento a tu producto cárnico.</p>
+  <div class="rule"></div><div class="mark"></div>
+  <div class="url" style="left:60px">elmolinoaditivos.com</div>
+</section>
+
+<!-- 04 · GEL Y UNIÓN -->
+<section class="slide" id="s4">
+  <div class="ph" style="left:0;top:0;width:322px;height:1350px;background-image:url(img/embutidos-061.jpg);background-size:auto 1350px;background-position:44% center;filter:blur(1px)"></div>
+  <div class="abs" style="left:0;top:0;width:322px;height:1350px;background:linear-gradient(90deg,rgba(19,42,29,.1),rgba(19,42,29,.35))"></div>
+  <div class="ph" style="left:322px;top:0;right:0;height:1350px;background-image:url(img/produccion-038.jpg);background-size:auto 1350px;background-position:30% center;filter:grayscale(1) contrast(1.15)"></div>
+  <div class="abs" style="left:322px;top:0;right:0;height:1350px;background:linear-gradient(160deg,#4f86a6 0%,var(--acero) 45%,#1d3a4c 100%);mix-blend-mode:multiply"></div>
+  <div class="abs" style="left:322px;top:0;right:0;height:1350px;background:radial-gradient(60% 40% at 70% 85%,rgba(149,199,233,.35),transparent 70%)"></div>
+  <div class="grain abs" style="inset:0"></div>
+  <div class="side"><img src="logo-sym-blanco.svg" alt=""><span>¿Qué es la <b>proteína de soya?</b></span></div>
+  <h2 class="abs" style="left:416px;top:486px;font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-.045em">Con el calor,<br>forma <b>geles firmes.</b></h2>
+  <div class="rule"></div><div class="mark"></div>
+  <p class="abs" style="left:570px;top:790px;width:450px;font-size:25px;line-height:1.45;letter-spacing:-.02em">Se une a las proteínas de la carne y ayuda a que la salchicha o el jamón retengan agua durante la cocción.</p>
+  <div class="url" style="left:80px">elmolinoaditivos.com</div>
+</section>
+
+<!-- 05 · TIPOS -->
+<section class="slide" id="s5">
+  <div class="ph" style="left:0;top:0;width:244px;height:1350px;background-image:url(img/produccion-038.jpg);background-size:auto 1350px;background-position:85% center;filter:grayscale(1) contrast(1.15)"></div>
+  <div class="abs" style="left:0;top:0;width:244px;height:1350px;background:linear-gradient(160deg,#4f86a6 0%,var(--acero) 50%,#1d3a4c 100%);mix-blend-mode:multiply"></div>
+  <div class="ph" style="left:244px;top:0;right:0;height:1350px;background-image:url(img/ingredientes-085.jpg);background-size:auto 1350px;background-position:58% 50%;filter:grayscale(1) blur(2.5px) brightness(.9) contrast(1.05)"></div>
+  <div class="abs" style="left:244px;top:0;right:0;height:1350px;background:linear-gradient(180deg,rgba(117,134,150,.55),rgba(38,47,53,.35) 60%,rgba(38,47,53,.6));mix-blend-mode:multiply"></div>
+  <div class="grain abs" style="inset:0"></div>
+  <div class="grain abs" style="inset:0"></div>
+  <div class="side"><img src="logo-sym-blanco.svg" alt=""><span>¿Qué es la <b>proteína de soya?</b></span></div>
+  <h2 class="abs" style="left:292px;top:232px;font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-.045em">No todas son<br><b>iguales:</b></h2>
+  <div class="rule"></div><div class="mark"></div>
+  <div class="abs" style="left:410px;top:786px;display:flex;gap:26px;font-size:25px;line-height:1.35;letter-spacing:-.02em"><span class="sq"></span><span><b>Aislado:</b> 90 % o más<br>de proteína</span></div>
+  <div class="abs" style="left:700px;top:925px;display:flex;gap:26px;font-size:25px;line-height:1.35;letter-spacing:-.02em"><span class="sq"></span><span><b>Concentrado:</b> 65–70 %</span></div>
+  <div class="abs" style="left:336px;top:1006px;display:flex;gap:26px;font-size:25px;line-height:1.35;letter-spacing:-.02em"><span class="sq"></span><span><b>Texturizada:</b> estructura fibrosa y mordida</span></div>
+  <div class="abs" style="left:521px;top:1138px;display:flex;gap:26px;font-size:25px;line-height:1.4;letter-spacing:-.02em"><span class="sq"></span><span>Cada una tiene su lugar: <b>jamón inyectado,</b><br><b>salchichas, hamburguesas</b> y nuggets</span></div>
+  <div class="url" style="left:48px;color:#fff">elmolinoaditivos.com</div>
+</section>
+
+<!-- 06 · RENDIMIENTO + NORMA -->
+<section class="slide" id="s6" style="background:var(--blanco)">
+  <div class="ph" style="left:0;top:0;width:175px;height:1350px;background-image:url(img/produccion-038.jpg);background-size:auto 1350px;background-position:85% center;filter:grayscale(1) contrast(1.15)"></div>
+  <div class="abs" style="left:0;top:0;width:175px;height:1350px;background:linear-gradient(180deg,var(--acero),#1d3a4c);mix-blend-mode:multiply"></div>
+  <div class="abs" style="left:175px;top:0;right:0;height:675px;background:linear-gradient(180deg,#ffffff 0%,#e9eef2 55%,#d8e2ea 100%)"></div>
+  <div class="ph" style="left:175px;top:675px;right:0;height:675px;background-image:url(img/produccion-057.jpg);background-size:auto 900px;background-position:36% 68%;filter:saturate(.75)"></div>
+  <div class="abs" style="left:175px;top:675px;right:0;height:675px;background:linear-gradient(180deg,rgba(216,226,234,.55) 0%,rgba(216,226,234,0) 22%)"></div>
+  <div class="dots dark" style="left:175px"></div>
+  <!-- retícula -->
+  <div class="abs" style="left:0;right:0;top:1043px;height:1.5px;background:rgba(38,47,53,.35);z-index:6"></div>
+  <div class="abs" style="left:175px;top:675px;width:1.5px;height:675px;background:rgba(255,255,255,.55);z-index:6"></div>
+  <div class="abs" style="left:540px;top:675px;width:1.5px;height:675px;background:rgba(255,255,255,.55);z-index:6"></div>
+  <div class="abs" style="left:914px;top:675px;width:1.5px;height:675px;background:rgba(255,255,255,.55);z-index:6"></div>
+  <div class="abs" style="left:540px;top:1043px;width:374px;height:307px;backdrop-filter:blur(9px);z-index:5"></div>
+  <div class="rule dark"></div><div class="mark" style="box-shadow:0 0 0 1px rgba(38,47,53,.15)"></div>
+  <div class="side dk"><img src="logo-sym-blanco.svg" alt="" style="filter:brightness(0) saturate(100%) invert(16%) sepia(9%) saturate(1100%) hue-rotate(160deg)"><span>¿Qué es la <b>proteína de soya?</b></span></div>
+  <h2 class="abs" style="left:234px;top:108px;width:680px;color:var(--carbon);font-weight:400;font-size:60px;line-height:1.06;letter-spacing:-.045em">Si formulas salchichas, jamones o hamburguesas, <b>cada punto de rendimiento cuenta.</b></h2>
+  <p class="abs" style="left:236px;top:470px;width:600px;color:var(--carbon);font-size:24px;line-height:1.45;letter-spacing:-.02em">Y también hay reglas: en México, el jamón extrafino no admite proteína añadida; las demás categorías, hasta 2 % <span style="white-space:nowrap">(NOM-158-SCFI-2003).</span></p>
+</section>
+
+<!-- 07 · CONCLUSIÓN -->
+<section class="slide" id="s7" style="background:var(--bosque)">
+  <div class="ph" style="inset:-40px;background-image:url(img/embutidos-010.jpg);background-size:auto 1430px;background-position:62% center;filter:blur(7px) grayscale(1) contrast(1.2)"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(160deg,#4d8fb3 0%,var(--acero) 38%,#1f3d2c 72%,var(--bosque) 100%);mix-blend-mode:multiply"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(55% 35% at 82% 18%,rgba(149,199,233,.45),transparent 70%),radial-gradient(70% 45% at 10% 95%,rgba(19,42,29,.85),transparent 70%)"></div>
+  <div class="grain abs" style="inset:0"></div>
+  <div class="abs" style="left:0;right:0;top:256px;text-align:center;z-index:5"><span class="pill" style="font-size:25px;padding:12px 26px;background:rgba(241,242,242,.85)">Conclusión</span></div>
+  <h2 class="abs" style="left:0;right:0;top:330px;text-align:center;font-weight:700;font-size:94px;line-height:1.0;letter-spacing:-.05em;z-index:5">
+    <span style="font-weight:400">Elegir la correcta</span><br><span class="bl2">c</span>ambia la formulació<span class="bl2">n</span><span class="bl">.</span>
+  </h2>
+  <div class="abs" style="left:0;width:522px;top:675px;height:1.5px;background:rgba(255,255,255,.6);z-index:6"></div><div class="mark"></div>
+  <p class="abs" style="left:0;right:0;top:780px;text-align:center;font-size:25px;line-height:1.45;letter-spacing:-.02em;z-index:5">En El Molino tenemos proteínas de soya y sistemas funcionales<br>para la industria cárnica. Escríbenos y encontramos la ideal.</p>
+  <img src="logo-stack-blanco.svg" class="abs" style="left:430px;top:986px;width:220px;z-index:5" alt="El Molino">
+  <div class="url" style="left:0;right:0;text-align:center">elmolinoaditivos.com</div>
+</section>
+
+</body>
+</html>
