@@ -318,6 +318,15 @@ details summary::-webkit-details-marker{display:none}
 @media(prefers-reduced-motion:reduce){.vbmt,.vbp>img,.vbt,.vbh .tw{animation:none}.vbm{overflow-x:auto}}
 .slt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px}.slt label{display:grid;gap:4px;font-weight:600;font-size:14px}.slt input{width:100%}
 .slw{display:grid;gap:6px}.slw div{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:13px}.slw div.on{font-weight:700}.slw i{height:12px;border-radius:99px;background:var(--soft2);overflow:hidden;display:block}.slw b{display:block;height:100%;border-radius:99px}.slw em{font-style:normal;text-align:right;line-height:1.15}.slw small{display:block;color:var(--mute);font-size:11px}
+/* mood log */
+.mlq{display:flex;gap:4px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.mlq button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-width:62px;border:0;border-radius:18px;background:none;font:600 12px Poppins,sans-serif;color:var(--mute)}
+.mlq button:active{background:var(--soft)}.mlq svg{width:34px;height:34px}
+.mlg{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.mlg li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--soft)}
+.mlg li>b{font-size:14px;min-width:44px}.mlg svg{width:30px;height:30px;flex:0 0 auto}
+.mlg span{flex:1;display:flex;flex-direction:column;font-size:14px}.mlg small{color:var(--mute);font-size:12px}
+.mlg button{border:0;background:none;font-size:20px;color:var(--mute);width:36px;height:36px}
 /* nav */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;background:rgba(45,36,52,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:6px;z-index:5;box-shadow:0 10px 28px rgba(45,36,52,.3);max-width:calc(100vw - 16px)}
 nav a{height:50px;min-width:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;color:#cbbfd1;font-weight:700;font-size:14px;padding:0 11px;text-decoration:none}
@@ -669,6 +678,9 @@ function weekStrip(ds,act='pick'){
 const SLT=['Me dormí tarde','Celular en la cama','Cené pesado','Café o refresco tarde','Me desperté en la noche','Estrés o preocupación','Ruido o calor','Tomé siesta'];
 function sleepWeek(ds){const s=addD(ds,-6);return `<div class="slw">${[0,1,2,3,4,5,6].map(k=>{const x=addD(s,k),d=C.days[x]||{},h=d.sleep!=null&&d.sleep!==''?+d.sleep:null,q={mal:'#f6a796',reg:'#f7dd84',bien:'#9fdcc0'}[d.sleepQ]||'#b3a3f3';
   return `<div class="${x===ds?'on':''}"><span>${DL[(parse(x).getDay()+6)%7]} ${+x.slice(8)}</span><i><b style="width:${h==null?0:Math.min(h/9,1)*100}%;background:${q}"></b></i><em>${h==null?'—':f1(h)+' h'}${d.bed&&d.wake?`<small>${esc(d.bed)} → ${esc(d.wake)}</small>`:''}</em></div>`}).join('')}</div><span class="small mute">Meta: 7 a 9 horas · verde a gusto, amarillo regular, rojo mal</span>`}
+function moodLog(ds){const L=((C.days[ds]||{}).moodLog||[]).map((x,j)=>[x,j]).sort((a,b)=>a[0].h<b[0].h?-1:1);
+  if(!L.length)return '<p class="small mute" style="margin:6px 0 0">Aún no hay registros hoy.</p>';
+  return `<ol class="mlg">${L.map(([x,j])=>{const m=MO[x.m]||MOODS[3];return `<li><b>${esc(x.h)}</b>${face(m[3],m[2])}<span><strong>${m[1]}</strong>${x.n?`<small>${esc(x.n)}</small>`:''}</span><button type="button" data-act="mldel" data-i="${ds}" data-j="${j}" aria-label="Borrar registro de las ${esc(x.h)}">×</button></li>`}).join('')}</ol>`}
 function hoyParts(ds){
   const d=C.days[ds]||{},p=prof(),w=planWeek(),n=checkin(ds);
   const water=d.water||0,goal=waterGoal(),pn=pooN(d),mv=+d.move||0,es=entriesOn(ds),mc=MEALS.filter(([k])=>{const m=meal(d,k);return m.k||m.t}).length;
@@ -681,7 +693,10 @@ function hoyParts(ds){
   const P={
    animo:`<div class="moods">${MOODS.map(m=>setB('days',ds,'mood',m[0],d.mood===m[0],face(m[3],m[2])+m[1],'mood')).join('')}</div>
     <h3 style="margin:6px 0 0">Energía</h3><div class="dots5">${[1,2,3,4,5].map(k=>setB('days',ds,'energy',k,d.energy===k,k,'')).join('').replace(/class=" on"/g,'class="on" style="background:#f2b44f"')}</div><span class="small mute">1 sin pila · 5 a tope</span>
-    <h3 style="margin:6px 0 0">Estrés</h3><div class="dots5">${[1,2,3,4,5].map(k=>setB('days',ds,'stress',k,d.stress===k,k,'')).join('').replace(/class=" on"/g,'class="on" style="background:#ee7f7f"')}</div><span class="small mute">Del trabajo o la escuela</span>`,
+    <h3 style="margin:6px 0 0">Estrés</h3><div class="dots5">${[1,2,3,4,5].map(k=>setB('days',ds,'stress',k,d.stress===k,k,'')).join('').replace(/class=" on"/g,'class="on" style="background:#ee7f7f"')}</div><span class="small mute">Del trabajo o la escuela</span>
+    <h3 style="margin:10px 0 0">Mi ánimo hora por hora</h3><span class="small mute">Toca cómo te sientes ahora y se guarda con la hora.</span>
+    <div class="mlq">${MOODS.map(m=>`<button type="button" data-act="mlog" data-i="${ds}" data-v="${m[0]}">${face(m[3],m[2])}<span>${m[1]}</span></button>`).join('')}</div>
+    ${moodLog(ds)}`,
    agua:`<div class="stp">${incB('days',ds,'water',-1,0,30,ic('minus',20),'','Un vaso menos')}<span class="big num">${water}<small> de ${goal} vasos</small></span>${incB('days',ds,'water',1,0,30,ic('plus',20),'pl','Un vaso más')}</div>
     <div class="glasses">${Array.from({length:Math.max(goal,water)},(_,k)=>glass(k<water)).join('')}</div>`,
    sueno:`<div class="stp">${incB('days',ds,'sleep',-.5,0,16,ic('minus',20),'','Media hora menos')}<span class="big num">${d.sleep!=null&&d.sleep!==''?f1(+d.sleep):'—'}<small> horas</small></span>${incB('days',ds,'sleep',.5,0,16,ic('plus',20),'pl','Media hora más')}</div>
@@ -922,6 +937,7 @@ function vSheet(){
    ${view.esug?`<div class="sug">${[0,1,2].map(k=>{const i=(hsh(id)+k+(view.roff||0))%REFL.length;return `<button class="refl" style="background:${RCOL[i%RCOL.length]};min-height:0" data-act="euse" data-p="${esc(REFL[i])}"><b style="font-size:16px">${esc(REFL[i])}</b><span>Usar esta</span></button>`}).join('')}</div>`:''}
    <h3 style="margin-top:8px">¿Cómo te sentiste ese día?</h3>
    <div class="moods">${MOODS.map(m=>setB('days',e.date,'mood',m[0],d.mood===m[0],face(m[3],m[2])+m[1],'mood')).join('')}</div>
+   ${(d.moodLog||[]).length?'<h3 style="margin-top:8px">Hora por hora</h3>'+moodLog(e.date):''}
    ${B('edel',`data-i="${esc(id)}"`,ic('trash',18)+(view.confirm===id?'¿Seguro? Toca otra vez':'Eliminar entrada'),'pill soft')}
   </div>
   <div class="ebar" role="toolbar" aria-label="Herramientas">${B('esug',`aria-label="Sugerencias" aria-pressed="${!!view.esug}"`,ic('wand',22),view.esug?'on':'')}<label aria-label="Fotos de tu galería">${ic('img',22)}<input type="file" id="e-file" accept="image/*,video/*" multiple hidden></label><label aria-label="Tomar foto">${ic('camera',22)}<input type="file" id="e-cam" accept="image/*" capture="environment" hidden></label>${B('erec',`aria-label="Dictar o grabar" aria-pressed="${!!view.recPanel}"`,ic('mic',22),view.recPanel?'on':'')}${B('eloc',`aria-label="Ubicación" aria-pressed="${!!view.locPanel}"`,ic('nav',22),view.locPanel?'on':'')}</div>
@@ -1275,6 +1291,8 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,ds=b.dataset;
   if(!['delgoal','delvis','delp','edel','dellist','delsubj','delhab','sbrm'].includes(a))view.confirm=null;
   if(a==='set'){const o=docOf(ds.c,ds.i),v=val(ds.v);putp(o,ds.k,getp(o,ds.k)===v?null:v);save(ds.c,ds.i);render()}
+  else if(a==='mlog'){const o=docOf('days',ds.i),n=new Date(),h=ds.i===TODAY?pad(n.getHours())+':'+pad(n.getMinutes()):'12:00';o.moodLog=(o.moodLog||[]).concat([{h,m:ds.v}]);o.mood=ds.v;save('days',ds.i);toast('Guardado a las '+h+' 💗');render()}
+  else if(a==='mldel'){const o=docOf('days',ds.i);o.moodLog=(o.moodLog||[]).filter((_,j)=>j!==+ds.j);save('days',ds.i);render()}
   else if(a==='setb'){const o=docOf(ds.c,ds.i);putp(o,ds.k,!getp(o,ds.k));save(ds.c,ds.i);render()}
   else if(a==='inc'){const o=docOf(ds.c,ds.i);let v=getp(o,ds.k);if(ds.k==='poo'&&v==null)v=pooN(o);v=v==null||v===''?(+ds.d<0?0:(ds.k==='sleep'?7-(+ds.d):0)):+v;v=Math.round((v+ +ds.d)*10)/10;v=Math.min(+ds.max,Math.max(+ds.min,v));putp(o,ds.k,v);save(ds.c,ds.i);render()}
   else if(a==='tog'){const o=docOf(ds.c,ds.i);let arr=(getp(o,ds.k)||[]).slice();const v=ds.v;
