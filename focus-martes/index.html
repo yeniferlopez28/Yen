@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi focus del martes</title>
+<meta name="claude:search" content="Plan personal paso a paso para preparar y hacer en un día un focus group interno y cuatro entrevistas sobre una barra de proteína. Tiene el horario del día como barras de tiempo, listas con casillas de lo que hay que imprimir, comprar y preparar, cuántas barras pedir, una hoja de ensayo con lo que se dice y una guía para llegar tranquila. Rosa claro con letra Poppins, parecido a una checklist o agenda de evento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#1b1317);--ink:light-dark(#2d2434,#f4eaf0);--mut:light-dark(#76687c,#b7a7b2);--card:light-dark(#ffffff,#261b21);--line:light-dark(#f1dfe7,#3a2a33);--pk:light-dark(#d4507b,#f08bb0);--soft:light-dark(#fde4ee,#3a2230);--lil:light-dark(#eee6ff,#2b2440);--sun:light-dark(#fff1cc,#3a3120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Poppins",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+main{max-width:820px;margin:0 auto;padding:28px max(16px,4vw) 80px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:700}
+h3{font-size:17px;margin:18px 0 6px;font-weight:600}
+p{margin:0 0 10px}
+.lead{font-size:17px;color:var(--mut);margin-bottom:18px}
+.lead b{color:var(--ink)}
+.hero{background:var(--soft);border-radius:28px;padding:20px 18px 16px;margin:0 0 14px}
+.hero h2{font-size:18px;margin-bottom:12px}
+.tl{display:grid;gap:7px}
+.tr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center}
+.tr .h{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
+.track{position:relative;height:38px}
+.bar{position:absolute;top:0;bottom:0;border-radius:12px;padding:0 10px;display:flex;align-items:center;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f{background:var(--pk);color:#fff}.e{background:var(--card);border:2px solid var(--pk);color:var(--ink)}.o{background:var(--lil)}.y{background:var(--sun)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.big div{background:var(--card);border-radius:18px;padding:12px}
+.big b{display:block;font-size:28px;line-height:1.1;color:var(--pk)}
+.big span{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:6px 0 4px;background:var(--bg)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:3}}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+section{background:var(--card);border-radius:24px;padding:20px 18px;margin:14px 0;border:1px solid var(--line)}
+.sub{color:var(--mut);font-size:14.5px}
+.prog{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-size:14px;color:var(--mut)}
+.pb{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.pb i{display:block;height:100%;background:var(--pk);width:0;transition:width .3s}
+ul.ck{list-style:none;padding:0;margin:0}
+.ck li{border-bottom:1px solid var(--line)}.ck li:last-child{border:0}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer;min-height:44px}
+.ck input{appearance:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--pk);flex:none;margin:1px 0 0;display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--pk)}
+.ck input:checked::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck input:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through}
+.ck small{display:block;color:var(--mut);font-size:13.5px}
+.ck .t{display:inline-block;font-size:12.5px;font-weight:600;color:var(--pk);background:var(--soft);border-radius:99px;padding:1px 9px;margin-right:6px;font-variant-numeric:tabular-nums;text-decoration:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{font-weight:700;color:var(--pk);white-space:nowrap}
+tr.tot td{border:0;font-weight:700}
+.say{background:var(--soft);border-radius:16px;padding:12px 14px;margin:8px 0}
+.say p:last-child{margin:0}
+.note{font-size:14px;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--pk);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.codes{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.codes span{background:var(--lil);border-radius:10px;padding:6px 12px;font-weight:600;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{background:var(--bg);border-radius:18px;padding:14px}
+.box h3{margin-top:0}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+button.rs{font:inherit;font-size:14px;font-weight:600;color:var(--pk);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;margin-top:6px}
+a{color:var(--pk)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.big b{font-size:24px}.bar{font-size:12.5px;padding:0 7px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Mi focus del martes</h1>
+<p class="lead">Hoy lunes preparo todo en orden; mañana martes hago <b>1 focus con 6 o 7 personas</b> y <b>5 entrevistas con conocedores</b>: Ricardo, Jonathan, Ariel, Yesi y Gabriel. El guion ya está escrito palabra por palabra: yo solo lo leo, con calma.</p>
+
+<div class="hero">
+ <h2>Martes 22 de diciembre</h2>
+ <div class="tl" id="tl"></div>
+ <div class="big">
+  <div><b>8:30 a 18:30</b><span>pedir la sala de juntas (10 horas)</span></div>
+  <div><b>≈ 26</b><span>barras FIBO de las que ya hay</span></div>
+  <div><b>9</b><span>barras de competencia (3 marcas)</span></div>
+ </div>
+</div>
+
+<nav class="scroll" aria-label="Secciones">
+ <a href="#hoy">Hoy lunes</a><a href="#barras">Barras</a><a href="#imprimir">Imprimir</a><a href="#comprar">Comprar</a><a href="#ensayo">Ensayo</a><a href="#mente">Mentalizarme</a><a href="#martes">El martes</a>
+</nav>
+
+<section id="hoy">
+ <h2>Hoy lunes, paso a paso</h2>
+ <p class="sub">Hazlos en este orden. Cada palomita se guarda en este celular.</p>
+ <div class="prog"><div class="pb"><i id="pb-hoy"></i></div><span id="pt-hoy"></span></div>
+ <ul class="ck" data-g="hoy" id="l-hoy"></ul>
+</section>
+
+<section id="barras">
+ <h2>Cuántas barras: unas 26 FIBO</h2>
+ <p class="sub">Usamos las que ya hay en la oficina. Cuéntalas por sabor y pide solo lo que falte.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Para qué</th><th>Cuenta</th><th>Barras</th></tr></thead>
+  <tbody id="t-barras"></tbody>
+ </table></div>
+ <h3>Competencia (solo para el focus)</h3>
+ <p>3 marcas de barra de proteína <b>sabor chocolate</b>, las que encuentres en Walmart o Farmacias Guadalajara: <b>3 de cada una</b> (2 para partir en pedacitos y 1 cerrada para enseñar) = <b>9</b>.</p>
+ <p class="note">Calidad elige el sabor de la prueba de manos y guarda la hoja secreta con qué sabor es cada código.</p>
+</section>
+
+<section id="imprimir">
+ <h2>Qué imprimir</h2>
+ <div class="prog"><div class="pb"><i id="pb-imp"></i></div><span id="pt-imp"></span></div>
+ <ul class="ck" data-g="imp" id="l-imp"></ul>
+</section>
+
+<section id="comprar">
+ <h2>Qué comprar</h2>
+ <p class="sub">En Walmart o Farmacias Guadalajara, la que te quede más cerca. Un solo viaje.</p>
+ <div class="prog"><div class="pb"><i id="pb-com"></i></div><span id="pt-com"></span></div>
+ <ul class="ck" data-g="com" id="l-com"></ul>
+</section>
+
+<section id="ensayo">
+ <h2>Ensayo: lo que voy a decir</h2>
+ <p class="sub">Léelo en voz alta 2 veces con cronómetro. Solo hay 3 cosas que te aprendes; lo demás lo lees del guion.</p>
+ <h3>1. La bienvenida (en corto)</h3>
+ <div class="say"><p>“¡Hola a todos! Muchas gracias por darse este tiempo. Me llamo Yeni y hoy voy a guiar la plática.</p><p>Vamos a probar unos snacks, escribir lo que pensamos y platicar. Hoy no vienen como compañeros de trabajo, sino como consumidores.</p><p>Aquí no hay respuestas buenas ni malas. Lo que más nos sirve es que encuentren fallas. Les pido total sinceridad: una respuesta sincera, aunque sea negativa, vale mucho más que una amable.”</p></div>
+ <h3>2. Mi regla de oro</h3>
+ <p>A cada respuesta digo solo <b>«Gracias»</b>. Para ir más profundo, solo: <b>«¿Por qué?»</b>, <b>«Cuéntame más»</b>, <b>«¿Me das un ejemplo?»</b>. Siempre <b>primero escriben y luego hablan</b>.</p>
+ <h3>3. Los 6 pasos de cada muestra</h3>
+ <ol class="steps">
+  <li><span><b>Código.</b> “Escriban arriba el número de tres cifras de su capacillo.”</span></li>
+  <li><span><b>A ciegas.</b> “Pónganse el antifaz. Den una mordida y mastiquen despacio. No digan nada.”</span></li>
+  <li><span><b>Primera palabra.</b> “Quítense el antifaz y escriban la primera palabra que se les vino. Cinco segundos.”</span></li>
+  <li><span><b>A qué sabe.</b> “Escriban a qué les sabe: un sabor, un postre, un recuerdo. Treinta segundos.”</span></li>
+  <li><span><b>Calificar.</b> “Véanlo, otra mordida, y contesten el resto de la página. Dos minutos.”</span></li>
+  <li><span><b>Limpiar.</b> “Un trago de agua… la galleta… y otro trago de agua.”</span></li>
+ </ol>
+ <h3>4. Entrevistas con conocedores (50 min)</h3>
+ <p>Ricardo, Jonathan, Ariel, Yesi y Gabriel conocen muy bien la barra, por eso prueban a ciegas: si ellos tampoco reconocen el sabor, el problema es el sabor. <b>Sin prueba de manos.</b> Uno por uno y sin que se cuenten entre ellos.</p>
+ <div class="say"><p>“¡Hola, [nombre]! Muchas gracias por tu tiempo. Vamos a estar unos 50 minutos. Primero vas a probar unos snacks a ciegas y a escribir lo que piensas, y después platicamos. Te pido total sinceridad: dime lo que de verdad sientes, aunque sea negativo. ¿Alguna duda?”</p></div>
+ <ol class="steps">
+  <li><span><b>0:03 · Prueba a ciegas</b> de los 4 sabores con los mismos 6 pasos.</span></li>
+  <li><span><b>0:23 · Revelar sabores:</b> “La muestra [código] era [sabor]. ¿Te cuadra? ¿Así sabe normalmente?”</span></li>
+  <li><span><b>0:28 · Su historia:</b> “¿Desde cuándo conoces la barra? ¿Qué ha cambiado? ¿Cuál ha sido su mejor versión?”</span></li>
+  <li><span><b>0:36 · Lo que escucha:</b> “¿Qué es lo que más escuchas de la barra? ¿Cuál es la queja que más se repite? ¿Te ha tocado que no reconozcan el brownie, o que digan que está seca o dura?”</span></li>
+  <li><span><b>0:45 · Cierre:</b> “¿Cuáles serían los 3 cambios que le harías? ¿Algo que no te pregunté?” Y le pido que no le cuente a nadie qué probó.</span></li>
+ </ol>
+<h3>Si pasa algo</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Si pasa esto</th><th>Yo digo</th></tr></thead>
+  <tbody id="t-si"></tbody>
+ </table></div>
+ <h3>Códigos de las muestras</h3>
+ <div class="codes"><span>384</span><span>659</span><span>512</span><span>127</span></div>
+ <div class="scroll"><table>
+  <thead><tr><th>Persona</th><th>1.ª</th><th>2.ª</th><th>3.ª</th><th>4.ª</th></tr></thead>
+  <tbody>
+   <tr><td>P1 · P5 · Ricardo · Gabriel</td><td>384</td><td>659</td><td>512</td><td>127</td></tr>
+   <tr><td>P2 · P6 · Jonathan</td><td>659</td><td>127</td><td>384</td><td>512</td></tr>
+   <tr><td>P3 · P7 · Ariel</td><td>127</td><td>512</td><td>659</td><td>384</td></tr>
+   <tr><td>P4 · Yesi</td><td>512</td><td>384</td><td>127</td><td>659</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">Competencia (ronda 2 del focus): 271 · 846 · 935 · 418. El plan completo está en <a href="https://claude.ai/artifact/FzGsUCmGDpBYDS231NLGD5">Focus interno y entrevistas</a>.</p>
+ <div class="prog"><div class="pb"><i id="pb-ens"></i></div><span id="pt-ens"></span></div>
+ <ul class="ck" data-g="ens" id="l-ens"></ul>
+</section>
+
+<section id="mente">
+ <h2>Mentalizarme: llegar tranquila</h2>
+ <div class="two">
+  <div class="box"><h3>Hoy en la noche</h3><ul><li>Dejo listos ropa, bolsa, lonche y celular cargado.</li><li>Leo el guion una vez y ya. No repaso en la cama.</li><li>Celular fuera de la cama a las 10:30 y luz a las 11:30.</li></ul></div>
+  <div class="box"><h3>Martes en la mañana</h3><ul><li>Desayuno con calma, aunque sea poquito.</li><li>Llego 8:30 con agua y un snack para el día.</li><li>Antes de empezar: respiro 4 segundos, sostengo 4 y suelto en 6, tres veces.</li></ul></div>
+  <div class="box"><h3>Durante</h3><ul><li>No me evalúan a mí: evalúan la barra.</li><li>Si me trabo, leo el guion. Para eso está.</li><li>Si voy atrasada, recorto en el orden del plan y no pasa nada.</li><li>Tomo agua entre entrevistas y como algo a las 2:00.</li></ul></div>
+  <div class="box"><h3>Después</h3><ul><li>Respaldo videos y audios y guardo las libretas.</li><li>Escribo en mi Diario 3 cosas que salieron bien.</li><li>Me consiento: hoy hice algo grande.</li></ul></div>
+ </div>
+ <div class="say" style="margin-top:12px"><p><b>Mi frase del día:</b> “Ya hice la parte difícil, que es prepararme. Ahora solo sigo mi guion.”</p></div>
+</section>
+
+<section id="martes">
+ <h2>El martes, en orden</h2>
+ <div class="prog"><div class="pb"><i id="pb-mar"></i></div><span id="pt-mar"></span></div>
+ <ul class="ck" data-g="mar" id="l-mar"></ul>
+ <button class="rs" id="reset" type="button">Borrar todas las palomitas</button>
+</section>
+</main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=[['8:30',8.5,9,'Montar','o'],['9:00',9,11.5,'Focus group · 6 o 7 personas','f'],['11:50',11.83,12.67,'Ricardo','e'],['13:10',13.17,14,'Jonathan','e'],['14:00',14,14.5,'Comer','y'],['14:30',14.5,15.33,'Ariel','e'],['15:50',15.83,16.67,'Yesi','e'],['17:10',17.17,18,'Gabriel','e'],['18:15',18.25,18.5,'Respaldar','o']];
+const S=8.5,E=18.5;
+document.getElementById('tl').innerHTML=day.map(([h,a,b,l,c])=>`<div class="tr"><span class="h">${h}</span><div class="track"><div class="bar ${c}" style="left:${(a-S)/(E-S)*100}%;width:${Math.max((b-a)/(E-S)*100,9)}%" title="${esc(l)}">${esc(l)}</div></div></div>`).join('');
+const L={
+hoy:[['9:15','Contar las barras FIBO que ya hay, por sabor','Necesitas unas 26. Pide solo lo que falte.'],['9:45','Invitar y confirmar a la gente','7 del focus + 1 de reserva, y a Ricardo, Jonathan, Ariel, Yesi y Gabriel para su entrevista. Pregunta alergias: soya, leche, gluten. Sin decir qué se prueba.'],['10:30','Pedir la sala de juntas de 8:30 a 18:30 y repartir roles','Calidad sirve muestras · observador(a) · transcriptor(a) · Ciara con cámaras · quién toma notas en entrevistas.'],['11:00','Mandar a cada quien su hora','Focus 9:00 · Ricardo 11:50 · Jonathan 13:10 · Ariel 14:30 · Yesi 15:50 · Gabriel 17:10 (50 min cada una).'],['12:00','Imprimir todo','Lista de abajo.'],['13:00','Llamar a la ginecóloga','En tu hora de comida. Que la cita sea antes del 31.'],['13:30','Ir a Walmart o Farmacias Guadalajara','Lista de abajo.'],['17:00','Ensayo de 15 min con Calidad y Ciara','Códigos, cortar muestras, cámaras y audio.'],['18:00','Mensaje de recordatorio a todos para mañana',''],['20:30','Leer el guion en voz alta 30 min y descansar','']],
+imp:[['','15 autorizaciones de grabación','7 focus + 5 entrevistas + 3 de reserva.'],['','7 libretas del focus (P1 a P7)',''],['','5 libretas de entrevista',''],['','Gafetes P1 a P7',''],['','Hoja de orden de muestras',''],['','Hoja secreta en sobre cerrado','Solo para Calidad.'],['','Letrero «No pasar, grabando»',''],['','Plantilla del transcriptor y hoja de observación',''],['','Mis 2 guiones: focus y entrevista con conocedores','Para tenerlos en la mano.']],
+com:[['','3 marcas de barra de proteína de chocolate, 3 de cada una',''],['','Galletas soda o habaneras',''],['','Agua natural','Al tiempo, sin hielo.'],['','Capacillos, servilletas, platitos y vasos',''],['','Charolas o papel aluminio para tapar muestras',''],['','8 antifaces para dormir','7 del focus + 1 para entrevistas (se limpia entre una y otra). Si no hay: paliacates.'],['','13 bolígrafos negros y 13 de otro color',''],['','13 sobres','']],
+ens:[['','Leí la bienvenida en voz alta 2 veces',''],['','Practiqué decir solo «Gracias»',''],['','Me sé los 6 pasos de cada muestra',''],['','Revisé con Calidad los códigos y el orden',''],['','Ciara probó cámaras, grabadora y baterías','']],
+mar:[['8:30','Letrero en la puerta, sillas con gafetes y cada lugar montado','Libreta, bolígrafo, sobre, antifaz, agua, servilleta y galleta.'],['8:45','Probar cámaras y audio',''],['8:45','Calidad corta muestras 15 min antes y las tapa',''],['9:00','Firmas en la puerta, aplauso frente a la cámara y bienvenida',''],['11:30','Plática del equipo 15 min: qué ajustar',''],['11:50','Ricardo · conocedor (orden P1)','Calidad corta muestras a las 11:35.'],['13:10','Jonathan · conocedor (orden P2)',''],['14:00','Comer algo (30 min)',''],['14:30','Ariel · conocedor (orden P3)',''],['15:50','Yesi · conocedora (orden P4)',''],['17:10','Gabriel · conocedor (orden P1)',''],['18:15','Respaldar videos y audios y guardar libretas','']]};
+const K='yen-focus-martes';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const prog=g=>{const n=L[g].length,d=L[g].filter((_,i)=>st[g+i]).length;document.getElementById('pb-'+g).style.width=(d/n*100)+'%';document.getElementById('pt-'+g).textContent=d+' de '+n};
+Object.keys(L).forEach(g=>{document.getElementById('l-'+g).innerHTML=L[g].map(([t,a,b],i)=>`<li><label><input type="checkbox" id="${g+i}" ${st[g+i]?'checked':''}><span>${t?`<span class="t">${esc(t)}</span>`:''}${esc(a)}${b?`<small>${esc(b)}</small>`:''}</span></label></li>`).join('');prog(g)});
+document.addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;st[c.id]=c.checked;save();prog(c.id.replace(/\d+$/,''))});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();document.querySelectorAll('.ck input').forEach(c=>c.checked=false);Object.keys(L).forEach(prog)});
+const B=[['Focus a ciegas','8 personas × 4 sabores; 1 barra = 4 pedacitos','8'],['Prueba de manos (focus)','Media barra por persona, mismo sabor','4'],['Cata de competencia','FIBO chocolate o brownie','2'],['Entrevistas a ciegas','5 conocedores × 4 sabores; 1 barra = 4 pedacitos, Calidad corta justo antes y tapa bien','8'],['Reserva','1 de cada sabor','4']];
+document.getElementById('t-barras').innerHTML=B.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="n">${esc(c)}</td></tr>`).join('')+'<tr class="tot"><td>Total</td><td>+ 2 empaques cerrados para enseñar</td><td class="n">26</td></tr>';
+const SI=[['Alguien dice el sabor en voz alta','“Guárdalo para tu libreta, por favor.”'],['Alguien habla mucho','“Gracias. Quiero escuchar también a quien no ha hablado. P[número], ¿tú qué escribiste?”'],['Alguien casi no habla','“P[número], ¿qué escribiste tú? Léenos tal cual.”'],['Preguntan «¿esto es FIBO?»','“Al final platicamos de eso. Por ahora, como si no supieras nada.”'],['Me piden mi opinión','“Hoy mi opinión no cuenta; la que importa es la tuya.”'],['No quiere comer','“Sin problema. Anota que no lo quisiste comer y por qué.”'],['Me quedo en blanco','Miro el guion, respiro y leo la siguiente línea.']];
+document.getElementById('t-si').innerHTML=SI.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
