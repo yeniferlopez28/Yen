@@ -437,6 +437,7 @@ input[type=time]{width:100%;border:0;background:var(--soft);border-radius:16px;p
 .recbox .rt{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .recbox.live .recbtn{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(224,85,115,.15)}}
+.vid{position:relative;border-radius:16px;overflow:hidden;background:#000}.vid video{width:100%;max-height:320px;display:block}.vid .x{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.9);border-radius:50%;width:30px;height:30px}
 .edate{display:flex;flex-direction:column;line-height:1.2}
 .edate b{font-weight:600}
 .edate input{background:none!important;padding:0!important;font-size:13px!important;color:var(--mute);width:auto}
@@ -758,13 +759,13 @@ const wave=id=>{const h=hsh(id);return `<span class="wave" aria-hidden="true">${
 const apill=(a,edit,k)=>`<div class="apill">${B('aplay',`data-src="${esc(a.id)}" aria-label="${view.playing===a.id?'Pausar':'Reproducir'} audio"`,ic(view.playing===a.id?'pause':'play',16),'pb')}${wave(a.id)}<small>${fmtS(a.s||0)}</small>${edit?B('eaud',`data-n="${k}" aria-label="Quitar audio"`,ic('x',14),'x'):''}</div>`;
 const locc=e=>e.place||e.geo?`<a class="locc" ${e.geo?`href="https://www.google.com/maps?q=${e.geo.lat},${e.geo.lng}" target="_blank" rel="noopener"`:''}>${ic('pin',18)}${esc(e.place||'Mi ubicación')}</a>`:'';
 const jDate=ds=>{const t=parse(ds).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'});return t.charAt(0).toUpperCase()+t.slice(1)};
-function jcard(e){const id=e._id,hasMed=(e.audio||[]).length||e.place||e.geo;
-  return `<article class="jc">${(e.photos||[]).length?B('eopen',`data-i="${esc(id)}" aria-label="Abrir entrada" tabindex="-1"`,mosaic(e.photos),'open'):''}${hasMed?`<div class="jmed">${(e.audio||[]).slice(0,1).map(a=>apill(a)).join('')}${locc(e)}</div>`:''}${B('eopen',`data-i="${esc(id)}" aria-label="Abrir entrada"`,`<div class="jb">${e.prompt?`<div class="pr">${esc(e.prompt)}</div>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:(!e.title&&!(e.photos||[]).length?'<p class="mute">Sin texto</p>':'')}</div>`,'open')}
+function jcard(e){const id=e._id,hasMed=(e.audio||[]).length||(e.videos||[]).length||e.place||e.geo;
+  return `<article class="jc">${(e.photos||[]).length?B('eopen',`data-i="${esc(id)}" aria-label="Abrir entrada" tabindex="-1"`,mosaic(e.photos),'open'):''}${hasMed?`<div class="jmed">${(e.videos||[]).slice(0,1).map(v=>`<div class="vid"><video src="/_blob/${esc(v)}" controls playsinline preload="metadata"></video></div>`).join('')}${(e.audio||[]).slice(0,1).map(a=>apill(a)).join('')}${locc(e)}</div>`:''}${B('eopen',`data-i="${esc(id)}" aria-label="Abrir entrada"`,`<div class="jb">${e.prompt?`<div class="pr">${esc(e.prompt)}</div>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:(!e.title&&!(e.photos||[]).length?'<p class="mute">Sin texto</p>':'')}</div>`,'open')}
   <div class="jft"><span class="sp">${esc(jDate(e.date))}</span>${B('emark',`data-i="${esc(id)}" aria-label="${e.mark?'Quitar marcador':'Marcar'}" aria-pressed="${!!e.mark}"`,ic('bookmark',18),'x mk '+(e.mark?'on':''))}<span class="mwrap">${B('emenu',`data-i="${esc(id)}" aria-label="Más opciones" aria-expanded="${view.jmenu===id}"`,ic('dots',20),'x')}${view.jmenu===id?`<div class="menu" role="menu">${B('eopen',`data-i="${esc(id)}" role="menuitem"`,ic('pen',18)+'Editar')}${B('emark',`data-i="${esc(id)}" role="menuitem"`,ic('bookmark',18)+(e.mark?'Quitar marcador':'Marcar'))}${B('edel',`data-i="${esc(id)}" role="menuitem"`,ic('trash',18)+(view.confirm===id?'¿Seguro? Toca otra vez':'Eliminar'),'dang')}</div>`:''}</span></div></article>`}
-const JF=[['all','Todas las entradas','book'],['mark','Con marcador','bookmark'],['fotos','Fotos','img'],['audio','Audio grabado','mic'],['lugar','Lugares','pin']];
+const JF=[['all','Todas las entradas','book'],['mark','Con marcador','bookmark'],['fotos','Fotos','img'],['audio','Voz y video','mic'],['lugar','Lugares','pin']];
 function vDiario(){
   const q=view.q.trim().toLowerCase(),f=view.jf||'all';
-  const es=Object.values(C.entries).filter(e=>(e.title||e.text||(e.photos||[]).length||(e.audio||[]).length)&&(!q||(e.title||'').toLowerCase().includes(q)||(e.text||'').toLowerCase().includes(q))&&(f==='all'||(f==='mark'&&e.mark)||(f==='fotos'&&(e.photos||[]).length)||(f==='audio'&&(e.audio||[]).length)||(f==='lugar'&&(e.place||e.geo)))).sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
+  const es=Object.values(C.entries).filter(e=>(e.title||e.text||(e.photos||[]).length||(e.audio||[]).length||(e.videos||[]).length)&&(!q||(e.title||'').toLowerCase().includes(q)||(e.text||'').toLowerCase().includes(q))&&(f==='all'||(f==='mark'&&e.mark)||(f==='fotos'&&(e.photos||[]).length)||(f==='audio'&&((e.audio||[]).length||(e.videos||[]).length))||(f==='lugar'&&(e.place||e.geo)))).sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
   const all=Object.values(C.entries).filter(e=>e.title||e.text||(e.photos||[]).length||(e.audio||[]).length),yr=all.filter(e=>e.date.startsWith(TODAY.slice(0,4))).length,words=all.reduce((a,e)=>a+((e.text||'').trim()?(e.text.trim().split(/\s+/).length):0),0);
   let st=0,d=TODAY;const has=x=>all.some(e=>e.date===x);if(!has(d))d=addD(d,-1);while(has(d)){st++;d=addD(d,-1)}
   const grp=e=>{const dd=diffD(TODAY,e.date);return dd===0?'Hoy':dd===1?'Ayer':dd<7&&dd>0?'Esta semana':MES[+e.date.slice(5,7)-1]+' '+e.date.slice(0,4)};
@@ -808,8 +809,9 @@ function vSheet(){
   <div class="sbar"><label class="edate sp"><b>${esc(jDate(e.date))}</b><input type="date" id="e-date" data-c="entries" data-i="${esc(id)}" data-k="date" value="${esc(e.date)}" aria-label="Cambiar fecha"></label>${B('emark',`data-i="${esc(id)}" aria-label="${e.mark?'Quitar marcador':'Marcar'}" aria-pressed="${!!e.mark}"`,ic('bookmark',20),'circ'+(e.mark?' mk on':''))}${B('eclose','','Listo','pill')}</div>
   <div class="sbody">
    ${(e.photos||[]).length?`<div class="phs">${(e.photos||[]).map((p,k)=>`<div class="ph"><img src="/_blob/${esc(p)}" alt="">${B('eph',`data-n="${k}" aria-label="Quitar foto"`,ic('x',14))}</div>`).join('')}</div>`:''}
+   ${(e.videos||[]).map((v,k)=>`<div class="vid"><video src="/_blob/${esc(v)}" controls playsinline preload="metadata"></video>${B('evid',`data-n="${k}" aria-label="Quitar video"`,ic('x',14),'x')}</div>`).join('')}
    ${(e.audio||[]).map((a,k)=>apill(a,true,k)).join('')}
-   ${view.recording||view.recPanel?`<div class="recbox ${view.recording?'live':''}"><span class="rt" id="rect">${view.recording?'0:00':'Graba lo que sientes'}</span>${B('rec','aria-label="'+(view.recording?'Detener grabación':'Empezar a grabar')+'"','<i></i>','recbtn '+(view.recording?'':'idle'))}<span class="small mute">${view.recording?'Toca para detener':'Toca el círculo para grabar'}</span></div>`:''}
+   ${view.recPanel?`<div class="recbox ${view.dicting?'live':''}">${dict?`<span class="rt">${view.dicting?'Te estoy escuchando…':'Dicta tu entrada'}</span>${B('dict','aria-label="'+(view.dicting?'Detener dictado':'Empezar a dictar')+'"','<i></i>','recbtn '+(view.dicting?'':'idle'))}<span class="small mute" id="dlive">${view.dicting?'Habla normal, yo lo escribo':'Toca el círculo y habla'}</span>`:`<span class="rt" style="font-size:17px">Dicta con tu teclado</span><span class="small mute" style="text-align:center">Toca el texto y luego el 🎙 de tu teclado: lo que digas se escribe solo.</span>${B('dkb','',ic('pen',18)+'Ir al texto','pill soft')}`}<label class="pill g" style="cursor:pointer">${ic('camera',18)}Grabar nota en video<input type="file" id="e-vid" accept="video/*" capture="user" hidden></label><span class="small mute">Se guarda en tu entrada y la puedes volver a ver.</span></div>`:''}
    ${view.locPanel||e.place||e.geo?`<div class="row" style="flex-wrap:nowrap">${ic('pin',20)}<input type="text" id="e-place" data-c="entries" data-i="${esc(id)}" data-k="place" value="${esc(e.place||'')}" placeholder="¿Dónde estás? (ej. Casa de mi abuela)" maxlength="60">${B('egeo','aria-label="Usar mi ubicación actual"',ic('nav',18),'circ')}</div>${e.geo?`<a class="small" style="color:var(--pink2)" href="https://www.google.com/maps?q=${e.geo.lat},${e.geo.lng}" target="_blank" rel="noopener">Ver en el mapa</a>`:''}`:''}
    ${e.prompt&&!j.hidePrompt?`<div class="pr" style="color:var(--pink2);font-weight:600">${esc(e.prompt)}</div>`:''}
    <input type="text" class="ttl" id="e-title" data-c="entries" data-i="${esc(id)}" data-k="title" value="${esc(e.title||'')}" placeholder="Título" maxlength="90">
@@ -819,14 +821,17 @@ function vSheet(){
    <div class="moods">${MOODS.map(m=>setB('days',e.date,'mood',m[0],d.mood===m[0],face(m[3],m[2])+m[1],'mood')).join('')}</div>
    ${B('edel',`data-i="${esc(id)}"`,ic('trash',18)+(view.confirm===id?'¿Seguro? Toca otra vez':'Eliminar entrada'),'pill soft')}
   </div>
-  <div class="ebar" role="toolbar" aria-label="Herramientas">${B('esug',`aria-label="Sugerencias" aria-pressed="${!!view.esug}"`,ic('wand',22),view.esug?'on':'')}<label aria-label="Fotos de tu galería">${ic('img',22)}<input type="file" id="e-file" accept="image/*" multiple hidden></label><label aria-label="Tomar foto">${ic('camera',22)}<input type="file" id="e-cam" accept="image/*" capture="environment" hidden></label>${B('erec',`aria-label="Grabar audio" aria-pressed="${!!(view.recPanel||view.recording)}"`,ic('mic',22),view.recPanel||view.recording?'on':'')}${B('eloc',`aria-label="Ubicación" aria-pressed="${!!view.locPanel}"`,ic('nav',22),view.locPanel?'on':'')}</div>
+  <div class="ebar" role="toolbar" aria-label="Herramientas">${B('esug',`aria-label="Sugerencias" aria-pressed="${!!view.esug}"`,ic('wand',22),view.esug?'on':'')}<label aria-label="Fotos de tu galería">${ic('img',22)}<input type="file" id="e-file" accept="image/*,video/*" multiple hidden></label><label aria-label="Tomar foto">${ic('camera',22)}<input type="file" id="e-cam" accept="image/*" capture="environment" hidden></label>${B('erec',`aria-label="Dictar o grabar" aria-pressed="${!!view.recPanel}"`,ic('mic',22),view.recPanel?'on':'')}${B('eloc',`aria-label="Ubicación" aria-pressed="${!!view.locPanel}"`,ic('nav',22),view.locPanel?'on':'')}</div>
   </div></div>`;
 }
-let rec=null,recChunks=[],recT0=0,recTimer=null,player=null;
-async function startRec(){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);recChunks=[];rec.ondataavailable=ev=>{if(ev.data.size)recChunks.push(ev.data)};
-  rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(recTimer);const blob=new Blob(recChunks,{type:rec.mimeType||'audio/webm'}),sec=Math.round((Date.now()-recT0)/1000);view.recording=false;view.recPanel=false;render();
-    const en=C.entries[view.entry];if(!en)return;if(!assets){toast('Aquí no se pueden guardar audios');return}toast('Guardando audio…');try{const r=await assets.upload(blob);en.audio=[...(en.audio||[]),{id:r.id,s:sec}];save('entries',en._id);render();toast('Audio guardado')}catch(err){toast('No se pudo guardar el audio')}};
-  rec.start();recT0=Date.now();view.recording=true;render();recTimer=setInterval(()=>{const el=$('rect');if(el)el.textContent=fmtS((Date.now()-recT0)/1000)},300)}catch(err){view.recPanel=false;render();toast('No pude usar el micrófono aquí. Revisa los permisos.')}}
+let dict=null,player=null;
+function dictStart(){const en=C.entries[view.entry];if(!dict||!en)return;
+  if(!dict._w){dict._w=1;
+    dict.onPartial(({text})=>{const el=$('dlive');if(el)el.textContent=text||'…'});
+    dict.onFinal(({text})=>{const e2=C.entries[view.entry];if(!e2||!text)return;e2.text=((e2.text||'').replace(/\s+$/,'')+((e2.text||'').trim()?' ':'')+text.trim());save('entries',e2._id);const ta=$('e-text');if(ta)ta.value=e2.text;const el=$('dlive');if(el)el.textContent='Habla normal, yo lo escribo'});
+    dict.onState(({state})=>{const on=state==='listening';if(on!==!!view.dicting){view.dicting=on;render()}})}
+  dict.start().then(()=>{view.dicting=true;render()},err=>{view.dicting=false;render();const r=String(err&&(err.code||err.message||err));toast(/not_granted/.test(r)?'No diste permiso al micrófono. Usa el 🎙 de tu teclado.':'No pude dictar aquí. Usa el 🎙 de tu teclado.')})}
+
 
 /* ---------- CALENDARIO ---------- */
 function dayTile(ds){const d=C.days[ds]||{},mo=MO[d.mood],es=entriesOn(ds),pn=pooN(d);
@@ -1111,7 +1116,7 @@ app.addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[0].c
 function val(v){return v==='true'?true:v==='false'?false:/^-?\d+(\.\d+)?$/.test(v)?+v:v}
 let bt=null;
 function newEntry(date,prompt,ph){const id=uid();C.entries[id]={_id:id,date:date||TODAY,title:'',text:'',photos:ph?[ph]:[],audio:[],prompt:prompt||null,at:Date.now()};view.entry=id;view.confirm=null;view.jnew=false;view.esug=false;view.recPanel=false;view.locPanel=false;render()}
-function closeEntry(){if(view.recording&&rec){rec.stop()}const e=C.entries[view.entry];if(e&&!e.title&&!(e.text||'').trim()&&!(e.photos||[]).length&&!(e.audio||[]).length&&!view.recording)del('entries',e._id);view.entry=null;view.esug=false;view.recPanel=false;view.locPanel=false;render()}
+function closeEntry(){if(view.dicting&&dict){dict.stop().catch(()=>{});view.dicting=false}const e=C.entries[view.entry];if(e&&!e.title&&!(e.text||'').trim()&&!(e.photos||[]).length&&!(e.audio||[]).length&&!(e.videos||[]).length&&!view.dicting)del('entries',e._id);view.entry=null;view.esug=false;view.recPanel=false;view.locPanel=false;render()}
 app.addEventListener('click',e=>{
   if(e.target.dataset&&e.target.dataset.act==='eclose-bg'){closeEntry();return}
   if(e.target.dataset&&e.target.dataset.act==='jnew-bg'){view.jnew=false;render();return}
@@ -1184,8 +1189,10 @@ app.addEventListener('click',e=>{
   else if(a==='emark'){const en=C.entries[ds.i];en.mark=!en.mark;save('entries',ds.i);view.jmenu=null;render();toast(en.mark?'Marcada':'Marcador quitado')}
   else if(a==='esug'){view.esug=!view.esug;render()}
   else if(a==='euse'){const en=C.entries[view.entry];en.prompt=ds.p;save('entries',en._id);view.esug=false;render();$('e-text')?.focus()}
-  else if(a==='erec'){if(view.recording)return;view.recPanel=!view.recPanel;render()}
-  else if(a==='rec'){if(view.recording&&rec)rec.stop();else startRec()}
+  else if(a==='erec'){if(view.dicting)return;view.recPanel=!view.recPanel;render()}
+  else if(a==='dict'){if(view.dicting){dict.stop().catch(()=>{});view.dicting=false;render()}else dictStart()}
+  else if(a==='dkb'){const ta=$('e-text');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}
+  else if(a==='evid'){const en=C.entries[view.entry];en.videos.splice(+ds.n,1);save('entries',en._id);render()}
   else if(a==='eloc'){view.locPanel=!view.locPanel;render();if(view.locPanel)$('e-place')?.focus()}
   else if(a==='egeo'){const en=C.entries[view.entry];if(!navigator.geolocation){toast('No pude obtener tu ubicación');return}navigator.geolocation.getCurrentPosition(pos=>{en.geo={lat:+pos.coords.latitude.toFixed(5),lng:+pos.coords.longitude.toFixed(5)};save('entries',en._id);render();toast('Ubicación agregada')},()=>toast('No pude obtener tu ubicación aquí'))}
   else if(a==='eaud'){const en=C.entries[view.entry];en.audio.splice(+ds.n,1);save('entries',en._id);render()}
@@ -1206,8 +1213,12 @@ app.addEventListener('change',async e=>{const el=e.target,ds=el.dataset;
   if(el.id==='nv-f'){$('nv-fl').textContent=el.files[0]?'Foto lista':'Foto';return}
   if(el.id==='sb-file'){const pg=C.scrap[view.pg];if(!pg)return;if(!assets){toast('Aquí no se pueden subir fotos');return}const fs=[...el.files];toast('Subiendo '+fs.length+(fs.length>1?' fotos…':' foto…'));
     for(const f of fs){try{const r=await assets.upload(await shrink(f));pg.items=[...(pg.items||[]),{type:'img',id:r.id}];save('scrap',pg._id)}catch(err){toast('No se pudo subir una foto')}}render();return}
+  if(el.id==='e-vid'||((el.id==='e-file'||el.id==='e-cam')&&[...el.files].some(f=>f.type.startsWith('video/')))){const en=C.entries[view.entry];if(!en)return;if(!assets){toast('Aquí no se pueden subir videos');return}
+    for(const f of [...el.files]){if(!f.type.startsWith('video/'))continue;if(f.size>32*1024*1024){toast('Ese video pesa mucho (máx. 32 MB). Prueba uno más corto.');continue}
+      toast('Subiendo video…');try{const r=await assets.upload(f);en.videos=[...(en.videos||[]),r.id];save('entries',en._id)}catch(err){toast(err&&err.message?err.message:'No se pudo subir el video')}}
+    view.recPanel=false;if(el.id==='e-vid'){render();return}}
   if(el.id==='e-file'||el.id==='e-cam'){const en=C.entries[view.entry];if(!en)return;if(!assets){toast('Aquí no se pueden subir fotos');return}
-    const fs=[...el.files];toast('Subiendo '+fs.length+(fs.length>1?' fotos…':' foto…'));
+    const fs=[...el.files].filter(f=>!f.type.startsWith('video/'));if(!fs.length){render();return}toast('Subiendo '+fs.length+(fs.length>1?' fotos…':' foto…'));
     for(const f of fs){try{const r=await assets.upload(await shrink(f));en.photos=[...(en.photos||[]),r.id];save('entries',en._id)}catch(err){toast('No se pudo subir una foto')}}render();return}
   if(ds.k&&el.type==='date'){setv(ds.c,ds.i,ds.k,el.value||null);if(ds.c==='entries')render()}
   if(ds.k==='waterGoal')pending=true});
@@ -1240,6 +1251,7 @@ route();
 (async()=>{
   db=await claude.use('db').catch(()=>null);
   claude.use('assets').then(a=>assets=a,()=>{});
+  claude.use('dictation').then(d=>{dict=d;if(view.entry)render()},()=>{});
   if(!db){app.innerHTML='<div class="card"><h2>No pude abrir tus datos aquí</h2><p class="sub">Abre esta página en claude.ai con tu cuenta para ver y guardar tu agenda.</p></div>';return}
   const seen=new Set(),timer=setTimeout(()=>{if(!loaded)app.innerHTML='<div class="card mute">Tus datos tardan en llegar…</div>'},10000);
   const done=c=>{seen.add(c);if(!loaded&&seen.size===COLS.length){loaded=true;clearTimeout(timer);render(true)}else if(loaded)soft()};
