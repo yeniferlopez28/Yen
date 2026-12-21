@@ -316,6 +316,8 @@ details summary::-webkit-details-marker{display:none}
 @keyframes vbm{to{transform:translateX(-50%)}}
 .vbaff{margin:12px 16px 0;font-size:15px;font-weight:600;line-height:1.4}
 @media(prefers-reduced-motion:reduce){.vbmt,.vbp>img,.vbt,.vbh .tw{animation:none}.vbm{overflow-x:auto}}
+.slt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px}.slt label{display:grid;gap:4px;font-weight:600;font-size:14px}.slt input{width:100%}
+.slw{display:grid;gap:6px}.slw div{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:13px}.slw div.on{font-weight:700}.slw i{height:12px;border-radius:99px;background:var(--soft2);overflow:hidden;display:block}.slw b{display:block;height:100%;border-radius:99px}.slw em{font-style:normal;text-align:right;line-height:1.15}.slw small{display:block;color:var(--mute);font-size:11px}
 /* nav */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;background:rgba(45,36,52,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:6px;z-index:5;box-shadow:0 10px 28px rgba(45,36,52,.3);max-width:calc(100vw - 16px)}
 nav a{height:50px;min-width:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;color:#cbbfd1;font-weight:700;font-size:14px;padding:0 11px;text-decoration:none}
@@ -664,6 +666,9 @@ function weekStrip(ds,act='pick'){
   const s=monday(ds);return `<div class="mh">${B('wmove','data-d="-7" aria-label="Semana anterior"',ic('left'),'circ')}<b>${MES[parse(ds).getMonth()]} ${parse(ds).getFullYear()}</b>${ds!==TODAY?B('pick',`data-d="${TODAY}"`,'Hoy','chip'):''}${B('wmove','data-d="7" aria-label="Semana siguiente"',ic('right'),'circ')}</div>
   <div class="wk">${[0,1,2,3,4,5,6].map(k=>{const x=addD(s,k),d=C.days[x],mo=d&&MO[d.mood];return `<button class="${x===ds?'on':''} ${x===TODAY?'td':''}" data-act="${act}" data-d="${x}" aria-label="${esc(longDate(x))}">${DL[k]}<b>${+x.slice(8)}</b><i style="background:${mo?mo[2]:'transparent'}"></i></button>`}).join('')}</div>`;
 }
+const SLT=['Me dormí tarde','Celular en la cama','Cené pesado','Café o refresco tarde','Me desperté en la noche','Estrés o preocupación','Ruido o calor','Tomé siesta'];
+function sleepWeek(ds){const s=addD(ds,-6);return `<div class="slw">${[0,1,2,3,4,5,6].map(k=>{const x=addD(s,k),d=C.days[x]||{},h=d.sleep!=null&&d.sleep!==''?+d.sleep:null,q={mal:'#f6a796',reg:'#f7dd84',bien:'#9fdcc0'}[d.sleepQ]||'#b3a3f3';
+  return `<div class="${x===ds?'on':''}"><span>${DL[(parse(x).getDay()+6)%7]} ${+x.slice(8)}</span><i><b style="width:${h==null?0:Math.min(h/9,1)*100}%;background:${q}"></b></i><em>${h==null?'—':f1(h)+' h'}${d.bed&&d.wake?`<small>${esc(d.bed)} → ${esc(d.wake)}</small>`:''}</em></div>`}).join('')}</div><span class="small mute">Meta: 7 a 9 horas · verde a gusto, amarillo regular, rojo mal</span>`}
 function hoyParts(ds){
   const d=C.days[ds]||{},p=prof(),w=planWeek(),n=checkin(ds);
   const water=d.water||0,goal=waterGoal(),pn=pooN(d),mv=+d.move||0,es=entriesOn(ds),mc=MEALS.filter(([k])=>{const m=meal(d,k);return m.k||m.t}).length;
@@ -680,7 +685,13 @@ function hoyParts(ds){
    agua:`<div class="stp">${incB('days',ds,'water',-1,0,30,ic('minus',20),'','Un vaso menos')}<span class="big num">${water}<small> de ${goal} vasos</small></span>${incB('days',ds,'water',1,0,30,ic('plus',20),'pl','Un vaso más')}</div>
     <div class="glasses">${Array.from({length:Math.max(goal,water)},(_,k)=>glass(k<water)).join('')}</div>`,
    sueno:`<div class="stp">${incB('days',ds,'sleep',-.5,0,16,ic('minus',20),'','Media hora menos')}<span class="big num">${d.sleep!=null&&d.sleep!==''?f1(+d.sleep):'—'}<small> horas</small></span>${incB('days',ds,'sleep',.5,0,16,ic('plus',20),'pl','Media hora más')}</div>
-    <h3 style="margin:6px 0 0">¿Cómo dormiste?</h3><div class="chips">${[['mal','Mal'],['reg','Regular'],['bien','Bien']].map(([k,l])=>setB('days',ds,'sleepQ',k,d.sleepQ===k,l,'chip')).join('')}</div>`,
+    <div class="slt"><label>Me dormí<input type="time" data-c="days" data-i="${ds}" data-k="bed" value="${esc(d.bed||'')}"></label><label>Me desperté<input type="time" data-c="days" data-i="${ds}" data-k="wake" value="${esc(d.wake||'')}"></label></div>
+    <span class="small mute">Con las dos horas calculo tus horas solita. La hora de dormir es la de la noche anterior.</span>
+    <h3 style="margin:6px 0 0">¿Cómo dormiste?</h3><div class="chips">${[['mal','Mal'],['reg','Regular'],['bien','Bien, a gusto']].map(([k,l])=>setB('days',ds,'sleepQ',k,d.sleepQ===k,l,'chip')).join('')}</div>
+    <h3 style="margin:6px 0 0">¿Cómo me levanté?</h3><div class="chips">${[['sueno','Con mucho sueño'],['cansada','Cansada'],['bien','Bien'],['energia','Con energía']].map(([k,l])=>setB('days',ds,'wakeF',k,d.wakeF===k,l,'chip')).join('')}</div>
+    <h3 style="margin:6px 0 0">¿Qué influyó?</h3><div class="chips">${SLT.map(t=>togB('days',ds,'sleepT',t,(d.sleepT||[]).includes(t),t)).join('')}</div>
+    ${inp('days',ds,'sleepN',d.sleepN,'placeholder="Notas: soñé, me desperté, cómo me sentí…" aria-label="Notas del sueño" maxlength="200"')}
+    <h3 style="margin:10px 0 4px">Mi semana de sueño</h3>${sleepWeek(ds)}`,
    bano:`<div class="stp">${incB('days',ds,'poo',-1,0,9,ic('minus',20),'','Una vez menos')}<span class="big num">${pn==null?'—':pn}<small> ${pn===1?'vez':'veces'}</small></span>${incB('days',ds,'poo',1,0,9,ic('plus',20),'pl','Una vez más')}</div>
     <h3 style="margin:6px 0 0">¿Cómo fue?</h3><div class="chips">${[['dura','Difícil'],['normal','Normal'],['suelta','Suelta']].map(([k,l])=>setB('days',ds,'pooT',k,d.pooT===k,l,'chip')).join('')}</div>`,
    comida:`<p class="sub" style="margin:0">Qué comiste, no cuánto. Sin culpa.</p>${MEALS.map(([k,l])=>{const m=meal(d,k);return `<div class="meal"><div class="row"><b class="sp">${l}</b><div class="chips">${MK.map(([v,nm])=>setB('days',ds,'meals.'+k+'.k',v,m.k===v,nm,'chip')).join('')}</div></div>${m.k==='nada'?'':inp('days',ds,'meals.'+k+'.t',m.t,`placeholder="¿Qué comiste?" aria-label="${l}"`)}</div>`}).join('')}
@@ -1374,6 +1385,7 @@ app.addEventListener('change',async e=>{const el=e.target,ds=el.dataset;
     const fs=[...el.files].filter(f=>!f.type.startsWith('video/'));if(!fs.length){render();return}toast('Subiendo '+fs.length+(fs.length>1?' fotos…':' foto…'));
     for(const f of fs){try{const r=await assets.upload(await shrink(f));en.photos=[...(en.photos||[]),r.id];save('entries',en._id)}catch(err){toast('No se pudo subir una foto')}}render();return}
   if(ds.k&&el.type==='date'){setv(ds.c,ds.i,ds.k,el.value||null);if(ds.c==='entries')render()}
+  if(ds.c==='days'&&(ds.k==='bed'||ds.k==='wake')){const d=C.days[ds.i]||{};if(d.bed&&d.wake){const m=t=>{const[h,mm]=t.split(':').map(Number);return h*60+mm};const hrs=Math.round(((m(d.wake)-m(d.bed)+1440)%1440)/60*4)/4;setv('days',ds.i,'sleep',hrs);render()}}
   if(ds.k==='waterGoal')pending=true});
 app.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,k=f.dataset.form;
