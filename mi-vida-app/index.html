@@ -6,13 +6,13 @@
 <title>Mi vida 2027</title>
 <meta name="claude:search" content="App de agenda personal en rosa claro con letra Poppins, pantalla de inicio con todas las secciones y un buscador: registra ánimo, agua, sueño, baño, comida y movimiento con botones que solo se tocan, y escribe un diario con fotos en tarjetas como Apple Journal. Tiene calendario mensual y semanal, patrones de ánimo, listas de pendientes en mosaicos de colores como Recordatorios, áreas de vida que se deslizan, metas, vision board, rituales de año nuevo y una pestaña de finanzas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fdeef4;--card:#ffffff;--soft:#fbeef4;--soft2:#f6f1fb;--ink:#2d2434;--mute:#8d7f93;--line:#f1e0e8;
 --pink:#f6a6c1;--pink2:#ec6d9f;--lav:#cfc2fb;--peach:#ffc9ab;--blue:#a9cdf2;--dark:#2d2434;
 --grad:linear-gradient(135deg,#ff86b0 0%,#f7a3c4 50%,#c8b5ff 100%);--sh:0 10px 30px rgba(222,110,160,.10),0 1px 2px rgba(45,36,52,.05)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:16px;font-family:Poppins,system-ui,sans-serif}
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 40% at 10% 0%,#ffc4da 0,transparent 70%),radial-gradient(60% 40% at 100% 30%,#ffdccc 0,transparent 70%),radial-gradient(90% 50% at 50% 105%,#e0d6ff 0,transparent 70%),#fdeef4}
 body.lock{overflow:hidden}
@@ -364,20 +364,20 @@ input[type=time]{width:100%;border:0;background:var(--soft);border-radius:16px;p
 .sbk::-webkit-scrollbar{display:none}
 .spg{flex:0 0 82%;max-width:420px;scroll-snap-align:center;aspect-ratio:3/4;background:#fffdf8;border-radius:4px 14px 14px 4px;box-shadow:2px 2px 0 #f3ece4,4px 4px 0 #e8ded2,0 14px 30px rgba(60,40,40,.16);padding:16px 14px;position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:8px;transform-style:preserve-3d;will-change:transform}
 .spg::after{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(60,40,40,.10),transparent);pointer-events:none}
-.sbt{font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1;color:#3a2f3f}
-.sbt small{display:block;font-size:19px;font-weight:500;color:var(--mute);margin-top:2px}
+.sbt{font-weight:700;font-size:22px;line-height:1;color:#3a2f3f}
+.sbt small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:2px}
 .col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:64px;grid-auto-flow:dense;gap:4px;flex:1;align-content:start}
 .col>*{position:relative;transform:rotate(var(--r,0deg));box-shadow:0 3px 8px rgba(60,40,40,.16);background:#fff;border:3px solid #fff;overflow:hidden}
 .col img{width:100%;height:100%;object-fit:cover;display:block}
 .col .w2{grid-column:span 2}.col .h2{grid-row:span 2}
-.col .nt{font-family:Caveat,cursive;font-size:20px;line-height:1.1;padding:6px 8px;background:#fbf6e9;display:flex;align-items:center;color:#3a2f3f;border:0}
+.col .nt{font-size:13px;font-weight:500;line-height:1.3;padding:6px 8px;background:#fbf6e9;display:flex;align-items:center;color:#3a2f3f;border:0}
 .col .nt.pk{background:#fbe8ee}.col .nt.bl{background:#e8f0f8}
 .col .st{background:none;border:0;box-shadow:none;display:grid;place-items:center}
 .col .xx{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2;color:var(--ink)}
 .colbig{grid-auto-rows:92px;gap:6px}
 @media(min-width:620px){.colbig{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:110px}}
 .spage{background:#fffdf8;border-radius:6px;box-shadow:var(--sh);padding:18px 14px;border:1px solid var(--line)}
-.sbtin{font-family:Caveat,cursive!important;font-weight:700;font-size:34px!important;background:none!important;padding:0!important;color:#3a2f3f}
+.sbtin{font-weight:700;font-size:26px!important;background:none!important;padding:0!important;color:#3a2f3f}
 .spg.new{display:grid;place-items:center;text-align:center;border:2px dashed #e6d6dd;background:#fffdf8;box-shadow:none;color:var(--mute);font-weight:500}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -668,7 +668,7 @@ function vScrap(){
   const pg=view.pg&&C.scrap[view.pg];
   if(pg){const id=pg._id;return `<div class="stack"><div class="phead">${B('sbback','aria-label="Volver al scrapbook"',ic('left'),'circ')}<h1 style="font-size:22px">Página ${pgs.indexOf(pg)+1} de ${pgs.length}</h1>${B('sbrm',`data-i="${esc(id)}"`,view.confirm===id?'¿Borrar página?':ic('dots',20),view.confirm===id?'chip on':'circ')}</div>
     <section class="spage"><input type="text" class="sbtin" id="sb-t" data-c="scrap" data-i="${esc(id)}" data-k="title" value="${esc(pg.title||'')}" placeholder="Título de la página" maxlength="50" aria-label="Título">
-     <input type="text" id="sb-s" data-c="scrap" data-i="${esc(id)}" data-k="sub" value="${esc(pg.sub||'')}" placeholder="Fecha o lugar (ej. Diciembre 2026 · Posada)" maxlength="60" aria-label="Subtítulo" style="background:none;padding:0 0 10px;font-family:Caveat,cursive;font-size:22px;color:var(--mute)">
+     <input type="text" id="sb-s" data-c="scrap" data-i="${esc(id)}" data-k="sub" value="${esc(pg.sub||'')}" placeholder="Fecha o lugar (ej. Diciembre 2026 · Posada)" maxlength="60" aria-label="Subtítulo" style="background:none;padding:0 0 10px;font-size:15px;color:var(--mute)">
      <div class="col colbig">${collage(pg,true)||''}</div>${(pg.items||[]).length?'':'<p class="sub" style="text-align:center;margin:20px 0">Agrega fotos, notas y stickers. También puedes mandármelos por el chat y yo los pego aquí.</p>'}</section>
     <section class="card"><h2>Agregar a esta página</h2><div class="row" style="margin-top:8px"><label class="pill g" style="cursor:pointer">${ic('img',18)}Fotos<input type="file" id="sb-file" accept="image/*" multiple hidden></label>
      ${STK.map((f,k)=>B('sbstk',`data-k="${k}" aria-label="Sticker ${k+1}"`,f(),'circ')).join('')}</div>
