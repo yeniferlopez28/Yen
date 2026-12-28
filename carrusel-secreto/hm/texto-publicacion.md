@@ -1,6 +1,6 @@
 # Carrusel Historias de Marketing: ¿el marketing es mentir?
 
-9 láminas de 1080 × 1350 (`export-v4/hm-secreto-01.png` a `export-v4/hm-secreto-09.png`).
+9 láminas de 1080 × 1350 (`export-v5/hm-secreto-01.png` a `export-v5/hm-secreto-09.png`).
 
 ## Texto para la publicación
 
