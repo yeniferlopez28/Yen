@@ -1,17 +1,19 @@
-# Carrusel Historias de Marketing: Lupita y Secreto Millonario
+# Carrusel Historias de Marketing: ¿el marketing es mentir?
 
-8 láminas de 1080 × 1350 (`export-v2/hm-secreto-01.png` a `export-v2/hm-secreto-08.png`).
+9 láminas de 1080 × 1350 (`export-v3/hm-secreto-01.png` a `export-v3/hm-secreto-09.png`).
 
 ## Texto para la publicación
 
-(Con spoilers) ¿Y esto por qué funciona? 👀
+¿El marketing es mentir? 👀 (Ojo: hay spoilers de Secreto Millonario)
 
-Lupita Villalobos ganó 2 millones de pesos en Secreto Millonario. Más allá de si te cayó bien o mal, su juego sirve para explicar varios conceptos de marketing: propuesta de valor, ventaja del segundo, framing (o encuadre), consistencia y manejo de crisis.
+Lupita Villalobos ganó 2 millones de pesos y lo dijo sin rodeos: «Mentí y traicioné en un reality de mentiras».
 
-Eso sí: mentir funciona en un reality, no en un negocio. Si tienes una pyme, lo que hace que te vuelvan a comprar es la confianza.
+En el juego, funcionó. En un negocio, no: ahí necesitas que la gente te crea y regrese.
 
-Si tienes un negocio, empieza por la primera: ¿qué tiene tu caja que no tengan las demás?
+Pero de cómo jugó sí podemos aprender. En el carrusel te contamos qué tiene que ver con tu propuesta de valor, tu historia y hasta con las malas reseñas.
 
-¿Tú qué jugada habrías hecho? Te leemos 👇
+Si tienes un negocio, guárdalo para cuando lo necesites 📌
+
+Y ahora sí, cuéntanos: ¿jugada maestra o traición? 👇
 
 #MarketingDigital #SecretoMillonario #Pymes #Guadalajara #HistoriasDeMarketing
