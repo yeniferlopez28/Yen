@@ -1,26 +1,33 @@
 src=open('gen.py').read();exec(src[:src.index("L=[]")]);exec(src[src.index("css='''"):src.index("\nopen(")])
-T=lambda a,b,s,c='#dc9fd2',s1=100:C%(100,f'<p class="t" style="font-size:{s1}px">{a}</p>')+C%(226,f'<span class="caja" style="font-size:{s}px;transform:rotate(-2deg);color:{c}">{b}</span>')
-X=lambda t,y,e='':C%(y,f'<p class="x" style="font-size:40px;{e}">{t}</p>')
-# lección: nombre + una frase
-Q=lambda n,t,y=1010,bg='#4b1527',fg='#fff',c='':C%(y,f'<span class="lec" style="font-size:38px;padding:9px 28px 13px;background:{bg};color:{fg}">{n}</span>')+C%(y+90,f'<p class="def" style="font-size:47px;font-weight:700;line-height:1.16;color:{c or "inherit"}">{t}</p>')
+T=lambda a,b,s,c='#dc9fd2',s1=100:C%(66,f'<p class="t" style="font-size:{s1}px">{a}</p>')+C%(182,f'<span class="caja" style="font-size:{s}px;transform:rotate(-2deg);color:{c}">{b}</span>')
+X=lambda t,y,e='':C%(y,f'<p class="x" style="font-size:42px;line-height:1.24;{e}">{t}</p>')
+NO='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d9707f"/><path d="M13 13L27 27M27 13L13 27" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>'
+SI='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#6fa27c"/><path d="M11 21L17.5 27.5L29 14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def Q(n,t,no,si,bg='#fff',tx='#2c2a2e',pb='#4b1527',pf='#fff',cn='#eeedf0',cnt='#77737c',cs='#f8e4ed',cst='#4b1527',y=776):
+    return f'<div class="pan" style="top:{y}px;height:{1350-y}px;background:{bg};color:{tx}"><span class="lec" style="font-size:34px;background:{pb};color:{pf}">{n}</span><p class="def">{t}</p><small>ejemplo: vendes pasteles</small><div class="ej" style="background:{cn};color:{cnt}">{NO}<span>{no}</span></div><div class="ej" style="background:{cs};color:{cst};font-weight:800">{SI}<span>{si}</span></div></div>'
 F=lambda s,x,y,w,h,r,e='':f'<div class="foto" style="left:{x}px;top:{y}px;width:{w}px;transform:rotate({r}deg)"><img src="../hm/img/{s}.jpg" style="height:{h}px;object-fit:cover;{e}"></div>'
-g=''.join(f'<img src="el/caja.png" style="left:{170+(i%4)*190}px;top:{426+(i//4)*126}px;width:168px;filter:{"saturate(.8)" if i==6 else "grayscale(1) opacity(.42)"};transform:{"scale(1.25) rotate(-5deg)" if i==6 else "none"};z-index:{3 if i==6 else 1}">' for i in range(12))
-f=lambda n,t,s,y,o:f'<div class="fila" style="top:{y}px;height:150px;opacity:{o}"><i>{n}</i><div><span style="font-size:84px;line-height:1">{t}</span><small>{s}</small></div></div>'
-vo=''.join(f'<div class="voto" style="left:{x}px;top:{y}px;transform:rotate({r}deg);background:#fff;box-shadow:0 6px 16px rgba(75,21,39,.12)">Susana</div>' for x,y,r in ((112,430,-6),(404,410,3),(700,436,-3),(150,606,4),(442,598,-3),(716,622,6)))
-L=[('azul',T('12 cajas iguales','una con 2 millones',100)+g+X('once estaban vacías',850)+Q('propuesta de valor','si no dices qué hay en la tuya,<br>te eligen por precio')),
-('vino',d('it',100,106,'no fue la primera')+d('se',96,172,'en tener el dinero','font-size:104px')+f(1,'Paolita','la primera millonaria',356,.5)+f(2,'Gusgri','lo eliminaron con el dinero',516,.5)+f(3,'Lupita','la que ganó',676,1)+dest(842,694,116,'#f3e3a0',8)
- +d('lec',100,1010,'ventaja del segundo','font-size:38px;padding:9px 28px 13px;background:#f3e3a0;color:#3d1421')+d('def',100,1100,'no necesitas ser la primera,<br>sino la que mejor aprendió','font-size:47px;font-weight:700;line-height:1.16')),
-('rosa',T('ella eligió','de qué se hablaba',112,'#4b1527')+F('netflix',146,400,320,392,-3)+F('miguel-lentes',500,410,440,366,3,'object-position:46% 50%')+'<div class="cr" style="left:540px;width:400px;top:836px">post: @netflixlat</div>'+X('desde los primeros episodios insistió en Miguel',890)
- +Q('encuadre','si tú no cuentas tu historia,<br>alguien más la cuenta por ti')),
-('manteca',T('Susana era su aliada','salió con 6 votos',112,'#dc9fd2',92)+vo+X('Lupita la señaló cuando ya escondía el dinero',850)+Q('confianza de marca','engañar te da una venta,<br>pero te quita a la clienta')),
-('azul',T('en la final,','no movió su caja',124)+im('el/caja.png',290,430,500,'filter:saturate(.8);transform:rotate(-3deg)')+dest(770,410,108,'#e6b3dc',10)
- +X('Miguel le pasó la del Vikingo.<br>Al abrirlas, el dinero estaba con ella',824)+Q('consistencia','no cambies de estrategia cada vez<br>que tu competencia se mueve')),
-('cafe','<img src="../hm/img/sonrisa.jpg" style="left:0;top:0;width:1080px;height:1350px;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(.95)"><div class="vel"></div>'
- +d('it',84,700,'lo dijo así:','color:#fff')+d('sans',78,760,'mentí y traicioné','font-size:122px;color:#f0dc8c')+'<div class="cinta" style="left:84px;top:912px">en un reality de mentiras</div>'
- +d('lec',84,1030,'manejo de crisis','font-size:38px;padding:9px 28px 13px;background:#f0dc8c;color:#2a1a17')+d('def',84,1114,'primero acepta lo que pasó y luego<br>da contexto. Al revés suena a pretexto','color:#fff;font-size:44px;font-weight:700;line-height:1.16')),
+
+g=''.join(f'<img src="el/caja.png" style="left:{128+(i%6)*140}px;top:{386+(i//6)*98}px;width:124px;filter:{"saturate(.8)" if i==9 else "grayscale(1) opacity(.42)"};transform:{"scale(1.3) rotate(-5deg)" if i==9 else "none"};z-index:{3 if i==9 else 1}">' for i in range(12))
+f=lambda n,t,y,o:f'<div class="fila" style="top:{y}px;height:112px;opacity:{o}"><i style="font-size:60px">{n}</i><span style="font-size:74px">{t}</span></div>'
+vo=''.join(f'<div class="voto" style="left:{x}px;top:{y}px;width:236px;height:112px;font-size:52px;line-height:108px;transform:rotate({r}deg);background:#fff;box-shadow:0 6px 16px rgba(75,21,39,.12)">Susana</div>' for x,y,r in ((136,392,-5),(422,380,3),(706,396,-3),(156,524,4),(436,520,-3),(712,528,5)))
+L=[('azul',T('12 cajas iguales','una con 2 millones',100,s1=92)+g+X('cada famoso recibió una caja cerrada<br>y nadie sabía cuál tenía el dinero',628)
+ +Q('diferenciador','di qué tienes tú que los demás no','«pasteles ricos»','«pasteles sin gluten para hoy»')),
+('vino',d('it',84,72,'no fue la primera')+d('se',80,134,'en tener el dinero','font-size:104px')+f(1,'Paolita',282,.5)+f(2,'Gusgri',398,.5)+f(3,'Lupita',514,1)+dest(842,514,104,'#f3e3a0',8)
+ +d('x',84,652,'otros dos lo tuvieron antes que ella','font-size:42px')
+ +Q('analiza a tu competencia','mira en qué fallan los demás<br>y hazlo mejor','la otra pastelería entrega tarde','«tu pastel llega a la hora»','#5a2a3a','#fff','#f3e3a0','#3d1421','#7a4a59','#ead5dc','#f3e3a0','#3d1421',728)),
+('rosa',T('decía que el dinero','lo tenía Miguel',112,'#4b1527',88)+F('netflix',216,376,236,290,-3)+F('miguel-lentes',478,384,390,270,3,'object-position:46% 30%')+'<div class="cr" style="left:468px;width:400px;top:700px">post: @netflixlat</div>'
+ +Q('encuadre','tú decides en qué se fija la gente','«sí, es un poco caro»','«está hecho a mano, uno por uno»')),
+('manteca',T('Susana era su aliada','y la traicionó',116,'#dc9fd2',88)+vo+X('Lupita la señaló para que no la descubrieran.<br>Susana salió con 6 votos',660,'font-size:40px')
+ +Q('confianza','si engañas a tu clienta, no regresa','subir fotos de internet','subir fotos de tus pasteles',cs='#f6ebb9')),
+('azul',T('en la final,','no movió su caja',118,s1=92)+im('el/caja.png',350,384,372,'filter:saturate(.8);transform:rotate(-3deg)')+dest(716,372,90,'#e6b3dc',10)
+ +X('podía cambiarla. Se quedó con la suya<br>y ahí estaban los 2 millones',650)
+ +Q('consistencia','no cambies solo porque otros cambian','«bajaron precios, yo también»','«este es mi precio y esto incluye»')),
+('cafe','<img src="../hm/img/sonrisa.jpg" style="left:0;top:-60px;width:1080px;height:1350px;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(.95)"><div class="vel" style="background:linear-gradient(180deg,rgba(42,26,23,0) 22%,rgba(42,26,23,.9) 50%,#2a1a17 62%)"></div>'
+ +d('it',84,444,'la criticaron y contestó:','color:#fff;font-size:58px')+d('sans',78,504,'mentí y traicioné','font-size:122px;color:#f0dc8c')+'<div class="cinta" style="left:84px;top:650px">en un reality de mentiras</div>'
+ +Q('manejo de crisis','si te equivocas, acéptalo','«así lo pediste»','«me equivoqué, te lo repongo hoy»','transparent','#fff','#f0dc8c','#2a1a17','#4a3532','#d8c8c4','#f0dc8c','#2a1a17')),
 ('partida','<div class="mit"></div>'+C%(104,'<span class="it" style="position:static;color:#4b1527">en un reality, mentir</span>')+C%(166,'<span class="se" style="position:static;font-size:236px;color:#4b1527">gana</span>')
- +C%(560,'<span class="it" style="position:static">en tu negocio, mentir</span>')+C%(622,'<span class="se" style="position:static;font-size:236px">cuesta</span>')+C%(1010,'<p class="def" style="font-size:52px;font-weight:700;line-height:1.16">porque nadie vuelve<br>con quien le mintió</p>')),
+ +C%(560,'<span class="it" style="position:static">en tu negocio, mentir</span>')+C%(622,'<span class="se" style="position:static;font-size:236px">cuesta</span>')+C%(1010,'<p class="def" style="font-size:52px;font-weight:700;line-height:1.16">el juego se acaba.<br>Tu clienta tiene que regresar</p>')),
 ('azul',C%(110,'<p class="t" style="font-size:64px">entonces, ¿el marketing es mentir?</p>')+C%(222,'<span class="caja" style="font-size:114px;transform:rotate(-2deg)">no: es que te crean</span>')
  +F('ganadora',296,430,488,520,-3,'object-position:50% 0;filter:saturate(.8)')+dest(806,520,100,'#e6b3dc',-8)+dest(166,800,92,'#f3e3a0',10)+'<div class="banda"><p>¿jugada maestra o traición?</p><span>te leo en los comentarios · guárdalo para tu negocio</span></div>')]
-css+='.fila small{display:block;font:500 34px/1.2 Figtree;letter-spacing:-.02em;margin-top:4px}.x{letter-spacing:-.03em}.fila{padding-top:4px}'
-open('definitivo.html','w').write('<!doctype html><html lang="es"><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>'+css+'</style><body style="margin:0">'+''.join(f'<section class="s {b}" id="s{i}">{c}<b class="a">@byensitamkt</b></section>' for i,(b,c) in enumerate(L,1)))
+css+='.pan{left:0;width:1080px;text-align:center;padding-top:36px}.pan .def{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1.08;margin-top:16px}.pan small{display:block;font:italic 40px/1 "Instrument Serif";margin:18px 0 14px;opacity:.75}.ej{width:912px;margin:0 auto 14px;height:96px;border-radius:12px;display:flex;align-items:center;gap:22px;padding:0 26px;font-size:46px;font-weight:600;letter-spacing:-.04em;text-align:left;white-space:nowrap}.ej svg{width:50px;flex:none}.fila small{display:block;font:500 34px/1.2 Figtree;letter-spacing:-.02em;margin-top:4px}.x{letter-spacing:-.03em}.fila{padding-top:4px}'
+open('definitivo.html','w').write('<!doctype html><html lang="es"><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>'+css+'</style><body style="margin:0">'+''.join(f'<section class="s {b}" id="s{i}">{c}<b class="a" style="bottom:30px">@byensitamkt</b></section>' for i,(b,c) in enumerate(L,1)))
